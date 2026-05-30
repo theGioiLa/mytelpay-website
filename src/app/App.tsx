@@ -17,7 +17,6 @@ import { PaymentBilling } from './pages/PaymentBilling';
 import { PaymentBillingElectricity } from './pages/PaymentBillingElectricity';
 import { PaymentBillingFtth } from './pages/PaymentBillingFtth';
 import { PaymentBillingSkynet } from './pages/PaymentBillingSkynet';
-import { PaymentBillingCanal } from './pages/PaymentBillingCanal';
 import { Download } from './pages/Download';
 import { DownloadDetail } from './pages/DownloadDetail';
 import { AgentFinder } from './pages/AgentFinder';

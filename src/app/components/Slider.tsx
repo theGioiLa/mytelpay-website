@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import phoneFrame from '@/assets/images/phone-frame.png';
+const phoneFrame = '/assets/images/phone-frame.png';
 
 type Step = {
   no: number;
@@ -197,22 +197,50 @@ export function Slider({ title, titleMm, steps }: SliderProps) {
 
       {/* Tablet sm */}
       <div className="hidden sm:block md:hidden">
-        <div className="flex flex-col items-center">
-          <div className="flex items-center space-x-1">
-            {navBtn(prevStep, 'prev')}
-            {phoneSlot}
-            {navBtn(nextStep, 'next')}
-          </div>
-          {stepIndicator}
-        </div>
-        <div className="mt-5 mx-4">
-          <div className="flex items-center space-x-4 p-3.5 bg-[var(--primary-soft)]/60 rounded-xl border border-primary/20">
-            <div className="flex-none flex items-center justify-center text-white font-bold rounded-full w-9 h-9 bg-primary shadow-md">
-              {selected.no}
+        <div className="flex space-x-4">
+          <div className="w-1/2 flex flex-col items-center">
+            <div className="flex items-center space-x-1">
+              {navBtn(prevStep, 'prev')}
+              {phoneSlot}
+              {navBtn(nextStep, 'next')}
             </div>
-            <p className="text-sm font-medium text-primary">
-              {currentLang === 'en' ? selected.text : selected.textMm}
-            </p>
+            {stepIndicator}
+          </div>
+          <div className="w-1/2 min-w-0">
+            <h4 className="text-lg font-semibold text-gray-900">
+              {currentLang === 'en' ? title : titleMm}
+            </h4>
+            <div className="mt-5 space-y-2">
+              {steps.map((step) => {
+                const isActive = selected.no === step.no;
+                return (
+                  <button
+                    key={step.no}
+                    onClick={() => selectItem(step)}
+                    className={`flex items-center space-x-4 w-full text-left p-2.5 rounded-xl transition-all duration-300 ${
+                      isActive
+                        ? 'bg-[var(--primary-soft)]/60 shadow-sm'
+                        : 'hover:bg-gray-50'
+                    }`}
+                  >
+                    <div
+                      className={`flex-none flex items-center justify-center rounded-full w-8 h-8 text-sm font-bold transition-all duration-300 ${
+                        isActive
+                          ? 'bg-primary text-white shadow-md'
+                          : 'bg-gray-200 text-gray-700'
+                      }`}
+                    >
+                      {step.no}
+                    </div>
+                    <p className={`text-sm leading-relaxed transition-all duration-300 ${
+                      isActive ? 'text-primary font-medium' : 'text-gray-600'
+                    }`}>
+                      {currentLang === 'en' ? step.text : step.textMm}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

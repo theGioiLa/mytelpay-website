@@ -149,7 +149,7 @@
   }
 
   body {
-    @apply text-foreground;
+    @apply text-foreground overflow-x-hidden;
     background: linear-gradient(135deg, #E0E7FF 0%, #FDE4F3 50%, #E0F2FE 100%);
     min-height: 100vh;
   }

@@ -267,13 +267,16 @@ export function NewsDetail() {
 
                 {/* Share section at bottom */}
                 <div className="mt-12 pt-8 border-t border-border">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-3">
                     <button
                       onClick={() => navigate('/news')}
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-lg glass-card hover:shadow-[var(--shadow-md)] transition-all"
                     >
                       <ArrowLeft className="h-4 w-4" />
-                      <span className="font-medium">{t('news.detail.allNews')}</span>
+                      <span className="font-medium">
+                        <span className="sm:hidden">All</span>
+                        <span className="hidden sm:inline">{t('news.detail.allNews')}</span>
+                      </span>
                     </button>
                     <button
                       onClick={handleShare}
@@ -281,7 +284,8 @@ export function NewsDetail() {
                       style={{ backgroundColor: 'var(--primary)' }}
                     >
                       <Share2 className="h-4 w-4" />
-                      {t('news.detail.shareArticle')}
+                      <span className="sm:hidden">{t('news.detail.share')}</span>
+                      <span className="hidden sm:inline">{t('news.detail.shareArticle')}</span>
                     </button>
                   </div>
                 </div>

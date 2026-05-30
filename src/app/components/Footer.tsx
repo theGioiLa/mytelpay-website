@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import mytelpayLogo from '@/assets/images/mytelpay-logo.svg';
+const mytelpayLogo = '/assets/images/mytelpay-logo.svg';
 
 export function Footer() {
   const { t } = useTranslation();

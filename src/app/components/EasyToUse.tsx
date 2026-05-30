@@ -4,189 +4,157 @@ import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import { Slider } from './Slider';
 
-/* Electricity - Tanintharyi */
-import tImg1 from '@/assets/images/easy-to-use/photo_2021-06-10_13-54-15-225x400-2.jpg';
-import tImg2 from '@/assets/images/easy-to-use/photo_2021-06-10_13-54-11-225x400-2.jpg';
-import tImg3 from '@/assets/images/easy-to-use/Picture3-2-184x400-2.png';
-import tImg4 from '@/assets/images/easy-to-use/Picture4-3-185x400-2.png';
-import tImg5 from '@/assets/images/easy-to-use/Picture5-3-194x400-2.png';
-import tImg6 from '@/assets/images/easy-to-use/Picture6-1-191x400-2.png';
-import tImg7 from '@/assets/images/easy-to-use/Picture7-191x400-2.png';
-import tImg8 from '@/assets/images/easy-to-use/Picture8-1-191x400-2.png';
-import tImg9 from '@/assets/images/easy-to-use/Picture9-1-194x400-2.png';
+/* Electricity */
+const eImg1 = '/assets/images/easy-to-use/electric/1.jpg';
+const eImg2 = '/assets/images/easy-to-use/electric/2.jpg';
+const eImg3 = '/assets/images/easy-to-use/electric/3.jpg';
+const eImg4 = '/assets/images/easy-to-use/electric/4.jpg';
+const eImg5 = '/assets/images/easy-to-use/electric/5.jpg';
+const eImg6 = '/assets/images/easy-to-use/electric/6.jpg';
 
-/* Electricity - YESC */
-import yImg1 from '@/assets/images/easy-to-use/photo_2021-06-10_13-54-15-1-225x400-2.jpg';
-import yImg2 from '@/assets/images/easy-to-use/photo_2021-06-10_13-54-11-1-225x400-2.jpg';
-import yImg3 from '@/assets/images/easy-to-use/IMG_9417-225x400-2.png';
-import yImg4 from '@/assets/images/easy-to-use/5-1-187x400-2.png';
-import yImg5 from '@/assets/images/easy-to-use/6-2-187x400-2.png';
-import yImg6 from '@/assets/images/easy-to-use/7-189x400-2.png';
-import yImg7 from '@/assets/images/easy-to-use/8-188x400-2.png';
+const ElectricBill = [
+  { no: 1, text: 'Click "Electric bill".', textMm: 'Electric bill ကိုနှိပ်ပါ။', image: eImg1 },
+  { no: 2, text: 'Enter "Subscriber No".', textMm: 'Subscriber No ကိုရိုက်ထည့်ပါ။', image: eImg2 },
+  { no: 3, text: 'Enter password.', textMm: 'စကားဝှက် ကိုရိုက်ထည့်ပါ။', image: eImg3 },
+  { no: 4, text: 'Enter OTP.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: eImg4 },
+  { no: 5, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: eImg5 },
+  { no: 6, text: 'Transaction successful.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။', image: eImg6 },
+];
 
 /* FTTH Postpaid */
-import ftthPost1 from '@/assets/images/easy-to-use/IMG_9418.png';
-import ftthPost2 from '@/assets/images/easy-to-use/3-4.jpg';
-import ftthPost3 from '@/assets/images/easy-to-use/4-4.jpg';
-import ftthPost4 from '@/assets/images/easy-to-use/5.png';
-import ftthPost5 from '@/assets/images/easy-to-use/6-2.jpg';
-import ftthPost6 from '@/assets/images/easy-to-use/7-1.jpg';
+const ftthPost1 = '/assets/images/easy-to-use/ftth/1.jpg';
+const ftthPost2 = '/assets/images/easy-to-use/ftth/2.jpg';
+const ftthPost3 = '/assets/images/easy-to-use/ftth/3.jpg';
+const ftthPost4 = '/assets/images/easy-to-use/ftth/4.jpg';
+const ftthPost5 = '/assets/images/easy-to-use/ftth/5.jpg';
+const ftthPost6 = '/assets/images/easy-to-use/ftth/6.jpg';
+const ftthPost7 = '/assets/images/easy-to-use/ftth/7.jpg';
+const ftthPost8 = '/assets/images/easy-to-use/ftth/8.jpg';
 
 /* FTTH Prepaid */
-import ftthPre1 from '@/assets/images/easy-to-use/IMG_9418-1.png';
-import ftthPre2 from '@/assets/images/easy-to-use/3-5.jpg';
-import ftthPre3 from '@/assets/images/easy-to-use/4-5.jpg';
-import ftthPre4 from '@/assets/images/easy-to-use/5-4.jpg';
-import ftthPre5 from '@/assets/images/easy-to-use/6-3.jpg';
-import ftthPre6 from '@/assets/images/easy-to-use/7-2.jpg';
-import ftthPre7 from '@/assets/images/easy-to-use/8-1.jpg';
-
-/* Skynet */
-import skynet1 from '@/assets/images/easy-to-use/IMG_9421-225x400-1.png';
-import skynet2 from '@/assets/images/easy-to-use/IMG_9422-225x400-1.png';
-import skynet3 from '@/assets/images/easy-to-use/IMG_9423-225x400-1.png';
-import skynet4 from '@/assets/images/easy-to-use/image5-201x400-1.png';
-import skynet5 from '@/assets/images/easy-to-use/Picture5-5-201x400-1.png';
-import skynet6 from '@/assets/images/easy-to-use/Picture6-3-200x400-1.png';
-import skynet7 from '@/assets/images/easy-to-use/Picture7-2-200x400-1.png';
-
-/* Canal New */
-import canalNew1 from '@/assets/images/easy-to-use/IMG_9421-2.png';
-import canalNew2 from '@/assets/images/easy-to-use/IMG_9426.png';
-import canalNew4 from '@/assets/images/easy-to-use/Picture9-2.png';
-import canalNew5 from '@/assets/images/easy-to-use/Picture11.png';
-import canalNew6 from '@/assets/images/easy-to-use/Picture16.png';
-import canalNew7 from '@/assets/images/easy-to-use/Picture3-3.jpg';
-import canalNew8 from '@/assets/images/easy-to-use/Picture17.png';
-
-/* Canal Renew */
-import canalRen1 from '@/assets/images/easy-to-use/IMG_9421-1.png';
-import canalRen2 from '@/assets/images/easy-to-use/photo_2021-06-10_16-40-49.jpg';
-import canalRen3 from '@/assets/images/easy-to-use/Picture16-1.png';
-import canalRen4 from '@/assets/images/easy-to-use/Picture3-3-1.jpg';
-import canalRen5 from '@/assets/images/easy-to-use/Picture17-1.png';
-import canalRen6 from '@/assets/images/easy-to-use/Picture14-1.png';
-
-/* Top Up */
-import top1 from '@/assets/images/easy-to-use/IMG_9418-2-1-225x400-1.png';
-import top2 from '@/assets/images/easy-to-use/photo_2021-06-10_16-43-10-225x400-1.jpg';
-import top3 from '@/assets/images/easy-to-use/photo_2021-06-10_16-44-59-225x400-1.jpg';
-import top4 from '@/assets/images/easy-to-use/5-8-180x400-1.jpg';
-import top5 from '@/assets/images/easy-to-use/6-4-181x400-1.png';
-
-/* QR Pay */
-import qr1 from '@/assets/images/easy-to-use/IMG_9418-2-2.png';
-import qr2 from '@/assets/images/easy-to-use/3-8.jpg';
-import qr3 from '@/assets/images/easy-to-use/4-8.jpg';
-import qr4 from '@/assets/images/easy-to-use/5-7.jpg';
-import qr5 from '@/assets/images/easy-to-use/6-5.jpg';
-import qr6 from '@/assets/images/easy-to-use/7-3.jpg';
-import qr7 from '@/assets/images/easy-to-use/IMG_9418-2-3.png';
-import qr8 from '@/assets/images/easy-to-use/5032438d-f2a6-4963-84f6-051acec62847.png';
-import qr9 from '@/assets/images/easy-to-use/8095cdf0-f352-45fa-9187-63a6ded8ceba.jpg';
-
-/* Transfer Money */
-import tfr1 from '@/assets/images/easy-to-use/photo_2021-06-10_13-54-27.jpg';
-import tfr2 from '@/assets/images/easy-to-use/photo_2021-06-10_13-54-22.jpg';
-import tfr3 from '@/assets/images/easy-to-use/photo_2021-06-10_13-54-19.jpg';
-import tfr4 from '@/assets/images/easy-to-use/5-5.jpg';
-import tfr5 from '@/assets/images/easy-to-use/6-4.jpg';
-import tfr6 from '@/assets/images/easy-to-use/photo_2021-06-10_14-05-33.jpg';
-import tfr7 from '@/assets/images/easy-to-use/photo_2021-06-10_14-05-28.jpg';
-import tfr8 from '@/assets/images/easy-to-use/5-6.jpg';
-import tfr9 from '@/assets/images/easy-to-use/6-3.png';
-import tfr10 from '@/assets/images/easy-to-use/2-2.jpg';
-import tfr11 from '@/assets/images/easy-to-use/5-2.jpg';
-import tfr12 from '@/assets/images/easy-to-use/4-2.jpg';
-import tfr13 from '@/assets/images/easy-to-use/2-8.jpg';
-import tfr14 from '@/assets/images/easy-to-use/3-3.jpg';
-import tfr15 from '@/assets/images/easy-to-use/4-3.jpg';
-import tfr16 from '@/assets/images/easy-to-use/Picture17-2.png';
-import tfr17 from '@/assets/images/easy-to-use/2-9.jpg';
-import tfr18 from '@/assets/images/easy-to-use/6.png';
-
-const TanintharyiBill = [
-  { no: 1, text: 'Enter "Electric bill".', textMm: 'Electric bill ကိုနှိပ်ပါ။', image: tImg1 },
-  { no: 2, text: 'Enter "Tanintharyi electric bill".', textMm: 'Tanintharyi electric bill ကိုနှိပ်ပါ။', image: tImg2 },
-  { no: 3, text: 'Enter "Account number". In order to sample, please "click here to see sample".', textMm: 'Account number ကိုနှိပ်ပါ။', image: tImg3 },
-  { no: 4, text: 'Enter "Account number".', textMm: 'Account number ကိုရိုက်ထည့်ပါ။', image: tImg4 },
-  { no: 5, text: 'Please choose & check your account to pay bill.', textMm: 'ဘေလ်ပေးဆောင်ရန် အကောင့်အားရွေးချယ်ခြင်း နှင့် စစ်ဆေးခြင်းပြုလုပ်ပါ။', image: tImg5 },
-  { no: 6, text: 'After check for all data, please click "Confirm"', textMm: 'အချက်အလက်များအား စစ်ဆေးပြီးပါက "Confirm" ကိုနှိပ်ပါ။', image: tImg6 },
-  { no: 7, text: 'Please enter your PIN number.', textMm: 'သင်၏ PIN နံပါတ်ကိုရိုက်ထည့်ပါ။', image: tImg7 },
-  { no: 8, text: 'Please enter OTP code.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: tImg8 },
-  { no: 9, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီးဖြစ်ပါသည်။', image: tImg9 },
-  { no: 10, text: 'You can share screen by clicking "Share the screen" to other app.', textMm: 'Share the screen ကိုနှိပ်ပြီး share လုပ်နိုင်ပါသည်။', image: tImg9 },
-];
-
-const YESCBill = [
-  { no: 1, text: 'Click "Electric bill".', textMm: 'Electric bill ကိုနှိပ်ပါ။', image: yImg1 },
-  { no: 2, text: 'Click "Electric bill (Yangon)".', textMm: 'Electric bill (Yangon) ကိုနှိပ်ပါ။', image: yImg2 },
-  { no: 3, text: 'Fill "Subscriber No".', textMm: 'Subscriber No ကိုရိုက်ထည့်ပါ။', image: yImg3 },
-  { no: 4, text: 'Click "Confirm bill payment".', textMm: 'Confirm bill payment ကိုနှိပ်ပါ။', image: yImg4 },
-  { no: 5, text: 'Click "Proceed".', textMm: 'Proceed ကိုနှိပ်ပါ။', image: yImg5 },
-  { no: 6, text: 'Enter password.', textMm: 'စကားဝှက် ကိုရိုက်ထည့်ပါ။', image: yImg6 },
-  { no: 7, text: 'Enter OTP.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: yImg7 },
-];
+const ftthPre1 = '/assets/images/easy-to-use/ftth/1.jpg';
+const ftthPre2 = '/assets/images/easy-to-use/ftth/2.jpg';
+const ftthPre3 = '/assets/images/easy-to-use/ftth/3.jpg';
+const ftthPre4 = '/assets/images/easy-to-use/ftth/4.jpg';
+const ftthPre5 = '/assets/images/easy-to-use/ftth/5.jpg';
+const ftthPre6 = '/assets/images/easy-to-use/ftth/6.jpg';
+const ftthPre7 = '/assets/images/easy-to-use/ftth/7.jpg';
+const ftthPre8 = '/assets/images/easy-to-use/ftth/8.jpg';
 
 const POSTPAID = [
-  { no: 1, text: 'Enter "Mytel FTTH".', textMm: 'Mytel FTTH သို့ဝင်ပါ။', image: ftthPost1 },
-  { no: 2, text: 'Select FTTH account, Phone number, NRC and Contract ID to make payment.', textMm: 'ငွေပေးချေရန် FTTH အကောင့်၊ ဖုန်းနံပါတ်၊ NRC နှင့် စာချုပ် ID ကို ရွေးပါ။', image: ftthPost2 },
-  { no: 3, text: 'Choose Postpaid and click "Postpaid".', textMm: 'Postpaid ကိုရွေးချယ်ပြီး Postpaid ကိုနှိပ်ပါ။', image: ftthPost3 },
+  { no: 1, text: 'Click "Mytel FTTH".', textMm: 'Mytel FTTH ကိုနှိပ်ပါ။', image: ftthPost1 },
+  { no: 2, text: 'Select FTTH account and Contract ID to make payment.', textMm: 'ငွေပေးချေရန် FTTH အကောင့် နှင့် စာချုပ် ID ကို ရွေးပါ။', image: ftthPost2 },
+  { no: 3, text: 'Confirm your account.', textMm: 'Postpaid ကိုရွေးချယ်ပြီး Postpaid ကိုနှိပ်ပါ။', image: ftthPost3 },
   { no: 4, text: 'Select duration (12 month, 6 month, 3 month, 1 month).', textMm: 'ကြာချိန် (၁၂လ၊ ၆လ၊ ၃လ၊ ၁လ)ကို ရွေးပါ။', image: ftthPost4 },
-  { no: 5, text: 'Enter your PIN number.', textMm: 'စကားဝှက် ကိုရိုက်ထည့်ပါ။', image: ftthPost5 },
-  { no: 6, text: 'Enter your OTP code.', textMm: 'OTP ကုဒ်ကို ထည့်ပါ။', image: ftthPost6 },
+  { no: 5, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: ftthPost5 },
+  { no: 6, text: 'Enter your PIN number.', textMm: 'စကားဝှက် ကိုရိုက်ထည့်ပါ။', image: ftthPost6 },
+  { no: 7, text: 'Enter your OTP code.', textMm: 'OTP ကုဒ်ကို ထည့်ပါ။', image: ftthPost7 },
+  { no: 8, text: 'Transaction successful.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။', image: ftthPost8 },
 ];
 
 const PREPAID = [
-  { no: 1, text: 'Enter "Mytel FTTH".', textMm: 'Mytel FTTH သို့ဝင်ပါ။', image: ftthPre1 },
-  { no: 2, text: 'Select FTTH account, Phone number, NRC and Contract ID to make payment.', textMm: 'ငွေပေးချေရန် FTTH အကောင့်၊ ဖုန်းနံပါတ်၊ NRC နှင့် စာချုပ် ID ကို ရွေးပါ။', image: ftthPre2 },
-  { no: 3, text: 'Choose Postpaid and click "Prepaid".', textMm: 'Postpaid ကိုရွေးချယ်ပြီး Postpaid ကိုနှိပ်ပါ။', image: ftthPre3 },
+  { no: 1, text: 'Click "Mytel FTTH".', textMm: 'Mytel FTTH ကိုနှိပ်ပါ။', image: ftthPre1 },
+  { no: 2, text: 'Select FTTH account and Contract ID to make payment.', textMm: 'ငွေပေးချေရန် FTTH အကောင့် နှင့် စာချုပ် ID ကို ရွေးပါ။', image: ftthPre2 },
+  { no: 3, text: 'Confirm your account.', textMm: 'Postpaid ကိုရွေးချယ်ပြီး Postpaid ကိုနှိပ်ပါ။', image: ftthPre3 },
   { no: 4, text: 'Select duration (12 month, 6 month, 3 month, 1 month).', textMm: 'ကြာချိန် (၁၂လ၊ ၆လ၊ ၃လ၊ ၁လ)ကို ရွေးပါ။', image: ftthPre4 },
-  { no: 5, text: 'Enter your PIN number.', textMm: 'စကားဝှက် ကိုရိုက်ထည့်ပါ။', image: ftthPre5 },
-  { no: 6, text: 'Enter your OTP code.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ', image: ftthPre6 },
-  { no: 7, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီးဖြစ်ပါသည်။', image: ftthPre7 },
+  { no: 5, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: ftthPre5 },
+  { no: 6, text: 'Enter your PIN number.', textMm: 'စကားဝှက် ကိုရိုက်ထည့်ပါ။', image: ftthPre6 },
+  { no: 7, text: 'Enter your OTP code.', textMm: 'OTP ကုဒ်ကို ထည့်ပါ။', image: ftthPre7 },
+  { no: 8, text: 'Transaction successful.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။', image: ftthPre8 },
 ];
+
+/* Skynet */
+const skynet1 = '/assets/images/easy-to-use/skynet/1.jpg';
+const skynet2 = '/assets/images/easy-to-use/skynet/2.jpg';
+const skynet3 = '/assets/images/easy-to-use/skynet/3.jpg';
+const skynet4 = '/assets/images/easy-to-use/skynet/4.jpg';
+const skynet5 = '/assets/images/easy-to-use/skynet/5.jpg';
+const skynet6 = '/assets/images/easy-to-use/skynet/6.jpg';
+const skynet7 = '/assets/images/easy-to-use/skynet/7.jpg';
 
 const SKYNET = [
   { no: 1, text: 'Choose "Skynet".', textMm: 'Skynet ကိုရွေးချယ်ပါ။', image: skynet1 },
   { no: 2, text: 'Enter card number.', textMm: 'ကဒ်နံပါတ်ကိုရိုက်ထည့်ပါ။', image: skynet2 },
   { no: 3, text: 'Choose the package that you want to buy.', textMm: 'ဝယ်ယူလိုသော ပက်ကေ့ချ် ကိုရွေးချယ်ပါ။', image: skynet3 },
-  { no: 4, text: 'After checking information, please click "Proceed".', textMm: 'အချက်အလက်များအားစစ်ဆေးပြီးပါက "Proceed" ကိုနှိပ်ပါ။', image: skynet4 },
+  { no: 4, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: skynet4 },
   { no: 5, text: 'Enter your PIN number.', textMm: 'PIN နံပါတ်ကိုရိုက်ထည့်ပါ။', image: skynet5 },
   { no: 6, text: 'Enter OTP code.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: skynet6 },
   { no: 7, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီဖြစ်ပါသည်။', image: skynet7 },
 ];
 
-const CANAL_NEW = [
-  { no: 1, text: 'Enter "Canal plus".', textMm: 'Canal plus သို့ဝင်ပါ။', image: canalNew1 },
-  { no: 2, text: 'To buy package, please enter "Canal New".', textMm: 'ပက်ကေ့ချ်ဝယ်ရန် "Canal New" ကိုနှိပ်ပါ။', image: canalNew2 },
-  { no: 3, text: 'After checking all data, please click "Proceed".', textMm: 'အချက်အလက်များကိုစစ်ဆေးပြီးပါက "Proceed" ကိုနှိပ်ပါ။', image: canalNew2 },
-  { no: 4, text: 'Choose the package that you want to buy.', textMm: 'ဝယ်ယူလိုသော ပက်ကေ့ချ် ကိုရွေးချယ်ပါ။', image: canalNew4 },
-  { no: 5, text: 'Select the duration of package that you want to buy.', textMm: 'ဝယ်ယူလိုသော ပက်ကေ့ချ်၏ သက်တမ်းကိုရွေးချယ်ပါ။', image: canalNew5 },
-  { no: 6, text: 'After checking all data, please click "Pay" to make payment.', textMm: 'အချက်အလက်များစစ်ဆေးပြီးပါက ငွေပေးချေရန် အတွက် "Pay" နှိပ်ပါ။', image: canalNew6 },
-  { no: 7, text: 'Please enter your PIN number.', textMm: 'သင်၏ PIN နံပါတ်ကိုရိုက်ထည့်ပါ။', image: canalNew7 },
-  { no: 8, text: 'Please enter OTP code.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: canalNew8 },
+/* TV360 New */
+const tv360New1 = '/assets/images/easy-to-use/tv360/1.jpg';
+const tv360New2 = '/assets/images/easy-to-use/tv360/2.jpg';
+const tv360New3 = '/assets/images/easy-to-use/tv360/3.jpg';
+const tv360New4 = '/assets/images/easy-to-use/tv360/4.jpg';
+const tv360New5 = '/assets/images/easy-to-use/tv360/5.jpg';
+const tv360New6 = '/assets/images/easy-to-use/tv360/6.jpg';
+
+const TV360 = [
+  { no: 1, text: 'Click "TV360" and enter Beneficiary phone', textMm: 'TV360 သို့ဝင်ပါ။', image: tv360New1 },
+  { no: 2, text: 'Choose the package that you want to buy.', textMm: 'ဝယ်ယူလိုသော ပက်ကေ့ချ် ကိုရွေးချယ်ပါ။', image: tv360New2 },
+  { no: 3, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: tv360New3 },
+  { no: 4, text: 'Enter your PIN number.', textMm: 'PIN နံပါတ်ကိုရိုက်ထည့်ပါ။', image: tv360New4 },
+  { no: 5, text: 'Enter OTP code.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: tv360New5 },
+  { no: 6, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီဖြစ်ပါသည်။', image: tv360New6 },
 ];
 
-const CANAL_RENEW = [
-  { no: 1, text: 'Enter "Canal plus".', textMm: 'Canal plus သို့ဝင်ပါ။', image: canalRen1 },
-  { no: 2, text: 'To renewal package, please choose "Canal Renewal".', textMm: 'ပက်ကေ့ချ် သက်တမ်းတိုးရန် "Canal Renewal" ကိုနှိပ်ပါ။', image: canalRen2 },
-  { no: 3, text: 'After checking all data, please click "Proceed".', textMm: 'အချက်အလက်အားလုံးကိုစစ်ဆေးပြီးနောက် "ဆက်လက်ဆောင်ရွက်ပါ" ကိုနှိပ်ပါ။', image: canalRen3 },
-  { no: 4, text: 'Please enter your PIN number.', textMm: 'PIN နံပါတ်ကိုရိုက်ထည့်ပါ။', image: canalRen4 },
-  { no: 5, text: 'Please enter OTP code.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: canalRen5 },
-  { no: 6, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီဖြစ်ပါသည်။', image: canalRen6 },
-];
+/* Top Up */
+const top1 = '/assets/images/easy-to-use/topup/1.jpg';
+const top2 = '/assets/images/easy-to-use/topup/2.jpg';
+const top3 = '/assets/images/easy-to-use/topup/3.jpg';
+const top4 = '/assets/images/easy-to-use/topup/4.jpg';
+const top5 = '/assets/images/easy-to-use/topup/5.jpg';
+const top6 = '/assets/images/easy-to-use/topup/6.jpg';
+
+/* QR Pay */
+const qr1 = '/assets/images/easy-to-use/IMG_9418-2-2.png';
+const qr2 = '/assets/images/easy-to-use/3-8.jpg';
+const qr3 = '/assets/images/easy-to-use/4-8.jpg';
+const qr4 = '/assets/images/easy-to-use/5-7.jpg';
+const qr5 = '/assets/images/easy-to-use/6-5.jpg';
+const qr6 = '/assets/images/easy-to-use/7-3.jpg';
+const qr7 = '/assets/images/easy-to-use/IMG_9418-2-3.png';
+const qr8 = '/assets/images/easy-to-use/5032438d-f2a6-4963-84f6-051acec62847.png';
+const qr9 = '/assets/images/easy-to-use/8095cdf0-f352-45fa-9187-63a6ded8ceba.jpg';
+
+/* Transfer Money */
+const tw1 = '/assets/images/easy-to-use/transferww/1.jpg';
+const tw2 = '/assets/images/easy-to-use/transferww/2.jpg';
+const tw3 = '/assets/images/easy-to-use/transferww/3.jpg';
+const tw4 = '/assets/images/easy-to-use/transferww/4.jpg';
+const tw5 = '/assets/images/easy-to-use/transferww/5.jpg';
+const tw6 = '/assets/images/easy-to-use/transferww/6.jpg';
+const tw7 = '/assets/images/easy-to-use/transferww/7.jpg';
+const tw8 = '/assets/images/easy-to-use/transferww/8.jpg';
+
+const tfr6 = '/assets/images/easy-to-use/photo_2021-06-10_14-05-33.jpg';
+const tfr7 = '/assets/images/easy-to-use/photo_2021-06-10_14-05-28.jpg';
+const tfr8 = '/assets/images/easy-to-use/5-6.jpg';
+const tfr9 = '/assets/images/easy-to-use/6-3.png';
+const tfr10 = '/assets/images/easy-to-use/2-2.jpg';
+const tfr11 = '/assets/images/easy-to-use/5-2.jpg';
+const tfr12 = '/assets/images/easy-to-use/4-2.jpg';
+const tfr13 = '/assets/images/easy-to-use/2-8.jpg';
+const tfr14 = '/assets/images/easy-to-use/3-3.jpg';
+const tfr15 = '/assets/images/easy-to-use/4-3.jpg';
+const tfr16 = '/assets/images/easy-to-use/Picture17-2.png';
+const tfr17 = '/assets/images/easy-to-use/2-9.jpg';
+const tfr18 = '/assets/images/easy-to-use/6.png';
 
 const TransferAccToAcc = [
-  { no: 1, text: 'Click "Transfer"', textMm: 'Transfer ကိုနှိပ်ပါ။', image: tfr1 },
-  { no: 2, text: 'Select "Enter phone number & amount" to transfer.', textMm: 'ငွေလွှဲရန် ဖုန်းနံပါတ်နှင့်ငွေပမာဏ အားဖြည့်စွက်ပါ။', image: tfr2 },
-  { no: 3, text: 'Enter your PIN number.', textMm: 'PIN နံပါတ်ကိုရိုက်ထည့်ပါ။', image: tfr3 },
-  { no: 4, text: 'Enter your OTP code.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: tfr4 },
-  { no: 5, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီးဖြစ်ပါသည်။', image: tfr5 },
+  { no: 1, text: 'Click "Money Out".', textMm: 'Money Out ကိုနှိပ်ပါ။', image: tw1 },
+  { no: 2, text: 'Click phone number field.', textMm: 'ဖုန်းနံပါတ်နေရာကိုနှိပ်ပါ။', image: tw2 },
+  { no: 3, text: 'Select beneficiary phone.', textMm: 'လက်ခံမည့်သူဖုန်းကိုရွေးပါ။', image: tw3 },
+  { no: 4, text: 'Enter amount.', textMm: 'ငွေပမာဏရိုက်ထည့်ပါ။', image: tw4 },
+  { no: 5, text: 'Click "Confirm".', textMm: 'Confirm နှိပ်ပါ။', image: tw5 },
+  { no: 6, text: 'Enter your PIN number.', textMm: 'PIN နံပါတ်ရိုက်ထည့်ပါ။', image: tw6 },
+  { no: 7, text: 'Enter OTP code.', textMm: 'OTP ကုဒ်ရိုက်ထည့်ပါ။', image: tw7 },
+  { no: 8, text: 'Transaction successful.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။', image: tw8 },
 ];
 
 const TransferAccToNonAcc = [
-  { no: 1, text: 'Click "Transfer"', textMm: 'Transfer ကိုနှိပ်ပါ။', image: tfr1 },
+  { no: 1, text: 'Click "Transfer"', textMm: 'Transfer ကိုနှိပ်ပါ။', image: tw1 },
   { no: 2, text: 'Fill necessary information and click "Transfer"', textMm: 'လိုအပ်သောအချက်အလက်များအားဖြည့်စွက်ပြီး "Transfer" ကိုနှိပ်ပါ။', image: tfr6 },
   { no: 3, text: 'Enter your PIN number.', textMm: 'PIN နံပါတ်ကိုရိုက်ထည့်ပါ။', image: tfr7 },
   { no: 4, text: 'Enter your OTP code.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: tfr8 },
@@ -229,9 +197,10 @@ const ReceiveMoneyWithQR = [
 const TopUpSteps = [
   { no: 1, text: 'Select "Top Up".', textMm: '"ဖုန်းငွေ ဖြည့်ရန်" သို့ဝင်ပါ။', image: top1 },
   { no: 2, text: 'Enter "Phone number & amount".', textMm: 'ဖြည့်သွင်းလိုသော ဖုန်းနံပါတ် နှင့် ငွေပမာဏ ကိုရိုက်ထည့်ပါ။', image: top2 },
-  { no: 3, text: 'Enter your PIN number.', textMm: 'မိမိ၏ PIN နံပါတ်အားရိုက်ထည့်ပါ။', image: top3 },
-  { no: 4, text: 'Enter your OTP code.', textMm: 'မိမိဖုန်းသို့ပေးပို့သော OTP ကုဒ်အားရိုက်ထည့်ပါ။', image: top4 },
-  { no: 5, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီဖြစ်ပါသည်။', image: top5 },
+  { no: 3, text: 'Confirm your info and press "Confirm".', textMm: 'အချက်အလက်များကိုစစ်ဆေးပြီး Confirm နှိပ်ပါ။', image: top3 },
+  { no: 4, text: 'Enter your PIN number.', textMm: 'မိမိ၏ PIN နံပါတ်အားရိုက်ထည့်ပါ။', image: top4 },
+  { no: 5, text: 'Enter your OTP code.', textMm: 'မိမိဖုန်းသို့ပေးပို့သော OTP ကုဒ်အားရိုက်ထည့်ပါ။', image: top5 },
+  { no: 6, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီဖြစ်ပါသည်။', image: top6 },
 ];
 
 
@@ -242,7 +211,7 @@ type StepItem = {
   image: string;
 };
 
-type ServiceType = 'electricity' | 'ftth' | 'skynet' | 'canal' | 'transfer' | 'qr' | 'topup';
+type ServiceType = 'electricity' | 'ftth' | 'skynet' | 'tv360' | 'transfer' | 'qr' | 'topup';
 
 type EasyToUseProps = {
   service?: ServiceType;
@@ -264,8 +233,8 @@ function PrimarySliderWrapper({ children }: { children: React.ReactNode }) {
   return (
     <div className="px-12 pt-6">
       <div className="flex px-5 py-12 rounded-2xl bg-white/80 backdrop-blur-md border border-white/30 shadow-sm">
-        <div className="w-[29.751%] flex-col flex justify-center px-4" />
-        <div className="w-[70.249%]">{children}</div>
+        <div className="hidden md:flex lg:w-[25%] flex-col justify-center" />
+        <div className="w-full lg:w-[75%]">{children}</div>
       </div>
     </div>
   );
@@ -273,8 +242,8 @@ function PrimarySliderWrapper({ children }: { children: React.ReactNode }) {
 
 function WhiteSliderWrapper({ children }: { children: React.ReactNode }) {
   return (
-    <div className="px-12 pt-6">
-      <div className="px-1 rounded-md bg-white">
+    <div className="pt-6">
+      <div className="py-6 px-1 rounded-md bg-white">
         <div className="w-full h-auto items-center">{children}</div>
       </div>
     </div>
@@ -300,11 +269,13 @@ function SimpleSliderWrapper({ children }: { children: React.ReactNode }) {
 function TabBar({ tabs, active, onChange, className }: { tabs: { key: string; label: string }[]; active: string; onChange: (key: string) => void; className?: string }) {
   const value = tabs.findIndex(t => t.key === active);
   return (
-    <div className={`flex justify-center ${className || ''}`}>
+    <div className={`w-full ${className || ''}`}>
       <Tabs
         value={value === -1 ? 0 : value}
         onChange={(_, index) => onChange(tabs[index].key)}
+        variant="standard"
         textColor="inherit"
+        centered
         sx={{
           '& .MuiTabs-indicator': { backgroundColor: '#D93079' },
           '& .MuiTab-root': {
@@ -314,6 +285,8 @@ function TabBar({ tabs, active, onChange, className }: { tabs: { key: string; la
             color: '#6b7280',
             '&.Mui-selected': { color: '#D93079' },
           },
+          '& .MuiTabs-scrollButtons': { color: '#D93079' },
+          '& .MuiTabs-scrollButtons.Mui-disabled': { opacity: 0.3 },
         }}
       >
         {tabs.map((tab) => (
@@ -369,9 +342,9 @@ function TabbedSliderContent({ tabs, sliders }: TabSliderConfig) {
   );
 
   return renderBreakpoints(
-    <><div className="flex justify-center pt-5">{tabBar}</div><PrimarySliderWrapper>{slider}</PrimarySliderWrapper></>,
-    <><div className="flex justify-center">{tabBar}</div><SimpleSliderWrapper>{slider}</SimpleSliderWrapper></>,
-    <><div className="flex justify-center">{tabBar}</div><SimpleSliderWrapper>{slider}</SimpleSliderWrapper></>,
+    <><div className="pt-5">{tabBar}</div><PrimarySliderWrapper>{slider}</PrimarySliderWrapper></>,
+    <><div className="">{tabBar}</div><PrimarySliderWrapper>{slider}</PrimarySliderWrapper></>,
+    <><div className="">{tabBar}</div><SimpleSliderWrapper>{slider}</SimpleSliderWrapper></>,
   );
 }
 
@@ -381,8 +354,6 @@ type TransferUsage = 'ACCOUNT_TO_ACCOUNT' | 'ACCOUNT_TO_NON_ACCOUNT' | 'NON_ACCO
 const transferUsageTabs: Record<TransferService, { key: TransferUsage; label: string }[]> = {
   TRANSFER: [
     { key: 'ACCOUNT_TO_ACCOUNT', label: 'Transfer from Account to Account' },
-    { key: 'ACCOUNT_TO_NON_ACCOUNT', label: 'Transfer from Account to Non-Account' },
-    { key: 'NON_ACCOUNT_TO_NON_ACCOUNT', label: 'Transfer from Non-Account to Non-Account' },
   ],
   RECIEVE: [
     { key: 'RECIEVE_ACCOUNT_TO_NON_ACCOUNT', label: 'Receive from Account to Non-Account' },
@@ -439,7 +410,6 @@ function TransferMoneyContent() {
 
   const svcTabs = [
     { key: 'TRANSFER', label: 'Transfer' },
-    { key: 'RECIEVE', label: 'Receive' },
   ];
 
   const activeSlider = sliderMap[usageTab];
@@ -469,7 +439,7 @@ function TransferMoneyContent() {
       </div>
     </>,
     <>
-      <div className="pt-5 flex justify-center">{svcTabBar}</div>
+      <div className="pt-5">{svcTabBar}</div>
       <h2 className="pt-7 text-2xl font-bold text-center text-primary">
         Instructions for transfer money in MytelPay
       </h2>
@@ -492,17 +462,15 @@ function TransferMoneyContent() {
 }
 
 function ElectricityContent() {
-  return (
-    <TabbedSliderContent
-      tabs={[
-        { key: 'Tanintharyi', label: 'Tanintharyi' },
-        { key: 'YESC', label: 'YESC' },
-      ]}
-      sliders={{
-        Tanintharyi: { title: 'How to Tanintharyi bill payment', titleMm: 'တနင်္သာရီ လျှပ်စစ်မီတာဘေလ် ဘယ်လိုပေးဆောင်မလဲ?', steps: TanintharyiBill },
-        YESC: { title: 'How to YESC bill payment', titleMm: 'YESC ဘေလ်ဘယ်လိုဆောင်မလဲ?', steps: YESCBill },
-      }}
-    />
+  const title = 'How to Electric bill payment';
+  const titleMm = 'လျှပ်စစ်မီး ဘေလ် ဘယ်လိုပေးဆောင်မလဲ?';
+
+  const slider = <Slider title={title} titleMm={titleMm} steps={ElectricBill} />;
+
+  return renderBreakpoints(
+    <><PrimarySliderWrapper>{slider}</PrimarySliderWrapper></>,
+    <><SimpleSliderWrapper>{slider}</SimpleSliderWrapper></>,
+    <><SimpleSliderWrapper>{slider}</SimpleSliderWrapper></>,
   );
 }
 function FtthContent() {
@@ -524,36 +492,25 @@ function SkynetContent() {
   const slider = <Slider title="How to SKYNET bill payment" titleMm="Skynet ဘေလ်ဘယ်လိုပေးဆောင်မလဲ?" steps={SKYNET} />;
   return renderBreakpoints(
     <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
-    <SimpleSliderWrapper>{slider}</SimpleSliderWrapper>,
+    <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
     <SimpleSliderWrapper>{slider}</SimpleSliderWrapper>,
   );
 }
 
-function CanalContent() {
-  return (
-    <TabbedSliderContent
-      tabs={[
-        { key: 'NEW', label: 'Canal New' },
-        { key: 'RENEW', label: 'Canal Renew' },
-      ]}
-      sliders={{
-        NEW: { title: 'How to Canal New payment', titleMm: 'ပက်ကေ့ချ် အသစ်ဝယ်ယူခြင်းအတွက် ဘယ်လိုပေးဆောင်မလဲ?', steps: CANAL_NEW },
-        RENEW: { title: 'How to Canal Renewal bill payment', titleMm: 'သက်တမ်းတိုးခြင်းအတွက် ဘယ်လိုပေးဆောင်မလဲ?', steps: CANAL_RENEW },
-      }}
-    />
+function Tv360Content() {
+  const slider = <Slider title="How to TV360 payment" titleMm="TV360 ငွေပေးချေနည်း" steps={TV360} />;
+  return renderBreakpoints(
+    <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
+    <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
+    <SimpleSliderWrapper>{slider}</SimpleSliderWrapper>,
   );
 }
 
 function TopupContent() {
   const slider = <Slider title="How to Top up" titleMm="ဘယ်လိုဘေလ်ဖြည့်မလဲ?" steps={TopUpSteps} />;
   return renderBreakpoints(
-    <div className="px-12 pt-6">
-      <div className="flex px-5 py-12 rounded-2xl bg-white/80 backdrop-blur-md border border-white/30 shadow-sm">
-        <div className="w-[29.751%] flex-col flex justify-center px-4" />
-        <div className="w-[70.249%]">{slider}</div>
-      </div>
-    </div>,
-    <SimpleSliderWrapper>{slider}</SimpleSliderWrapper>,
+    <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
+    <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
     <SimpleSliderWrapper>{slider}</SimpleSliderWrapper>,
   );
 }
@@ -600,7 +557,7 @@ const serviceComponents: Record<ServiceType, React.ComponentType> = {
   electricity: ElectricityContent,
   ftth: FtthContent,
   skynet: SkynetContent,
-  canal: CanalContent,
+  tv360: Tv360Content,
   transfer: TransferMoneyContent,
   qr: QrContent,
   topup: TopupContent,

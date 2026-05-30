@@ -321,7 +321,7 @@ export const mockServices = [
     servicesId: 'srv-3',
     serviceCode: 'BILL_PAYMENT',
     name: 'Bill Payment',
-    description: 'Pay mobile bills, electricity, water, internet FTTH, Skynet, Canal+, loan repayments, bank services, and more. One app for all your bill payments with fast and easy process.',
+    description: 'Pay mobile bills, electricity, water, internet FTTH, Skynet, TV360, loan repayments, bank services, and more. One app for all your bill payments with fast and easy process.',
     iconUrl: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=100&h=100&fit=crop',
     isActive: true,
     targetLink: null,

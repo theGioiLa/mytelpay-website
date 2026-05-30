@@ -79,10 +79,13 @@ export function News() {
         whileInView="visible"
         viewport={{ once: true, margin: '-80px' }}
         variants={fadeUp}
-        className="relative overflow-hidden"
-        style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)' }}
+        className="relative overflow-hidden bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: 'url("/assets/images/news.png")',
+        }}
       >
-        <div className="container mx-auto px-4 py-16 md:py-24">
+        <div className="absolute inset-0 bg-gradient-to-br from-black/60 to-black/40" />
+        <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
           <div className="max-w-3xl mx-auto text-center text-white">
             <Search className="h-16 w-16 mx-auto mb-6" />
             <motion.div variants={stagger}>
@@ -140,14 +143,14 @@ export function News() {
                   return (
                     <div
                       key={item.id}
-                      className="group"
+                      className="group flex h-full"
                     >
                       <Link
                         to={`/news/${item.id}`}
-                        className="block glass-card rounded-[var(--radius-card)] overflow-hidden transition-all duration-300 hover:shadow-[var(--shadow-md)] hover:scale-105 group"
+                        className="flex flex-col glass-card rounded-[var(--radius-card)] overflow-hidden transition-all duration-300 hover:shadow-[var(--shadow-md)] hover:scale-105 group w-full"
                       >
                         {item.thumbnail && (
-                          <div className="relative h-48 overflow-hidden bg-muted">
+                          <div className="relative h-48 overflow-hidden bg-muted flex-shrink-0">
                             <img
                               src={item.thumbnail}
                               alt={title}
@@ -165,7 +168,7 @@ export function News() {
                             )}
                           </div>
                         )}
-                        <div className="p-5">
+                        <div className="p-5 flex flex-col flex-1">
                           <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
                             <Calendar className="h-3 w-3" />
                             <span>{formatDate(item.createdAt)}</span>
@@ -173,12 +176,14 @@ export function News() {
                           <h3 className="font-semibold text-lg mb-2 line-clamp-2 group-hover:text-[var(--primary)] transition-colors">
                             {title}
                           </h3>
-                          <p className="text-sm text-muted-foreground line-clamp-3 mb-3">
+                          <p className="text-sm text-muted-foreground line-clamp-3 mb-3 flex-1">
                             {description}
                           </p>
-                          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium text-white transition-all duration-300 group-hover:scale-105" style={{ backgroundColor: 'var(--primary)' }}>
-                            Read more
-                            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                          <div className="flex justify-end">
+                            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium text-[var(--primary)] transition-all duration-300 hover:scale-105 bg-white shadow-sm">
+                              Read more
+                              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform flex-shrink-0" />
+                            </div>
                           </div>
                         </div>
                       </Link>

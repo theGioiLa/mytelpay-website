@@ -1,15 +1,20 @@
 import { useState, useEffect, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Menu, X, ChevronDown, Newspaper, Megaphone, Smartphone } from 'lucide-react';
+import { Menu, X, ChevronDown, ChevronRight, Newspaper, Megaphone, Smartphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import mytelpayLogo from '@/assets/images/mytelpay-logo.svg';
+const mytelpayLogo = '/assets/images/mytelpay-logo.svg';
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
 } from './ui/dropdown-menu';
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+} from './ui/collapsible';
 import { fetchDigitalApplications } from '../apis/api';
 import type { DigitalAppItem } from '../apis/api';
 
@@ -41,14 +46,6 @@ export function Header() {
   useEffect(() => {
     fetchDigitalApplications().then(setApps).catch(() => setApps([]));
   }, []);
-
-  const navLinks = [
-    { path: '/', label: t('nav.home') },
-    { path: '/services', label: t('nav.services') },
-    { path: '/download', label: t('nav.downloadPage') },
-    { path: '/agents', label: t('nav.findAgents') },
-    { path: '/about', label: t('nav.about') }
-  ];
 
   const navItems: NavItem[] = [
     { type: 'link', path: '/', labelKey: 'nav.home', show: true },
@@ -166,42 +163,64 @@ export function Header() {
         {isMenuOpen && (
           <nav className="md:hidden py-6 border-t border-border/50">
             <div className="flex flex-col space-y-2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={`relative px-5 py-3.5 text-base font-semibold transition-all rounded-xl ${
-                    location.pathname === link.path
-                      ? 'bg-[var(--primary)] text-white shadow-lg'
-                      : 'text-gray-700 hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link
-                to="/news"
-                onClick={() => setIsMenuOpen(false)}
-                className={`relative px-5 py-3.5 text-base font-semibold transition-all rounded-xl ${
-                  location.pathname === '/news'
-                    ? 'bg-[var(--primary)] text-white shadow-lg'
-                    : 'text-gray-700 hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]'
-                }`}
-              >
-                {t('nav.news')}
-              </Link>
-              <Link
-                to="/promotion"
-                onClick={() => setIsMenuOpen(false)}
-                className={`relative px-5 py-3.5 text-base font-semibold transition-all rounded-xl ${
-                  location.pathname === '/promotion'
-                    ? 'bg-[var(--primary)] text-white shadow-lg'
-                    : 'text-gray-700 hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]'
-                }`}
-              >
-                {t('nav.promotion')}
-              </Link>
+              {navItems.filter((item) => item.show !== false).map((item) =>
+                item.type === 'link' ? (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`relative px-5 py-3.5 text-base font-semibold transition-all rounded-xl ${
+                      location.pathname === item.path
+                        ? 'bg-[var(--primary)] text-white shadow-lg'
+                        : 'text-gray-700 hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]'
+                    }`}
+                  >
+                    {t(item.labelKey)}
+                  </Link>
+                ) : (
+                  <Collapsible key={item.path}>
+                    <CollapsibleTrigger className="group flex w-full items-center justify-between px-5 py-3.5 text-base font-semibold text-gray-700 hover:text-[var(--primary)] rounded-xl hover:bg-[var(--primary-soft)] transition-all cursor-pointer">
+                      {t(item.labelKey)}
+                      <ChevronRight className="h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-90" />
+                    </CollapsibleTrigger>
+                    <CollapsibleContent>
+                      <div className="ml-4 mt-1 space-y-1 border-l-2 border-[var(--primary-soft)] pl-4">
+                        {item.path === '/download' && apps.length > 0
+                          ? apps.map((app) => (
+                              <Link
+                                key={app.appId}
+                                to={`/download/${app.appId}`}
+                                onClick={() => setIsMenuOpen(false)}
+                                className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 hover:text-[var(--primary)] hover:bg-[var(--primary-soft)] rounded-lg transition-all"
+                              >
+                                {app.appLogo ? (
+                                  <img src={app.appLogo} alt="" className="w-5 h-5 rounded object-contain" />
+                                ) : (
+                                  <Smartphone className="h-5 w-5 flex-shrink-0" />
+                                )}
+                                <span>{app.appName}</span>
+                              </Link>
+                            ))
+                          : item.children.map((child) => (
+                              <Link
+                                key={child.path}
+                                to={child.path}
+                                onClick={() => setIsMenuOpen(false)}
+                                className={`flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-all ${
+                                  location.pathname === child.path
+                                    ? 'bg-[var(--primary)] text-white shadow'
+                                    : 'text-gray-600 hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]'
+                                }`}
+                              >
+                                {child.icon}
+                                <span>{t(child.labelKey)}</span>
+                              </Link>
+                            ))}
+                      </div>
+                    </CollapsibleContent>
+                  </Collapsible>
+                )
+              )}
               <div className="h-px bg-border my-3"></div>
               <div className="px-5 py-2">
                 <LanguageSwitcher />

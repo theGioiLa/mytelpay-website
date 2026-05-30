@@ -1,22 +1,16 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { fadeUp } from '../../utils/animation';
-import { Zap, Gift, Smartphone, Users } from 'lucide-react';
+import { Zap, Gift } from 'lucide-react';
 import { EasyToUse } from '../../components/EasyToUse';
-import topupHero from '@/assets/images/topup.jpeg';
-import topupFeature from '@/assets/images/topup-1.png';
-import mytelLogo from '@/assets/images/mytel.png';
-import mecLogo from '@/assets/images/mectel.png';
-import mptLogo from '@/assets/images/mpt.png';
-import ooredooLogo from '@/assets/images/ooredoo.png';
-import telenorLogo from '@/assets/images/telenor.png';
+const topupHero = '/assets/images/topup.jpeg';
+const topupFeature = '/assets/images/topup-1.png';
+const mytelLogo = '/assets/images/mytel.png';
+const mptLogo = '/assets/images/mpt.png';
 
 const operators = [
   { label: 'Mytel', logo: mytelLogo },
-  { label: 'MEC', logo: mecLogo },
   { label: 'MPT', logo: mptLogo },
-  { label: 'Ooredoo', logo: ooredooLogo },
-  { label: 'Telenor', logo: telenorLogo },
 ];
 
 function OpBtn({ label, logo }: { label: string; logo: string }) {
@@ -210,22 +204,10 @@ export function TopUp() {
             <span className="inline-block px-4 py-1 mb-2 text-sm font-semibold text-primary bg-primary/10 rounded-full">{t('topUp.chooseService')}</span>
             <h2 className="text-2xl font-bold text-gray-900">{t('topUp.chooseService')}</h2>
           </div>
-          <div className="flex flex-col items-center space-y-4 px-4">
-            <div className="flex space-x-4">
-              {operators.slice(0, 2).map((op) => (
-                <OpBtn key={op.label} {...op} />
-              ))}
-            </div>
-            <div className="flex space-x-4">
-              {operators.slice(2, 4).map((op) => (
-                <OpBtn key={op.label} {...op} />
-              ))}
-            </div>
-            <div className="flex">
-              {operators.slice(4, 5).map((op) => (
-                <OpBtn key={op.label} {...op} />
-              ))}
-            </div>
+          <div className="flex justify-center gap-5 flex-wrap px-4">
+            {operators.map((op) => (
+              <OpBtn key={op.label} {...op} />
+            ))}
           </div>
         </motion.div>
 

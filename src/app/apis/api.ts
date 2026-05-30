@@ -1,7 +1,5 @@
 import { mockNews, mockPromotions, mockServices } from '../data/mockData';
-import { API_URLS } from './api-urls';
-
-const NEWS_BASE = 'https://apis-uat.mytelpay.com.mm:8000/homepage/api/v1/news';
+import { API_URLS, NEWS_BASE } from './api-urls';
 
 interface NewsItem {
   id: string;

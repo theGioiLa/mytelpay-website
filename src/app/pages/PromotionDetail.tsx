@@ -264,13 +264,16 @@ export function PromotionDetail() {
 
                 {/* Share section at bottom */}
                 <div className="mt-12 pt-8 border-t border-border">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-3">
                     <button
                       onClick={() => navigate('/promotion')}
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-lg glass-card hover:shadow-[var(--shadow-md)] transition-all"
                     >
                       <ArrowLeft className="h-4 w-4" />
-                      <span className="font-medium">{t('promotion.allPromotions')}</span>
+                      <span className="font-medium">
+                        <span className="sm:hidden">All</span>
+                        <span className="hidden sm:inline">{t('promotion.allPromotions')}</span>
+                      </span>
                     </button>
                     <button
                       onClick={handleShare}
@@ -278,7 +281,8 @@ export function PromotionDetail() {
                       style={{ backgroundColor: 'var(--primary)' }}
                     >
                       <Share2 className="h-4 w-4" />
-                      {t('promotion.sharePromotion')}
+                      <span className="sm:hidden">{t('promotion.share')}</span>
+                      <span className="hidden sm:inline">{t('promotion.sharePromotion')}</span>
                     </button>
                   </div>
                 </div>

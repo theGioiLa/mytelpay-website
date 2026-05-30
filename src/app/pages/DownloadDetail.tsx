@@ -6,7 +6,7 @@ import { fadeUp } from '../utils/animation';
 import { Loader2, ArrowLeft, Smartphone, ChevronRight, Star } from 'lucide-react';
 import { fetchDigitalApplicationDetail } from '../apis/api';
 import type { DigitalAppItem } from '../apis/api';
-import qrCodeFallback from '@/assets/images/mytelpayv2_qr.png';
+const qrCodeFallback = '/assets/images/mytelpayv2_qr.png';
 
 export function DownloadDetail() {
   const { appId } = useParams<{ appId: string }>();

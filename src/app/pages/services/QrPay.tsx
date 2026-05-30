@@ -6,8 +6,8 @@ import { Share2, Scan } from 'lucide-react';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import { EasyToUse } from '../../components/EasyToUse';
-import qrHero from '@/assets/images/qr-pay.jpeg';
-import qrFeature from '@/assets/images/topup-1.png';
+const qrHero = '/assets/images/qr-pay.jpeg';
+const qrFeature = '/assets/images/topup-1.png';
 
 export function QrPay() {
   const { t } = useTranslation();

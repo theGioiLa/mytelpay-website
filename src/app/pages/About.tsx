@@ -39,8 +39,9 @@ export function About() {
 
   return (
     <div className="w-full">
-      <section className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)' }}>
-        <div className="container mx-auto px-4 py-16 md:py-24">
+      <section className="relative overflow-hidden bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url("/assets/images/about-us.png")' }}>
+        <div className="absolute inset-0 bg-gradient-to-br from-black/60 to-black/40" />
+        <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
           <div className="max-w-3xl mx-auto text-center text-white">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">{t('about.title')}</h1>
             <p className="text-lg md:text-xl text-white/90">

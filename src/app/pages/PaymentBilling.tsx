@@ -1,19 +1,18 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Zap, Wifi, Satellite, Tv, Timer, ChevronRight } from 'lucide-react';
+import { Zap, Wifi, Satellite, Tv, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { fadeUp } from '../utils/animation';
 import { EasyToUse } from '../components/EasyToUse';
-import paymentBillingImg from '@/assets/images/payment-billing.jpeg';
-import topup1 from '@/assets/images/topup-1.png';
+const paymentBillingImg = '/assets/images/payment-billing.jpeg';
 
-type ServiceKey = 'electricity' | 'ftth' | 'skynet' | 'canal';
+type ServiceKey = 'electricity' | 'ftth' | 'skynet' | 'tv360';
 
 const services: { label: string; key: ServiceKey; icon: React.ComponentType<{ className?: string }> }[] = [
   { label: 'ELECTRICITY', key: 'electricity', icon: Zap },
   { label: 'FTTH', key: 'ftth', icon: Wifi },
   { label: 'SKYNET', key: 'skynet', icon: Satellite },
-  { label: 'CANAL+', key: 'canal', icon: Tv },
+  { label: 'TV360', key: 'tv360', icon: Tv },
 ];
 
 function ServiceButton({
@@ -112,6 +111,7 @@ export function PaymentBilling() {
           </div>
 
           <motion.div
+            key={activeService}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -122,42 +122,10 @@ export function PaymentBilling() {
             <h2 className="text-3xl font-bold text-gray-900">{t(sectionTitleKey)}</h2>
             <p className="mt-4 text-lg text-gray-600 leading-relaxed">{t(sectionDescKey)}</p>
           </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="flex pt-6 pb-16 space-x-16 items-center"
-          >
-            <div className="flex-none relative">
-              <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-amber-200/50 rounded-2xl blur-xl" />
-              <img src={topup1} className="relative w-80 rounded-2xl shadow-lg" alt="" />
-            </div>
-            <div className="flex-1 space-y-10">
-              <div className="flex items-start space-x-5">
-                <div className="flex-none w-12 h-12 flex items-center justify-center bg-gradient-to-br from-primary to-amber-500 rounded-xl shadow-lg shadow-primary/30">
-                  <Zap className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900">{t('paymentBilling.simpleProcess')}</h3>
-                  <p className="mt-2 text-gray-600 leading-relaxed">{t('paymentBilling.simpleProcessDesc')}</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-5">
-                <div className="flex-none w-12 h-12 flex items-center justify-center bg-gradient-to-br from-green-500 to-emerald-400 rounded-xl shadow-lg shadow-green-200">
-                  <Timer className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900">{t('paymentBilling.fastPayment')}</h3>
-                  <p className="mt-2 text-gray-600 leading-relaxed">{t('paymentBilling.fastPaymentDesc')}</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
         </motion.div>
 
         <motion.div
+          key={activeService}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -232,6 +200,7 @@ export function PaymentBilling() {
           </div>
 
           <motion.div
+            key={activeService}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -242,42 +211,10 @@ export function PaymentBilling() {
             <h2 className="text-xl font-bold text-gray-900">{t(sectionTitleKey)}</h2>
             <p className="mt-3 text-base text-gray-600">{t(sectionDescKey)}</p>
           </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="flex pt-4 pb-10 space-x-6 items-center"
-          >
-            <div className="flex-none relative">
-              <div className="absolute -inset-2 bg-gradient-to-r from-primary/20 to-amber-200/50 rounded-2xl blur-md" />
-              <img src={topup1} className="relative w-44 rounded-xl shadow-md" alt="" />
-            </div>
-            <div className="flex-1 space-y-5">
-              <div className="flex items-start space-x-3">
-                <div className="flex-none w-10 h-10 flex items-center justify-center bg-gradient-to-br from-primary to-amber-500 rounded-lg shadow-md shadow-primary/20">
-                  <Zap className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-gray-900">{t('paymentBilling.simpleProcess')}</h3>
-                  <p className="mt-1 text-sm text-gray-600">{t('paymentBilling.simpleProcessDesc')}</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <div className="flex-none w-10 h-10 flex items-center justify-center bg-gradient-to-br from-green-500 to-emerald-400 rounded-lg shadow-md shadow-green-200">
-                  <Timer className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-gray-900">{t('paymentBilling.fastPayment')}</h3>
-                  <p className="mt-1 text-sm text-gray-600">{t('paymentBilling.fastPaymentDesc')}</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
         </motion.div>
 
         <motion.div
+          key={activeService}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -337,6 +274,7 @@ export function PaymentBilling() {
           </div>
 
           <motion.div
+            key={activeService}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -347,44 +285,10 @@ export function PaymentBilling() {
             <h2 className="text-lg font-bold text-gray-900">{t(sectionTitleKey)}</h2>
             <p className="mt-2 text-sm text-gray-600 leading-relaxed">{t(sectionDescKey)}</p>
           </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="pb-8"
-          >
-            <div className="flex justify-center mb-6">
-              <div className="relative">
-                <div className="absolute -inset-2 bg-gradient-to-r from-primary/20 to-amber-200/50 rounded-2xl blur-md" />
-                <img src={topup1} className="relative w-48 rounded-xl shadow-md" alt="" />
-              </div>
-            </div>
-            <div className="space-y-5 px-4">
-              <div className="flex items-start space-x-3">
-                <div className="flex-none w-10 h-10 flex items-center justify-center bg-gradient-to-br from-primary to-amber-500 rounded-lg shadow-md shadow-primary/20">
-                  <Zap className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-gray-900">{t('paymentBilling.simpleProcess')}</h3>
-                  <p className="mt-1 text-xs text-gray-600">{t('paymentBilling.simpleProcessDesc')}</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <div className="flex-none w-10 h-10 flex items-center justify-center bg-gradient-to-br from-green-500 to-emerald-400 rounded-lg shadow-md shadow-green-200">
-                  <Timer className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-gray-900">{t('paymentBilling.fastPayment')}</h3>
-                  <p className="mt-1 text-xs text-gray-600">{t('paymentBilling.fastPaymentDesc')}</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
         </motion.div>
 
         <motion.div
+          key={activeService}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}

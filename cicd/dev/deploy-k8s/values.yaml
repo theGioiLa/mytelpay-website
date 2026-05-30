@@ -1,0 +1,116 @@
+#Chi sua gia tri, khong thay doi key
+# So luong pod duoc tao
+replicaCount: 1
+
+# Khai bao service
+service:
+  type: NodePort
+  nodePort: 8066
+  port: 80
+
+# Khai bao hostnames
+hostAliases:
+- ip: 202.191.101.214
+  hostnames:
+    - s3.mytel.com.mm
+- ip: 103.85.106.220
+  hostnames:
+    - apis.mytel.com.mm
+
+# Khai bao su dung configmap
+configMaps:
+  - core-wallet-sdk.properties
+  - application.properties
+  - messages_en.properties
+  - messages_mu.properties
+  - messages_my.properties
+  - messages.properties
+  - redis-single.properties
+  - log4j2.xml
+  - config.js
+
+# Khai bao su dung PVC
+pvc: false
+namePVC: pvc-name
+   
+# Khai bao volumeMount
+volumeMountsMap:
+  env: dev
+  mountPathconfig: /deployment/config
+  mountPathpodinfo: /deployment/podinfo   
+  mountPathPVC: /data
+  
+#Khai bao tai nguyen su dung cho pod
+resources:
+  limits:
+    cpu: 600m
+    memory: 1Gi
+  requests:
+    cpu: 300m
+    memory: 0.5Gi
+
+# Khai bao promethus
+promethus: false
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/path: /actuator/prometheus
+  prometheus.io/port: "8881"
+  
+# Khai bao HealthCheck
+healthCheck: false
+startupProbe:
+  failureThreshold: 10
+  httpGet:
+    path: /actuator/health
+    port: 8881
+    scheme: HTTP
+  periodSeconds: 5
+  successThreshold: 1
+  timeoutSeconds: 2
+livenessProbe:
+  failureThreshold: 10
+  httpGet:
+    path: /actuator/health
+    port: 8881
+    scheme: HTTP
+  periodSeconds: 5
+  successThreshold: 1
+  timeoutSeconds: 2
+readinessProbe:
+  failureThreshold: 10
+  httpGet:
+    path: /actuator/health
+    port: 8881
+    scheme: HTTP
+  periodSeconds: 5
+  successThreshold: 1
+  timeoutSeconds: 2
+
+# Khai bao bien moi truong 
+ENV_PROFILE: dev
+JVM_OPTS: -Xms512m -Xmx2048m -Dsun.net.http.retryPost=false -Dhttp.retryPost=false
+  
+# Chi dinh pod chay tren node co dinh(chi dung tren live: default hoac abc)
+nodeName: 
+
+# So lan deploy Helm
+numberHelm: H1
+
+# Thong tin image
+image:
+  repository: image_version
+  pullPolicy: Always
+
+# Khai bao secret-registry harbor
+imagePullSecrets:
+ - name: harbor-secret-registry
+#Khai bao IP gluster
+glusterfs: false
+gluster:
+  - 10.201.213.35
+  - 10.201.213.36
+# Khai bao Volume cluster
+glustermap: 
+  endpoints: customer-service
+  path: mytelpay-kyc
+  pathinpod: /mnt/glusterfs

@@ -1,27 +1,16 @@
-import { Link, useLocation, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Send, ShieldCheck, Gauge, Smartphone } from 'lucide-react';
 import { motion } from 'motion/react';
 import { fadeUp, slideLeft, slideRight } from '../utils/animation';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
 import { EasyToUse } from '../components/EasyToUse';
-import transferHero from '@/assets/images/transfer-money.jpeg';
-import transferFeature from '@/assets/images/transfer-money-1.png';
+const transferHero = '/assets/images/transfer-money.jpeg';
+const transferFeature = '/assets/images/transfer-money-1.png';
 
-const serviceTabs = [
-  { label: 'Transfer Money', route: '/services/transfer-money' },
-  { label: 'QR Pay', route: '/services/qr-pay' },
-  { label: 'Top Up', route: '/services/top-up' },
-  { label: 'Games & Utility', route: '/services/games-utility' },
-  { label: 'E-Commerce', route: '/services/e-commerce' },
-];
+
 
 export function TransferMoney() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const activeTab = serviceTabs.findIndex((tab) => tab.route === location.pathname);
 
   const advantages = [
     { icon: Gauge, label: t('transferMoney.quickTransfer') },
@@ -55,27 +44,6 @@ export function TransferMoney() {
             <h2 className="text-3xl md:text-4xl font-bold">{t('transferMoney.heroTitle')}</h2>
           </div>
         </motion.div>
-
-        <Tabs
-          value={activeTab}
-          onChange={(_, index) => navigate(serviceTabs[index].route)}
-          centered
-          textColor="inherit"
-          sx={{
-            '& .MuiTabs-indicator': { backgroundColor: '#D93079' },
-            '& .MuiTab-root': {
-              textTransform: 'none',
-              fontWeight: 600,
-              fontSize: '0.95rem',
-              color: '#6b7280',
-              '&.Mui-selected': { color: '#D93079' },
-            },
-          }}
-        >
-          {serviceTabs.map((tab) => (
-            <Tab key={tab.route} label={tab.label} />
-          ))}
-        </Tabs>
 
         <motion.div
           initial="hidden"
@@ -157,28 +125,6 @@ export function TransferMoney() {
           </div>
         </motion.div>
 
-        <Tabs
-          value={activeTab}
-          onChange={(_, index) => navigate(serviceTabs[index].route)}
-          variant="scrollable"
-          scrollButtons="auto"
-          textColor="inherit"
-          sx={{
-            '& .MuiTabs-indicator': { backgroundColor: '#D93079' },
-            '& .MuiTab-root': {
-              textTransform: 'none',
-              fontWeight: 600,
-              fontSize: '0.85rem',
-              color: '#6b7280',
-              '&.Mui-selected': { color: '#D93079' },
-            },
-          }}
-        >
-          {serviceTabs.map((tab) => (
-            <Tab key={tab.route} label={tab.label} />
-          ))}
-        </Tabs>
-
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -258,29 +204,6 @@ export function TransferMoney() {
             <p className="text-xl font-bold">{t('transferMoney.heroTitle')}</p>
           </div>
         </motion.div>
-
-        <Tabs
-          value={activeTab}
-          onChange={(_, index) => navigate(serviceTabs[index].route)}
-          variant="scrollable"
-          scrollButtons="auto"
-          textColor="inherit"
-          sx={{
-            '& .MuiTabs-indicator': { backgroundColor: '#D93079' },
-            '& .MuiTab-root': {
-              textTransform: 'none',
-              fontWeight: 600,
-              fontSize: '0.75rem',
-              color: '#6b7280',
-              '&.Mui-selected': { color: '#D93079' },
-              minHeight: 48,
-            },
-          }}
-        >
-          {serviceTabs.map((tab) => (
-            <Tab key={tab.route} label={tab.label} />
-          ))}
-        </Tabs>
 
         <motion.div
           initial="hidden"

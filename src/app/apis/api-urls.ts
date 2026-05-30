@@ -1,13 +1,16 @@
-const BASE_V1 = 'https://apis-uat.mytelpay.com.mm:8000/homepage/api/v1';
-const BASE_V2 = 'https://apis-uat.mytelpay.com.mm:8000/homepage/api/v2';
+const API_BASE = window.CONFIG?.baseUrl || import.meta.env.VITE_API_BASE_URL;
+const V1 = `${API_BASE}/v1`;
+const V2 = `${API_BASE}/v2`;
+
+export const NEWS_BASE = `${V1}/news`;
 
 export const API_URLS = {
-  NEWS: `${BASE_V1}/news?hot=0&type=News`,
-  HOT_NEWS: `${BASE_V1}/news?hot=1&type=News`,
-  PROMOTIONS: `${BASE_V1}/promotions?type=Promotions&hot=0&page=0&size=10`,
-  HOT_PROMOTIONS: `${BASE_V1}/hot-promotions?type=Promotions&hot=1`,
-  PROMOTION_DETAIL: `${BASE_V1}/promotions-detail`,
-  SERVICES: `${BASE_V2}/services`,
-  DIGITAL_APPLICATIONS: `${BASE_V2}/digital-application/get-active`,
-  DIGITAL_APPLICATION_DETAIL: `${BASE_V2}/digital-application`,
+  NEWS: `${V1}/news?hot=0&type=News`,
+  HOT_NEWS: `${V1}/news?hot=1&type=News`,
+  PROMOTIONS: `${V1}/promotions?type=Promotions&hot=0&page=0&size=10`,
+  HOT_PROMOTIONS: `${V1}/hot-promotions?type=Promotions&hot=1`,
+  PROMOTION_DETAIL: `${V1}/promotions-detail`,
+  SERVICES: `${V2}/services`,
+  DIGITAL_APPLICATIONS: `${V2}/digital-application/get-active`,
+  DIGITAL_APPLICATION_DETAIL: `${V2}/digital-application`,
 };
