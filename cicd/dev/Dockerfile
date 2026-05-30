@@ -1,4 +1,4 @@
-FROM 10.201.213.71:8443/library/node:16.18.0 as node
+FROM 10.201.213.71:8443/library/node:18.20.4 as node
 WORKDIR /app
 COPY . .
 
