@@ -5,7 +5,7 @@ replicaCount: 1
 # Khai bao service
 service:
   type: NodePort
-  nodePort: 8076
+  nodePort: 8069
   port: 80
 
 # Khai bao hostnames
