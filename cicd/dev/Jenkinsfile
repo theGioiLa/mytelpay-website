@@ -28,7 +28,7 @@ node("CICD-worker-01") {
     }
 
     stage('2.Build image') {
-        sh "yes | cp -rf ./cicd/${environment}/configmap-k8s/config.js ./src/assets"        
+        sh "yes | cp -rf ./cicd/${environment}/configmap-k8s/config.js ./public"        
         sh "docker build -t ${docker_prefix}/${project_name}:${image_version}  -f ./cicd/${environment}/Dockerfile ."
     }
 
