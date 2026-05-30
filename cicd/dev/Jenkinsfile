@@ -45,7 +45,7 @@ node("CICD-worker-01") {
         sh "rm -rf ${project_name}/templates/"
         sh "yes | cp -rf ${helm_template_name}/templates/ ${project_name}/"
         sh "yes | cp -rf cicd/${environment}/deploy-k8s/values.yaml ${project_name}/"
-        sh "yes | cp cicd/${environment}/configmap-k8s/config.js ${project_name}/"
+        sh "yes | cp cicd/${environment}/configmap-k8s/* ${project_name}/"
         sh "sed -i 's|image_version|$docker_prefix/${project_name}:${image_version}|g' ${project_name}/values.yaml"
         sh "sed -i 's/H1/H1${BUILD_NUMBER}/g' ${project_name}/values.yaml"
         sh "sed -i 's/0.1.0/${image_version}/g' ${project_name}/Chart.yaml"                 
