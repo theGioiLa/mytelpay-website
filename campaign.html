@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mytelPay 7 Years Campaign</title>
+    <style>
+        :root {
+            --primary: #D93079;
+            --primary-dark: #A51F5D;
+            --primary-soft: #FCE7F1;
+            --primary-foreground: #FFFFFF;
+
+            --accent: #00C8B3;
+            --success: #059669;
+            --warning: #F59E0B;
+            --destructive: #E11D48;
+
+            --secondary: #1E293B;
+
+            --text-black: #0F172A;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --white: #ffffff;
+            --red-500: #E11D48;
+            --green-500: #059669;
+
+            --muted-foreground: #64748B;
+
+            --radius-button: 10px;
+            --radius-input: 10px;
+            --radius-card: 16px;
+            --radius-xl: 24px;
+
+            --shadow-sm: 0px 4px 12px rgba(13, 10, 44, 0.06);
+            --shadow-md: 0px 8px 24px rgba(13, 10, 44, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #E0E7FF 0%, #FDE4F3 50%, #E0F2FE 100%);
+            color: var(--text-black);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 1rem 2rem;
+        }
+
+        .campaign-banner {
+            width: 100%;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        .campaign-banner img {
+            width: 100%;
+            display: block;
+            border-radius: var(--radius-card);
+        }
+
+        .campaign-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 1rem;
+            line-height: 1.4;
+        }
+
+        .campaign-content {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            margin-top: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .claim-btn {
+            display: block;
+            width: 100%;
+            padding: 0.875rem;
+            margin-top: 1.25rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: var(--radius-button);
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(217, 48, 121, 0.35);
+        }
+
+        .claim-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 8px rgba(217, 48, 121, 0.3);
+        }
+
+        .claim-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            background: linear-gradient(135deg, var(--gray-400), var(--gray-500));
+            box-shadow: none;
+        }
+
+        .claimed-section {
+            display: none;
+            margin-top: 1.25rem;
+            padding: 1rem;
+            background: var(--primary-soft);
+            border-radius: var(--radius-card);
+            text-align: center;
+        }
+
+        .claimed-section .claimed-label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .claimed-section .countdown {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 0.25rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .claimed-section .countdown-label {
+            font-size: 0.6875rem;
+            color: var(--gray-400);
+            margin-top: 0.125rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .transaction-count {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            background: rgba(255, 255, 255, 0.7);
+            padding: 0.125rem 0.5rem;
+            border-radius: 9999px;
+        }
+
+        .filter-bar {
+            margin-bottom: 1rem;
+        }
+
+        .custom-select {
+            position: relative;
+            width: 100%;
+            user-select: none;
+        }
+
+        .custom-select-trigger {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.875rem 2.5rem 0.875rem 0.875rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: var(--radius-input);
+            font-size: 0.875rem;
+            font-weight: 500;
+            font-family: inherit;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+            color: var(--text-black);
+        }
+
+        .custom-select-trigger:hover {
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: var(--shadow-md);
+        }
+
+        .custom-select.open .custom-select-trigger {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 0 0 3px rgba(217, 48, 121, 0.15), var(--shadow-sm);
+        }
+
+        .custom-select-trigger .calendar-icon {
+            width: 18px;
+            height: 18px;
+            color: var(--gray-400);
+            flex-shrink: 0;
+            transition: color 0.2s;
+        }
+
+        .custom-select.open .custom-select-trigger .calendar-icon {
+            color: var(--primary);
+        }
+
+        .custom-select-trigger .chevron {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            width: 8px;
+            height: 8px;
+            border-right: 2px solid var(--gray-400);
+            border-bottom: 2px solid var(--gray-400);
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .custom-select.open .custom-select-trigger .chevron {
+            border-right-color: var(--primary);
+            border-bottom-color: var(--primary);
+            transform: translateY(-50%) rotate(-135deg);
+        }
+
+        .custom-select-trigger .selected-text {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .custom-options {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: var(--radius-input);
+            box-shadow: var(--shadow-md);
+            z-index: 50;
+            display: none;
+            overflow: hidden;
+        }
+
+        .custom-select.open .custom-options {
+            display: block;
+        }
+
+        .custom-option {
+            padding: 0.75rem 0.875rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .custom-option:not(:last-child) {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .custom-option:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .custom-option.selected {
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .custom-option.selected::after {
+            content: '';
+            margin-left: auto;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .custom-option .opt-check {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--gray-300);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .custom-option.selected .opt-check {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .custom-option.selected .opt-check::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .custom-option .opt-label {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .transaction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .transaction-item {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-card);
+            padding: 0.875rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .transaction-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .transaction-icon.topup {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .transaction-icon.transfer {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .transaction-icon.payment {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .transaction-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .transaction-type {
+            font-size: 0.8125rem;
+            font-weight: 600;
+        }
+
+        .transaction-date {
+            font-size: 0.6875rem;
+            color: var(--gray-400);
+            margin-top: 0.125rem;
+        }
+
+        .transaction-amount {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .transaction-amount.positive {
+            color: var(--green-500);
+        }
+
+        .transaction-amount.negative {
+            color: var(--red-500);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--gray-400);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.4;
+        }
+
+        .empty-state p {
+            font-size: 0.875rem;
+        }
+
+        .lang-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 100;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3rem;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: background-color 0.2s;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        @media (min-width: 481px) {
+            .container {
+                padding: 0 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<button class="lang-toggle" onclick="toggleLanguage()">
+    <span style="font-size: 1.25rem;">🌐</span>
+</button>
+
+<div class="container">
+    <div class="campaign-banner">
+        <img src="https://s3.mytel.com.mm/mytelpay-website/dae401ae-9c10-435f-b702-102869db464d-download%20%282%29.jpg" alt="mytelPay 7 Years" onerror="this.style.display='none'">
+        <img src="https://s3.mytel.com.mm/uiv3/W0JANTczYzY2MTk=/mytelpay_7years.png" alt="mytelPay 7 Years" onerror="this.style.display='none'">
+    </div>
+
+    <span class="badge" id="campaign-badge">🎉 7th Anniversary</span>
+    <h1 class="campaign-title" id="campaign-title">mytelPay 7 Years Celebration</h1>
+    <p class="campaign-content" id="campaign-content">
+        Thank you for being part of our journey! Every transaction you make brings you closer to exclusive rewards. Check your transaction history and see how far you've come with mytelPay.
+    </p>
+
+    <button class="claim-btn" id="claim-btn" onclick="claimNow()">Claim Now</button>
+    <div class="claimed-section" id="claimed-section">
+        <div class="claimed-label" id="claimed-label">Already Claimed Today</div>
+        <div class="countdown" id="countdown">00:00:00</div>
+        <div class="countdown-label" id="countdown-label">Next claim available in</div>
+    </div>
+
+    <div class="section-header">
+        <span class="section-title" id="history-title">Transaction History</span>
+        <span class="transaction-count" id="transaction-count">0 transactions</span>
+    </div>
+
+    <div class="filter-bar">
+        <div class="custom-select" id="period-select">
+            <div class="custom-select-trigger" onclick="toggleDropdown()">
+                <svg class="calendar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span class="selected-text" id="selected-text">2.6.2026</span>
+                <span class="chevron"></span>
+            </div>
+            <div class="custom-options" id="dropdown-options"></div>
+        </div>
+    </div>
+
+    <div class="transaction-list" id="transaction-list"></div>
+</div>
+
+<script>
+    let currentLang = 'en';
+    let transactions = [];
+
+    const mockTransactions = {
+        'default': [
+            { id: 1, type: 'topup', typeLabel: 'Top Up', typeLabelMm: 'ငွေဖြည့်သွင်း', amount: '+50,000', amountNum: 50000, date: '2026-06-09', description: 'Cash-in via CB', descriptionMm: 'CB မှငွေသွင်း' },
+            { id: 2, type: 'transfer', typeLabel: 'Transfer', typeLabelMm: 'ငွေလွှဲ', amount: '-30,000', amountNum: -30000, date: '2026-06-08', description: 'To 09*****123', descriptionMm: '09*****123 သို့' },
+            { id: 3, type: 'payment', typeLabel: 'Payment', typeLabelMm: 'ငွေပေးချေ', amount: '-15,000', amountNum: -15000, date: '2026-06-07', description: 'Bill Payment', descriptionMm: 'ဘီလ်ပေးချေမှု' },
+            { id: 4, type: 'topup', typeLabel: 'Top Up', typeLabelMm: 'ငွေဖြည့်သွင်း', amount: '+100,000', amountNum: 100000, date: '2026-06-06', description: 'Cash-in via KBZ', descriptionMm: 'KBZ မှငွေသွင်း' },
+            { id: 5, type: 'transfer', typeLabel: 'Transfer', typeLabelMm: 'ငွေလွှဲ', amount: '-20,000', amountNum: -20000, date: '2026-06-05', description: 'To 09*****456', descriptionMm: '09*****456 သို့' },
+            { id: 6, type: 'payment', typeLabel: 'Payment', typeLabelMm: 'ငွေပေးချေ', amount: '-50,000', amountNum: -50000, date: '2026-06-04', description: 'Online Shopping', descriptionMm: 'အွန်လိုင်းဈေးဝယ်' },
+            { id: 7, type: 'topup', typeLabel: 'Top Up', typeLabelMm: 'ငွေဖြည့်သွင်း', amount: '+30,000', amountNum: 30000, date: '2026-06-03', description: 'Cash-in via AYA', descriptionMm: 'AYA မှငွေသွင်း' },
+            { id: 8, type: 'transfer', typeLabel: 'Transfer', typeLabelMm: 'ငွေလွှဲ', amount: '-200,000', amountNum: -200000, date: '2026-06-02', description: 'To 09*****789', descriptionMm: '09*****789 သို့' }
+        ],
+        'a1b2c3d4-e5f6-7890-abcd-ef1234567890': [
+            { id: 1, type: 'topup', typeLabel: 'Top Up', typeLabelMm: 'ငွေဖြည့်သွင်း', amount: '+20,000', amountNum: 20000, date: '2026-06-04', description: 'Cash-in via KBZ', descriptionMm: 'KBZ မှငွေသွင်း' },
+            { id: 2, type: 'transfer', typeLabel: 'Transfer', typeLabelMm: 'ငွေလွှဲ', amount: '-10,000', amountNum: -10000, date: '2026-06-05', description: 'To 09*****999', descriptionMm: '09*****999 သို့' },
+            { id: 3, type: 'payment', typeLabel: 'Payment', typeLabelMm: 'ငွေပေးချေ', amount: '-5,000', amountNum: -5000, date: '2026-06-07', description: 'Mobile Top Up', descriptionMm: 'ဖုန်းငွေဖြည့်' }
+        ]
+    };
+
+    function getUUID() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('id');
+    }
+
+    function loadTransactions() {
+        const uuid = getUUID();
+        if (uuid && mockTransactions[uuid]) return mockTransactions[uuid];
+        return mockTransactions['default'];
+    }
+
+    const translations = {
+        'campaign-badge': { en: '🎉 7th Anniversary', mm: '🎉 ၇ နှစ်ပြည့်' },
+        'campaign-title': { en: 'mytelPay 7 Years Celebration', mm: 'mytelPay ၇ နှစ်ပြည့် အထိမ်းအမှတ်' },
+        'campaign-content': { en: 'Thank you for being part of our journey! Every transaction you make brings you closer to exclusive rewards. Check your transaction history and see how far you\'ve come with mytelPay.', mm: 'ကျွန်ုပ်တို့၏ခရီးစဉ်တွင် ပါဝင်ပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်！ သင်ပြုလုပ်သော ငွေပေးငွေယူတိုင်းသည် သင့်အား အထူးဆုလာဘ်များနှင့် ပိုမိုနီးကပ်စေပါသည်။ သင်၏ငွေပေးငွေယူမှတ်တမ်းကို ကြည့်ရှုပြီး mytelPay နှင့်အတူ သင်မည်မျှခရီးပေါက်ခဲ့သည်ကို ကြည့်လိုက်ပါ။' },
+        'history-title': { en: 'Transaction History', mm: 'ငွေပေးငွေယူမှတ်တမ်း' },
+        'claim-btn': { en: 'Claim Now', mm: 'ယခုရယူပါ' },
+        'claimed-label': { en: 'Already Claimed Today', mm: 'ယနေ့ရယူပြီးပါပြီ' },
+        'countdown-label': { en: 'Next claim available in', mm: 'နောက်ထပ်ရယူနိုင်ရန်' },
+        'no-transactions': { en: 'No transactions found for the selected day.', mm: 'ရွေးချယ်ထားသော နေ့အတွင်း ငွေပေးငွေယူများ မတွေ့ပါ။' }
+    };
+
+    function toggleLanguage() {
+        currentLang = currentLang === 'en' ? 'mm' : 'en';
+        populateDateDropdown();
+        updateContent();
+    }
+
+    function getLocalizedText(en, mm) {
+        return currentLang === 'en' ? en : mm;
+    }
+
+    function claimNow() {
+        const now = new Date();
+        localStorage.setItem('mytelpay_claim_date', now.toISOString().split('T')[0]);
+        localStorage.setItem('mytelpay_claim_time', now.getTime());
+        updateClaimUI();
+        alert(currentLang === 'en' ? '🎉 You have successfully claimed your reward!' : '🎉 သင်၏ဆုလာဘ်ကို အောင်မြင်စွာရယူလိုက်ပါပြီ။');
+    }
+
+    function isClaimedToday() {
+        return localStorage.getItem('mytelpay_claim_date') === new Date().toISOString().split('T')[0];
+    }
+
+    function updateClaimUI() {
+        const btn = document.getElementById('claim-btn');
+        const section = document.getElementById('claimed-section');
+        if (isClaimedToday()) {
+            btn.style.display = 'none';
+            section.style.display = 'block';
+            startCountdown();
+        } else {
+            btn.style.display = 'block';
+            section.style.display = 'none';
+        }
+    }
+
+    let countdownInterval = null;
+
+    function startCountdown() {
+        if (countdownInterval) clearInterval(countdownInterval);
+        tickCountdown();
+        countdownInterval = setInterval(tickCountdown, 1000);
+    }
+
+    function tickCountdown() {
+        const el = document.getElementById('countdown');
+        const now = new Date();
+        const next = new Date(now);
+        next.setHours(23, 59, 59, 999);
+        const diff = next.getTime() - now.getTime();
+        if (diff <= 0) {
+            el.textContent = '00:00:00';
+            return;
+        }
+        const h = Math.floor(diff / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        el.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateContent() {
+        for (const [id, texts] of Object.entries(translations)) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = texts[currentLang];
+        }
+        renderTransactions(getFilteredTransactions());
+    }
+
+    function formatDate(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        const monthsMm = ['ဇန်နဝါရီ','ဖေဖော်ဝါရီ','မတ်','ဧပြီ','မေ','ဇွန်','ဇူလိုင်','သြဂုတ်','စက်တင်ဘာ','အောက်တိုဘာ','နိုဝင်ဘာ','ဒီဇင်ဘာ'];
+        const month = currentLang === 'en' ? months[m - 1] : monthsMm[m - 1];
+        return `${d} ${month} ${y}`;
+    }
+
+    let selectedValue = '2026-06-02';
+
+    function getFilteredTransactions() {
+        return transactions.filter(t => t.date === selectedValue);
+    }
+
+    function populateDateDropdown() {
+        const container = document.getElementById('dropdown-options');
+        let html = '';
+        for (let day = 2; day <= 9; day++) {
+            const val = `2026-06-${String(day).padStart(2, '0')}`;
+            const label = formatDateLabel(val);
+            const isSelected = selectedValue === val ? 'selected' : '';
+            html += `<div class="custom-option ${isSelected}" data-value="${val}" onclick="selectOption('${val}')">
+                <span class="opt-check"></span>
+                <span class="opt-label">${label}</span>
+            </div>`;
+        }
+        container.innerHTML = html;
+    }
+
+    function getIconSvg(type) {
+        const icons = {
+            topup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>',
+            transfer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>',
+            payment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>'
+        };
+        return icons[type] || '';
+    }
+
+    function renderTransactions(transactions) {
+        const container = document.getElementById('transaction-list');
+        const countEl = document.getElementById('transaction-count');
+
+        countEl.textContent = `${transactions.length} ${currentLang === 'en' ? 'transactions' : 'ငွေပေးငွေယူများ'}`;
+
+        if (transactions.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="M8 12h8M12 8v8"/>
+                    </svg>
+                    <p>${translations['no-transactions'][currentLang]}</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = transactions.map(t => `
+            <div class="transaction-item">
+                <div class="transaction-icon ${t.type}">
+                    ${getIconSvg(t.type)}
+                </div>
+                <div class="transaction-info">
+                    <div class="transaction-type">
+                        ${getLocalizedText(t.typeLabel, t.typeLabelMm)}
+                    </div>
+                    <div class="transaction-date">
+                        ${formatDate(t.date)} · ${getLocalizedText(t.description, t.descriptionMm)}
+                    </div>
+                </div>
+                <div class="transaction-amount ${t.amountNum > 0 ? 'positive' : 'negative'}">
+                    ${t.amount}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function formatDateLabel(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        if (currentLang === 'en') {
+            return `${d}.${m}.${y}`;
+        }
+        const mmMonths = ['၁','၂','၃','၄','၅','၆','၇','၈','၉','၁၀','၁၁','၁၂'];
+        const mmDays = ['၁','၂','၃','၄','၅','၆','၇','၈','၉','၁၀','၁၁','၁၂','၁၃','၁၄','၁၅','၁၆','၁၇','၁၈','၁၉','၂၀','၂၁','၂၂','၂၃','၂၄','၂၅','၂၆','၂၇','၂၈','၂၉','၃၀','၃၁'];
+        return `${mmDays[d - 1]}.${mmMonths[m - 1]}.${y}`;
+    }
+
+    function toggleDropdown() {
+        document.getElementById('period-select').classList.toggle('open');
+    }
+
+    function selectOption(value) {
+        selectedValue = value;
+        document.getElementById('selected-text').textContent = formatDateLabel(value);
+        document.querySelectorAll('.custom-option').forEach(el => {
+            el.classList.toggle('selected', el.dataset.value === value);
+        });
+        document.getElementById('period-select').classList.remove('open');
+        renderTransactions(getFilteredTransactions());
+    }
+
+    function populateDateDropdown() {
+        const container = document.getElementById('dropdown-options');
+        let html = '';
+        for (let day = 2; day <= 9; day++) {
+            const val = `2026-06-${String(day).padStart(2, '0')}`;
+            const label = formatDateLabel(val);
+            const isSelected = selectedValue === val ? 'selected' : '';
+            html += `<div class="custom-option ${isSelected}" data-value="${val}" onclick="selectOption('${val}')">
+                <span class="opt-check"></span>
+                <span class="opt-label">${label}</span>
+            </div>`;
+        }
+        container.innerHTML = html;
+    }
+
+    document.addEventListener('click', function(e) {
+        const select = document.getElementById('period-select');
+        if (!select.contains(e.target)) {
+            select.classList.remove('open');
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        transactions = loadTransactions();
+        populateDateDropdown();
+        updateContent();
+        updateClaimUI();
+    });
+</script>
+</body>
+</html>

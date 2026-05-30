@@ -1,0 +1,462 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "download": "Download App",
+    "downloadPage": "Download",
+    "findAgents": "Find Agents",
+    "news": "News",
+    "promotion": "Promotions",
+    "faq": "FAQ",
+    "guidelines": "Guidelines",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions"
+  },
+  "home": {
+    "hero": {
+      "title": "Your Complete",
+      "titleHighlight": "Digital Wallet",
+      "subtitle": "Myanmar's leading mobile payment platform. Secure, convenient, and trusted by millions.",
+      "downloadApp": "Download MytelPay",
+      "exploreFeatures": "Explore Features",
+      "startJourney": "Start Your Digital Wallet Journey"
+    },
+    "stats": {
+      "users": "Active Users",
+      "agents": "Agent Locations",
+      "merchants": "Merchant Partners",
+      "support": "Customer Support"
+    },
+    "services": {
+      "title": "Core Services",
+      "subtitle": "Everything you need for daily transactions in one convenient app",
+      "moneyTransfer": "Money Transfer",
+      "moneyTransferDesc": "Send money instantly to any MytelPay user",
+      "qrPayment": "QR Payment",
+      "qrPaymentDesc": "Scan and pay at thousands of merchants",
+      "billPayment": "Bill Payment",
+      "billPaymentDesc": "Pay your bills easily and securely",
+      "gameCards": "Game Cards",
+      "gameCardsDesc": "Purchase game cards and digital content",
+      "topup": "Top-up",
+      "topupDesc": "Recharge mobile credit for all operators",
+      "cashin": "Cash-in",
+      "cashinDesc": "Add money from banks and cards"
+    },
+    "categories": {
+      "title": "What You Can Pay For",
+      "subtitle": "From utilities to entertainment, we've got you covered",
+      "items": [
+        "Top-up & Data",
+        "Internet Bills",
+        "Money Transfer",
+        "Utility Bills",
+        "Game & Gift Cards",
+        "Loan Repayment",
+        "Entertainment",
+        "E-commerce",
+        "Travel Tickets",
+        "Tax & Government",
+        "Donations",
+        "Education"
+      ]
+    },
+    "news": {
+      "title": "Latest News & Updates",
+      "subtitle": "Stay informed about MytelPay developments",
+      "viewAll": "View All News",
+      "hot": "HOT",
+      "loading": "Loading latest news..."
+    },
+    "steps": {
+      "title": "How to Get Started",
+      "subtitle": "Start using MytelPay in 4 simple steps",
+      "download": "Download",
+      "downloadDesc": "Get the app from App Store or Play Store",
+      "register": "Register",
+      "registerDesc": "Create your account with phone number",
+      "cashin": "Cash-in",
+      "cashinDesc": "Add money to your wallet",
+      "start": "Start Using",
+      "startDesc": "Enjoy convenient payments",
+      "downloadNow": "Download MytelPay Now"
+    },
+    "partners": {
+      "title": "Trusted Partners",
+      "subtitle": "Integrated with leading financial institutions"
+    },
+    "support": {
+      "title": "Need Help?",
+      "subtitle": "Our customer support team is available 24/7 to assist you with any questions or concerns",
+      "call": "Call"
+    }
+  },
+  "about": {
+    "title": "About MytelPay",
+    "subtitle": "Myanmar's leading digital payment platform, dedicated to improving the quality of life for people across the nation",
+    "story": {
+      "title": "Our Story",
+      "para1": "MytelPay was launched in June 2019 by Mytel, bringing a revolutionary mobile wallet solution to Myanmar. We started with a simple vision: to make digital payments accessible, secure, and convenient for everyone.",
+      "para2": "Since our launch, we've grown to become Myanmar's most trusted digital payment platform, serving millions of users and partnering with thousands of merchants, banks, and service providers across the country.",
+      "para3": "Today, MytelPay is more than just a mobile wallet. We're building an ecosystem that connects people, businesses, and services, making everyday transactions seamless and empowering financial inclusion for all."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "text": "To improve the quality of life for people in Myanmar by providing accessible, secure, and convenient digital payment solutions that empower individuals and businesses."
+    },
+    "vision": {
+      "title": "Our Vision",
+      "text": "To be the leading digital payment platform in Myanmar, creating one ecosystem with multiple apps that serve every aspect of daily life."
+    },
+    "values": {
+      "trustworthy": "Trustworthy",
+      "trustworthyDesc": "We protect your money and data with the highest security standards",
+      "customerFocused": "Customer-Focused",
+      "customerFocusedDesc": "Your convenience and satisfaction are our top priorities",
+      "innovative": "Innovative",
+      "innovativeDesc": "Continuously improving to bring you the best digital payment experience",
+      "reliable": "Reliable",
+      "reliableDesc": "Trusted by millions of users and thousands of partners across Myanmar"
+    },
+    "journey": {
+      "title": "Our Journey",
+      "subtitle": "Key milestones in our growth",
+      "milestones": {
+        "2019": { "title": "Launch", "desc": "MytelPay launched in June by Mytel" },
+        "2020": { "title": "Growth", "desc": "Reached 1 million users" },
+        "2022": { "title": "Expansion", "desc": "Integrated with major banks and partners" },
+        "2024": { "title": "Leadership", "desc": "Became Myanmar's leading digital wallet" },
+        "2026": { "title": "Innovation", "desc": "Launched advanced features and services" }
+      }
+    },
+    "company": {
+      "title": "Company Information",
+      "name": "Company Name:",
+      "nameValue": "Mytel Wallet International Myanmar Co, LTD",
+      "address": "Registered Address:",
+      "addressValue": "No. 61-63, Zoological Garden Road, Dagon Township, Yangon, Myanmar",
+      "hotline": "Hotline:",
+      "hotlineValue": "999 / 09 688 000 999",
+      "businessEmail": "Business Email:",
+      "businessEmailValue": "mytelpay_business@mytel.com.mm",
+      "supportEmail": "Support Email:",
+      "supportEmailValue": "mytelpay.teamcare@gmail.com"
+    }
+  },
+  "news": {
+    "title": "News & Updates",
+    "subtitle": "Stay informed about the latest MytelPay news, features, and announcements",
+    "loading": "Loading news...",
+    "noNews": "No news available at the moment.",
+    "tryAgain": "Try Again",
+    "close": "Close",
+    "detail": {
+      "loading": "Loading news...",
+      "notFound": "News not found",
+      "failedToLoad": "Failed to load news. Please try again.",
+      "backToNews": "Back to News",
+      "hotNews": "Hot News",
+      "share": "Share",
+      "allNews": "All News",
+      "shareArticle": "Share Article",
+      "relatedNews": "Related News",
+      "viewAll": "View All News"
+    }
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Find answers to common questions about MytelPay services",
+    "categories": {
+      "general": "General",
+      "cashin": "Cash In",
+      "topup": "Top Up",
+      "transfer": "Transfer Money",
+      "ftth": "FTTH Bill Payment",
+      "gamecard": "Buying Game Cards"
+    },
+    "items": {
+      "general": [
+        { "q": "What is MytelPay?", "a": "MytelPay is a super app for daily payment utilities. It offers free cash-in for wallet accounts, account-to-account and account-to-non-account transfers, top-up and discounted pin code purchases, fast utility bill payment, and cash-out via our find-store/agent function." },
+        { "q": "How to join MytelPay?", "a": "Download from App Store or Play Store, or visit http://onelink.to/mytelpay. Registration steps: 1) Create/Activate new account, 2) Fill phone number, full name, date of birth, 3) Enter verification code, 4) Set and confirm PIN, 5) Registration successful." },
+        { "q": "Can we register MytelPay account with other operators?", "a": "Yes, account registration is supported with other operators beyond Mytel." },
+        { "q": "How to solve your locked account?", "a": "Contact MytelPay Call Center at 999 or 09688000999 and provide correct information. Our support team will help you recover/reset your account quickly." },
+        { "q": "How to update KYC?", "a": "Click \"Verify Now\" in the app and fill in the requested information. This helps you increase your transaction limits and unlock more features." }
+      ],
+      "cashin": [
+        { "q": "How to cash in your MytelPay account?", "a": "You can cash in through multiple methods: bank transfers (AYA, KBZ, CB Bank), card payments (Visa/Mastercard), MPU, or at any MytelPay agent location. Simply select your preferred method in the app." },
+        { "q": "Is there any cash-in fee for cash-in to MytelPay account?", "a": "Cash-in fees vary by method. Some methods are free while others may have a small fee. For example, KBZ cash-in has a 0.3% fee effective June 15. Check the app for current fee details." },
+        { "q": "Can switch between Mytel's phone balance and MytelPay e-money?", "a": "Yes, you can transfer between your Mytel phone balance and MytelPay wallet balance within the app." },
+        { "q": "MytelPay e-money can transfer back to banks?", "a": "Yes, you can transfer your MytelPay balance back to supported bank accounts through the cash-out feature." }
+      ],
+      "topup": [
+        { "q": "Can top up to all operators with MytelPay app?", "a": "Yes, MytelPay supports top-up for all major telecom operators in Myanmar, including Mytel, MPT, Ooredoo, and Telenor." },
+        { "q": "What are the current top-up promotions?", "a": "Top-up promotions change regularly. Check the Promotions section in the app or our website for the latest offers and discounts." },
+        { "q": "Any top-up promotion for other operators?", "a": "Yes, we regularly offer promotions for top-ups to all operators. Follow our app notifications and promotions page to stay updated." }
+      ],
+      "transfer": [
+        { "q": "How to transfer money via MytelPay app?", "a": "Login to MytelPay account, enter \"Transfer money\" feature. Choose between wallet-to-wallet or wallet-to-non-wallet transfer. Fill in receiver details and amount, confirm with PIN, then verify with OTP for successful transfer." },
+        { "q": "Can we transfer to other MytelPay account?", "a": "Yes, you can transfer money to any MytelPay account holder using their phone number." },
+        { "q": "Is there any fee for transfer money?", "a": "Transfer fees depend on the transaction type and amount. Some transfers are free while others may have a small fee. Check the app for current fee details." },
+        { "q": "Is there any current promotion for transfer money?", "a": "Transfer promotions are updated regularly. Check the Promotions section in the app for current offers." }
+      ],
+      "ftth": [
+        { "q": "Can we make prepaid service for FTTH bill payment?", "a": "Yes, MytelPay supports both prepaid and postpaid FTTH bill payments for supported service providers." },
+        { "q": "Is there any current promotion for FTTH bill payment?", "a": "Check our Promotions section for current FTTH bill payment offers, including data bonuses and discounts." }
+      ],
+      "gamecard": [
+        { "q": "Can we buy game cards via MytelPay?", "a": "Yes! You can purchase various game cards and digital content including Diamonds, UC (PUBG), Steam wallet, iTunes, and more through MytelPay." },
+        { "q": "Is there any current promotion for buying game cards?", "a": "Game card promotions are available regularly. Check the app's Promotions section for current discounts and cashback offers." }
+      ]
+    },
+    "support": {
+      "title": "Still have questions?",
+      "subtitle": "Our customer support team is here to help you 24/7",
+      "call": "Call"
+    }
+  },
+  "guideline": {
+    "title": "Guidelines",
+    "subtitle": "Step-by-step guides to help you make the most of MytelPay",
+    "categories": {
+      "title": "Guideline Categories",
+      "registration": "Account Registration",
+      "registrationDesc": "Learn how to create and verify your MytelPay account",
+      "general": "General Guidelines",
+      "generalDesc": "Basic information about using MytelPay services",
+      "billPayment": "Bill Payment",
+      "billPaymentDesc": "Step-by-step guide for paying utility bills",
+      "cashInOut": "Cash-in / Cash-out",
+      "cashInOutDesc": "How to add and withdraw money from your wallet",
+      "transfer": "Transfer Money",
+      "transferDesc": "Guide for sending money to other users",
+      "comingSoon": "Coming Soon"
+    },
+    "registration": {
+      "title": "Account Registration Guide"
+    },
+    "tips": {
+      "title": "General Tips & Best Practices"
+    },
+    "needHelp": {
+      "title": "Need More Help?",
+      "text": "For detailed guides and video tutorials, visit our app or contact our support team.",
+      "openApp": "Open App",
+      "callSupport": "Call Support"
+    }
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "subtitle": "Your privacy and data security are our top priorities",
+    "effective": "Effective Date:",
+    "effectiveDate": "June 9, 2019",
+    "updated": "Last updated:",
+    "lastUpdated": "December 22, 2025",
+    "sections": {
+      "whoWeAre": "Who We Are",
+      "whoWeAreDesc": "\"MytelPay\" is the brand name of Mytel Wallet International Myanmar Co, LTD. MytelPay provides mobile wallet and related payment services in Myanmar and is listed by the Central Bank of Myanmar (CBM) as a Mobile Financial Services provider.",
+      "whoWeAreOffice": "Registered Office:",
+      "whoWeAreAddress": "No. (61-63), Zoological Garden Road, Dagon Township, Yangon, Myanmar",
+      "whoWeAreSupportEmail": "Support Email:",
+      "whoWeAreSupportEmailValue": "mytelpay.teamcare@gmail.com",
+      "whoWeArePhone": "Phone:",
+      "whoWeArePhoneValue": "+95 9 694 880634",
+      "scope": "Scope of This Policy",
+      "scopeDesc": "This Privacy Policy explains how we collect, use, disclose, store, and protect your information when you use the MytelPay mobile application, our websites, and related services. This Policy does not apply to third-party services (such as banks, merchants, billers, or telecom operators) that may be linked or integrated with MytelPay. Their own privacy policies apply.",
+      "infoCollect": "Information We Collect",
+      "infoCollectItems": [
+        "Mobile phone number and account registration details",
+        "Profile information (name, date of birth, address)",
+        "Identity verification (KYC) information including national ID or passport details",
+        "Transaction history and wallet account identifiers",
+        "Device information and technical logs",
+        "Biometric data (managed by your device, not stored by MytelPay)",
+        "Location information (only with your permission)"
+      ],
+      "howWeUse": "How We Use Your Information",
+      "howWeUseItems": [
+        "To provide and operate MytelPay services",
+        "To verify identity and comply with KYC, AML, and CFT regulations",
+        "To process transactions and maintain wallet accounts",
+        "To prevent fraud, abuse, and security incidents",
+        "To provide customer support and resolve disputes",
+        "To comply with legal and regulatory obligations"
+      ],
+      "sharing": "Information Sharing",
+      "sharingItems": [
+        "With service providers who support our operations under strict confidentiality",
+        "With banks, merchants, billers, and partners to complete your requested transactions",
+        "With regulators or law enforcement when required by law",
+        "Within our corporate group for operational and security purposes",
+        "In connection with a merger, acquisition, or business restructuring"
+      ],
+      "security": "Data Security",
+      "securityItems": [
+        "Encryption in transit for all data transmissions",
+        "Strict access controls and authentication",
+        "Security monitoring and incident response",
+        "Regular security assessments and updates",
+        "Compliance with Central Bank of Myanmar requirements"
+      ],
+      "international": "International Data Transfers",
+      "internationalDesc": "Your information may be processed in Myanmar and, where necessary, in other countries where our service providers or infrastructure are located. Appropriate safeguards are applied to protect your data in accordance with applicable laws and regulations.",
+      "retention": "Data Retention",
+      "retentionDesc": "We retain personal information only for as long as necessary to provide services, comply with legal and regulatory obligations, resolve disputes, and enforce agreements. Some information may need to be retained to comply with legal requirements even after you close your account.",
+      "rights": "Your Rights and Choices",
+      "rightsDesc": "Subject to applicable law, you may request access to, correction of, or deletion of your personal data. You can manage app permissions (such as location or camera access) through your device settings.",
+      "rightsExerciseTitle": "To exercise your rights:",
+      "rightsItems": [
+        "Contact our support team at mytelpay.teamcare@gmail.com",
+        "Call our hotline at 999 or 09688000999",
+        "Access account settings in the MytelPay app"
+      ],
+      "children": "Children's Privacy",
+      "childrenDesc": "MytelPay is not intended for use by children. Minors may use the service only with the consent and involvement of a parent or legal guardian, in accordance with applicable laws.",
+      "changes": "Changes to This Privacy Policy",
+      "changesDesc": "We may update this Privacy Policy from time to time. Any changes will be published on our official website and effective upon posting. We encourage you to review this policy periodically.",
+      "legal": "Legal Basis",
+      "legalDesc": "We process personal data to perform our contract with you, to comply with applicable laws and regulations (including CBM requirements), and to pursue legitimate interests such as securing our platform and preventing fraud."
+    },
+    "noSell": "We do not sell your personal information",
+    "noSellDesc": "Your trust is important to us. We only share information as described in this policy to provide and improve our services."
+  },
+  "terms": {
+    "title": "Terms & Conditions",
+    "subtitle": "Please read these terms carefully before using MytelPay services",
+    "notice": "Important Notice",
+    "noticeText": "By using MytelPay services, you agree to these terms and conditions. Please review them carefully.",
+    "sections": {
+      "eligibility": "Eligibility",
+      "accountLevels": "Account Levels and Limits",
+      "services": "Use of Services",
+      "transactions": "Transaction Processing",
+      "fees": "Fees",
+      "security": "Security Codes (OTP/PIN)",
+      "complaints": "Complaint Handling",
+      "liability": "Limitation of Liability",
+      "termination": "Termination",
+      "dispute": "Dispute Resolution",
+      "changes": "Changes to Terms"
+    },
+    "lastUpdated": "Last updated:"
+  },
+  "footer": {
+    "description": "The leading digital payment platform in Myanmar, improving quality of life through convenient and secure mobile wallet services.",
+    "quickLinks": "Quick Links",
+    "legal": "Legal",
+    "contact": "Contact Us",
+    "rights": "MytelPay - Mytel Wallet International Myanmar Co, LTD. All rights reserved.",
+    "downloadStore": "Download on App Store",
+    "downloadPlay": "Get it on Google Play"
+  },
+  "paymentBilling": {
+    "payBillsTitle": "Pay Bills With MytelPay",
+    "chooseServices": "CHOOSE SERVICES",
+    "electricity": "ELECTRICITY",
+    "ftth": "FTTH",
+    "skynet": "SKYNET",
+    "canalplus": "CANAL+",
+    "electricityTitle": "Electricity Bill Payment",
+    "ftthTitle": "FTTH Bill Payment",
+    "skynetTitle": "Skynet Bill Payment",
+    "canalTitle": "CANAL+ Bill Payment",
+    "electricitySectionTitle": "Electricity bill payment utility with MytelPay",
+    "electricitySectionDesc": "Have you ever missed your electricity bill payment just because you forgot to pay on time?",
+    "ftthSectionTitle": "FTTH bill payment utility with MytelPay",
+    "ftthSectionDesc": "Pay your internet bills easily with MytelPay and stay connected without interruption.",
+    "skynetSectionTitle": "Skynet bill payment utility with MytelPay",
+    "skynetSectionDesc": "Have you ever disturbed your entertainment time with the Skynet just because you forgot to pay the bill?",
+    "canalSectionTitle": "CANAL+ bill payment utility with MytelPay",
+    "canalSectionDesc": "Enjoy your favorite shows without interruption by paying your CANAL+ subscription with MytelPay.",
+    "simpleProcess": "SIMPLE PROCESS",
+    "simpleProcessDesc": "MytelPay application supports you to pay your bills with just a few simple steps.",
+    "fastPayment": "FAST PAYMENT",
+    "fastPaymentDesc": "Your bill payment will be completed quickly and easily by enjoying special promotions after successful payment.",
+    "instructionTitle": "Instruction to pay your bill",
+    "easyToUseTitle": "How to Pay with MytelPay",
+    "step1Title": "Open MytelPay App",
+    "step1Desc": "Launch the MytelPay application on your phone and log in to your account.",
+    "step2Title": "Select Bill Payment",
+    "step2Desc": "Choose the bill payment service and select your provider from the list.",
+    "step3Title": "Confirm & Pay",
+    "step3Desc": "Enter your account number, review the amount, and confirm payment."
+  },
+  "promotion": {
+    "title": "Promotions",
+    "subtitle": "Exclusive deals and rewards just for you",
+    "loading": "Loading promotions...",
+    "noPromotions": "No promotions available at the moment.",
+    "tryAgain": "Try Again",
+    "hot": "Hot",
+    "hotPromotion": "Hot Promotion",
+    "notFound": "Promotion not found",
+    "failedToLoad": "Failed to load promotion. Please try again.",
+    "backToPromotions": "Back to Promotions",
+    "share": "Share",
+    "allPromotions": "All Promotions",
+    "sharePromotion": "Share Promotion",
+    "relatedPromotions": "Related Promotions",
+    "viewAll": "View All Promotions",
+    "learnMore": "Learn More"
+  },
+  "qrPay": {
+    "heroTitle": "QR Pay",
+    "title": "Pay with QR via Mytelpay",
+    "description": "Scan and share QR code to transfer easily & receive quickly via MytelPay.",
+    "scanTitle": "SCAN QR CODE AND PAY IT EASILY",
+    "scanDesc": "The Payment Code is the QR code used for Payment to the person (or) to the Counter at supermarkets, restaurants, cafes … which accept MytelPay Payment. You can pay money easily just with one scan.",
+    "shareTitle": "SHARE PERSONAL QR CODE AND RECEIVE QUICKLY",
+    "shareDesc": "Personal QR Code (My QR Code) is the code that represents your MytelPay account. You can send this QR code to anyone. QR code helps others to easily transfer money to you with just one scan of the QR code on MytelPay app.",
+    "instructionTitle": "Instruction for QR payment in MytelPay"
+  },
+  "topUp": {
+    "heroTitle": "Top Up With MytelPay",
+    "title": "Top up with MytelPay Wallet",
+    "speedTitle": "Super speed phone top up",
+    "speedDesc": "Perfect choice when using MytelPay E-Wallet to buy phone bills guaranteed to be the quickest and easiest.",
+    "incentiveTitle": "Enjoy money-back incentives",
+    "incentiveDesc": "Enjoy a discount after each successful transaction when using the service to buy phone bill on the MytelPay E-Wallet app. The refund will be immediately deposited into your MytelPay E-Wallet account.",
+    "chooseService": "CHOOSE SERVICES",
+    "instructionTitle": "Instruction for top up in MytelPay",
+    "comingSoon": "This function will be coming soon!"
+  },
+  "gameUtility": {
+    "comingSoon": "This function will be coming soon!"
+  },
+  "eCommerce": {
+    "comingSoon": "This function will be coming soon!"
+  },
+  "transferMoney": {
+    "heroTitle": "Transfer and Receive money With MytelPay",
+    "title": "Transfer and Receive Money through MytelPay",
+    "description": "Use MytelPay to transfer money quickly, conveniently, easily at anytime and anywhere.",
+    "whyMytelpay": "WHY MYTELPAY?",
+    "whyMytelpayDesc": "Perfect choice when using MytelPay to transfer your money guaranteed to be the completely free place with safest way.",
+    "advantages": "ADVANTAGES OF USING MYTELPAY WALLET",
+    "quickTransfer": "Quick Transfer",
+    "easyOperation": "Easy operation",
+    "simpleProcess": "Simple process",
+    "phoneTransfer": "Transfer Money via Phone Number instantly",
+    "feeDetail": "More detail about transfer fee"
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Explore our comprehensive range of digital payment services designed for your convenience",
+    "loading": "Loading services...",
+    "noServices": "No services available at the moment.",
+    "failedToLoad": "Failed to load services. Please try again.",
+    "tryAgain": "Try Again",
+    "learnMore": "Learn More",
+    "ctaTitle": "Ready to Get Started?",
+    "ctaSubtitle": "Download MytelPay now and enjoy all these amazing services",
+    "ctaButton": "Download MytelPay"
+  },
+  "common": {
+    "learnMore": "Learn More",
+    "close": "Close",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "promotion": "Promotions"
+  }
+}

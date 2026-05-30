@@ -1,0 +1,224 @@
+import { useState, useEffect, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router';
+import { Menu, X, ChevronDown, Newspaper, Megaphone, Smartphone } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import mytelpayLogo from '@/assets/images/mytelpay-logo.svg';
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from './ui/dropdown-menu';
+import { fetchDigitalApplications } from '../apis/api';
+import type { DigitalAppItem } from '../apis/api';
+
+interface NavLinkItem {
+  type: 'link';
+  path: string;
+  labelKey: string;
+  icon?: ReactNode;
+  show?: boolean;
+}
+
+interface NavDropdownItem {
+  type: 'dropdown';
+  path: string;
+  labelKey: string;
+  menuClassName?: string;
+  children: NavLinkItem[];
+  show?: boolean;
+}
+
+type NavItem = NavLinkItem | NavDropdownItem;
+
+export function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [apps, setApps] = useState<DigitalAppItem[]>([]);
+  const location = useLocation();
+  const { t } = useTranslation();
+
+  useEffect(() => {
+    fetchDigitalApplications().then(setApps).catch(() => setApps([]));
+  }, []);
+
+  const navLinks = [
+    { path: '/', label: t('nav.home') },
+    { path: '/services', label: t('nav.services') },
+    { path: '/download', label: t('nav.downloadPage') },
+    { path: '/agents', label: t('nav.findAgents') },
+    { path: '/about', label: t('nav.about') }
+  ];
+
+  const navItems: NavItem[] = [
+    { type: 'link', path: '/', labelKey: 'nav.home', show: true },
+    { type: 'link', path: '/services', labelKey: 'nav.services', show: true },
+    {
+      type: 'dropdown',
+      path: '/download',
+      labelKey: 'nav.downloadPage',
+      show: true,
+      menuClassName: 'min-w-[220px]',
+      children: [
+        { type: 'link', path: '/download', labelKey: 'nav.downloadPage', icon: <Smartphone className="h-5 w-5 flex-shrink-0" /> },
+      ],
+    },
+    {
+      type: 'dropdown',
+      path: '/news',
+      labelKey: 'nav.news',
+      show: true,
+      menuClassName: 'min-w-[160px]',
+      children: [
+        { type: 'link', path: '/news', labelKey: 'nav.news', icon: <Newspaper className="h-4 w-4" /> },
+        { type: 'link', path: '/promotion', labelKey: 'nav.promotion', icon: <Megaphone className="h-4 w-4" /> },
+      ],
+    },
+    { type: 'link', path: '/agents', labelKey: 'nav.findAgents', show: false },
+    { type: 'link', path: '/about', labelKey: 'nav.about', show: true },
+  ];
+
+  const linkClass = (path: string) =>
+    `relative px-2.5 lg:px-4 py-2 lg:py-2.5 text-xs lg:text-sm font-semibold rounded-lg transition-all whitespace-nowrap ${
+      location.pathname === path
+        ? 'nav-link-active text-[var(--primary)]'
+        : 'text-gray-700 hover:text-[var(--primary)] hover:bg-[var(--primary-soft)]/40'
+    }`;
+
+  return (
+    <header className="sticky top-0 z-50 w-full glass-header shadow-sm">
+      <div className="container mx-auto px-4">
+        <div className="flex h-16 md:h-20 items-center justify-between">
+          <Link to="/" className="flex items-center flex-shrink-0">
+            <img src={mytelpayLogo} alt="MytelPay" className="h-8 md:h-10 w-auto" />
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1">
+            {navItems.filter((item) => item.show !== false).map((item) =>
+              item.type === 'link' ? (
+                <Link key={item.path} to={item.path} className={linkClass(item.path)}>
+                  {t(item.labelKey)}
+                  {location.pathname === item.path && (
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[var(--primary)] shadow-lg shadow-[var(--primary)]/50"></span>
+                  )}
+                </Link>
+              ) : (
+                <DropdownMenu key={item.path}>
+                  <DropdownMenuTrigger className={`flex items-center gap-1 ${linkClass(item.path)} cursor-pointer`}>
+                    {t(item.labelKey)}
+                    <ChevronDown className="h-3.5 w-3.5" />
+                    {location.pathname === item.path && (
+                      <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[var(--primary)] shadow-lg shadow-[var(--primary)]/50"></span>
+                    )}
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="center" className={item.menuClassName}>
+                    {item.path === '/download' && apps.length > 0
+                      ? apps.map((app) => (
+                          <DropdownMenuItem key={app.appId} asChild className="focus:bg-[var(--primary-soft)]/40 focus:text-[var(--primary)]">
+                            <Link to={`/download/${app.appId}`} className="flex items-center gap-3 cursor-pointer font-medium">
+                              {app.appLogo ? (
+                                <img src={app.appLogo} alt="" className="w-6 h-6 rounded object-contain" />
+                              ) : (
+                                <Smartphone className="h-5 w-5 flex-shrink-0" />
+                              )}
+                              <span>{app.appName}</span>
+                            </Link>
+                          </DropdownMenuItem>
+                        ))
+                      : item.children.map((child) => (
+                          <DropdownMenuItem key={child.path} asChild className="focus:bg-[var(--primary-soft)]/40 focus:text-[var(--primary)]">
+                            <Link to={child.path} className={`cursor-pointer font-medium${child.icon ? ' gap-2' : ''}`}>
+                              {child.icon}
+                              <span>{t(child.labelKey)}</span>
+                            </Link>
+                          </DropdownMenuItem>
+                        ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )
+            )}
+            <div className="w-px h-8 bg-border/50 mx-2"></div>
+            <LanguageSwitcher />
+            <a
+              href="http://onelink.to/mytelpay"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-1 lg:ml-2 px-3 lg:px-6 py-2 lg:py-2.5 rounded-lg text-xs lg:text-sm font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg shadow-md whitespace-nowrap"
+              style={{ backgroundColor: 'var(--primary)', color: 'white' }}
+            >
+              {t('nav.download')}
+            </a>
+          </nav>
+
+          <button
+            className="md:hidden p-2 rounded-lg hover:bg-[var(--primary-soft)] transition-colors"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            {isMenuOpen ? (
+              <X className="h-7 w-7 text-[var(--primary)]" />
+            ) : (
+              <Menu className="h-7 w-7 text-[var(--primary)]" />
+            )}
+          </button>
+        </div>
+
+        {isMenuOpen && (
+          <nav className="md:hidden py-6 border-t border-border/50">
+            <div className="flex flex-col space-y-2">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`relative px-5 py-3.5 text-base font-semibold transition-all rounded-xl ${
+                    location.pathname === link.path
+                      ? 'bg-[var(--primary)] text-white shadow-lg'
+                      : 'text-gray-700 hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link
+                to="/news"
+                onClick={() => setIsMenuOpen(false)}
+                className={`relative px-5 py-3.5 text-base font-semibold transition-all rounded-xl ${
+                  location.pathname === '/news'
+                    ? 'bg-[var(--primary)] text-white shadow-lg'
+                    : 'text-gray-700 hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]'
+                }`}
+              >
+                {t('nav.news')}
+              </Link>
+              <Link
+                to="/promotion"
+                onClick={() => setIsMenuOpen(false)}
+                className={`relative px-5 py-3.5 text-base font-semibold transition-all rounded-xl ${
+                  location.pathname === '/promotion'
+                    ? 'bg-[var(--primary)] text-white shadow-lg'
+                    : 'text-gray-700 hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]'
+                }`}
+              >
+                {t('nav.promotion')}
+              </Link>
+              <div className="h-px bg-border my-3"></div>
+              <div className="px-5 py-2">
+                <LanguageSwitcher />
+              </div>
+              <a
+                href="http://onelink.to/mytelpay"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-5 px-5 py-3.5 rounded-xl text-base font-semibold text-center transition-all shadow-md"
+                style={{ backgroundColor: 'var(--primary)', color: 'white' }}
+              >
+                {t('nav.download')}
+              </a>
+            </div>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+}
