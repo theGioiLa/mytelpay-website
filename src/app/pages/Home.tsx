@@ -10,12 +10,12 @@ import { fetchLatestNews, fetchServices } from '../apis/api';
 import type { NewsItem, ServiceItem } from '../apis/api';
 
 const SERVICE_CODE_ROUTES: Record<string, string> = {
-  MONEY_TRANSFER: '/services/transfer-money',
-  QR_PAYMENT: '/services/qr-pay',
-  MOBILE_TOPUP: '/services/top-up',
-  GAME_CARDS: '/services/game-utility',
-  E_COMMERCE: '/services/e-commerce',
-  BILL_PAYMENT: '/services/payment-billing',
+  Transfer_money: '/services/transfer-money',
+  QR_Pay: '/services/qr-pay',
+  Topup: '/services/top-up',
+  Games_Utility: '/services/game-utility',
+  'E-Commerce': '/services/e-commerce',
+  Payment_Billing: '/services/payment-billing',
 };
 
 export function Home() {

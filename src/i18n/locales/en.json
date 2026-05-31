@@ -359,7 +359,68 @@
       "dispute": "Dispute Resolution",
       "changes": "Changes to Terms"
     },
-    "lastUpdated": "Last updated:"
+    "eligibilityContent": "Users must be legally eligible to use MytelPay services. Individuals must be at least 18 years old, or have legal guardian consent for minors. Organizations must be duly formed and operating under Myanmar law.",
+    "accountLevelsContent": "MytelPay offers three account levels with different transaction limits and KYC requirements:",
+    "dailyLimit": "Daily Limit:",
+    "monthlyLimit": "Monthly Limit:",
+    "maxBalance": "Max Balance:",
+    "kycRequirements": "KYC Requirements:",
+    "accountLevelsData": [
+      {
+        "level": "Level 1",
+        "type": "Individual",
+        "kyc": "ID evidence required on request (NRC preferred; driver's license/passport alternative)",
+        "dailyLimit": "100,000 MMK",
+        "monthlyLimit": "2,500,000 MMK",
+        "maxBalance": "400,000 MMK"
+      },
+      {
+        "level": "Level 2",
+        "type": "Individual",
+        "kyc": "SIM registration or ID verification (NRC preferred; driver's license/passport alternative)",
+        "dailyLimit": "1,000,000 MMK",
+        "monthlyLimit": "25,000,000 MMK",
+        "maxBalance": "2,000,000 MMK"
+      },
+      {
+        "level": "Level 3",
+        "type": "Registered Business",
+        "kyc": "Business registration + supporting account/business documents",
+        "dailyLimit": "2,000,000 MMK",
+        "monthlyLimit": "50,000,000 MMK",
+        "maxBalance": "20,000,000 MMK"
+      }
+    ],
+    "servicesContent": "MytelPay services include cash-in, cash-out, transfers, bill payment, merchant payment, and top-up. Registration requires a phone number and KYC identity details. Users warrant the accuracy and freshness of provided data. The provider may request additional evidence at any time for AML/CFT compliance.",
+    "transactionsContent": "Users authorize transaction records and instructions linked to account credentials. Processing may be delayed or failed due to system, network, or partner dependencies. The provider may request identity confirmation or reject/suspend instructions under defined risk/compliance conditions.",
+    "feesContent": "Fees are applied per published fee schedule. Fee changes may be notified in advance subject to regulatory/emergency constraints. The provider may debit your account for valid service fees and related liabilities.",
+    "securityContent": "Users are fully responsible for the secrecy and protection of credentials. Any suspected compromise requires immediate report/reset action. Unauthorized usage risk is shifted to users where account security duties are breached.",
+    "complaintsContent": "Complaints should be submitted within 30 days from the transaction date. Late submissions beyond that period may be rejected. Initial handling target is within 5 business days. If unresolved, follow-up handling may extend up to 10 additional business days with notice.",
+    "complaintsContact": "For complaints, contact our customer care hotline at 999 or 09688000999.",
+    "liabilityContent": "Broad exclusion/limitation for indirect, consequential, technical/network, third-party, force-majeure, and user-input errors. Liability carve-outs generally tied to severe negligence/intent as applicable.",
+    "terminationContent": "The provider may terminate or suspend accounts for inactivity, invalid information, suspicious behavior, or other policy/legal grounds. Users may request formal account closure following the prescribed process.",
+    "terminationNote": "Note: App uninstall alone does not close your wallet account. Formal closure requires a request and balance handling per policy/regulatory instruction.",
+    "disputeContent": "These terms are governed by Myanmar law. Disputes are subject to arbitration in Yangon under the Myanmar Arbitration Law (2016) framework, with hearing language in English.",
+    "changesContent": "These terms may be updated from time to time. Continued use of MytelPay services implies acceptance of updated terms.",
+    "lastUpdated": "Last updated:",
+    "lastUpdatedDate": "December 2025",
+    "companyName": "Mytel Wallet International Myanmar Co, LTD"
+  },
+  "download": {
+    "title": "Download MytelPay",
+    "subtitle": "Get the app and enjoy convenient mobile payments",
+    "downloadNow": "Download Now",
+    "scanQr": "Scan QR code to download",
+    "trusted": {
+      "title": "Trusted by Millions",
+      "subtitle": "Join over 5 million active users who trust MytelPay for their daily payment needs",
+      "stats": {
+        "users": { "value": "5M+", "label": "Active Users" },
+        "agents": { "value": "50K+", "label": "Agents" },
+        "merchants": { "value": "100K+", "label": "Merchants" },
+        "support": { "value": "24/7", "label": "Support" }
+      }
+    }
   },
   "footer": {
     "description": "The leading digital payment platform in Myanmar, improving quality of life through convenient and secure mobile wallet services.",

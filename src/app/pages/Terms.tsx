@@ -1,44 +1,29 @@
+import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { fadeUp } from '../utils/animation';
 import { FileText, AlertCircle } from 'lucide-react';
 
 export function Terms() {
-  const accountLevels = [
-    {
-      level: 'Level 1',
-      type: 'Individual',
-      kyc: 'ID evidence required on request (NRC preferred; driver\'s license/passport alternative)',
-      dailyLimit: '100,000 MMK',
-      monthlyLimit: '2,500,000 MMK',
-      maxBalance: '400,000 MMK'
-    },
-    {
-      level: 'Level 2',
-      type: 'Individual',
-      kyc: 'SIM registration or ID verification (NRC preferred; driver\'s license/passport alternative)',
-      dailyLimit: '1,000,000 MMK',
-      monthlyLimit: '25,000,000 MMK',
-      maxBalance: '2,000,000 MMK'
-    },
-    {
-      level: 'Level 3',
-      type: 'Registered Business',
-      kyc: 'Business registration + supporting account/business documents',
-      dailyLimit: '2,000,000 MMK',
-      monthlyLimit: '50,000,000 MMK',
-      maxBalance: '20,000,000 MMK'
-    }
-  ];
+  const { t } = useTranslation();
+  const accountLevels = t('terms.accountLevelsData', { returnObjects: true }) as Array<{
+    level: string;
+    type: string;
+    kyc: string;
+    dailyLimit: string;
+    monthlyLimit: string;
+    maxBalance: string;
+  }>;
 
   return (
     <div className="w-full">
-      <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)' }}>
-        <div className="container mx-auto px-4 py-16 md:py-24">
+      <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative overflow-hidden bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url("/assets/images/toc.png")' }}>
+        <div className="absolute inset-0 bg-gradient-to-br from-black/60 to-black/40" />
+        <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
           <div className="max-w-3xl mx-auto text-center text-white">
             <FileText className="h-16 w-16 mx-auto mb-6" />
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Terms & Conditions</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">{t('terms.title')}</h1>
             <p className="text-lg text-white/90">
-              Please read these terms carefully before using MytelPay services
+              {t('terms.subtitle')}
             </p>
           </div>
         </div>
@@ -51,9 +36,9 @@ export function Terms() {
               <div className="flex gap-3">
                 <AlertCircle className="h-6 w-6 flex-shrink-0" style={{ color: 'var(--warning)' }} />
                 <div>
-                  <h3 className="font-semibold mb-2">Important Notice</h3>
+                  <h3 className="font-semibold mb-2">{t('terms.notice')}</h3>
                   <p className="text-sm text-muted-foreground">
-                    By using MytelPay services, you agree to these terms and conditions. Please review them carefully.
+                    {t('terms.noticeText')}
                   </p>
                 </div>
               </div>
@@ -61,17 +46,16 @@ export function Terms() {
 
             <div className="prose prose-lg max-w-none space-y-8">
               <section>
-                <h2 className="text-2xl font-bold mb-4">1. Eligibility</h2>
+                <h2 className="text-2xl font-bold mb-4">1. {t('terms.sections.eligibility')}</h2>
                 <p className="text-muted-foreground">
-                  Users must be legally eligible to use MytelPay services. Individuals must be at least 18 years old,
-                  or have legal guardian consent for minors. Organizations must be duly formed and operating under Myanmar law.
+                  {t('terms.eligibilityContent')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">2. Account Levels and Limits</h2>
+                <h2 className="text-2xl font-bold mb-4">2. {t('terms.sections.accountLevels')}</h2>
                 <p className="text-muted-foreground mb-6">
-                  MytelPay offers three account levels with different transaction limits and KYC requirements:
+                  {t('terms.accountLevelsContent')}
                 </p>
                 <div className="space-y-4">
                   {accountLevels.map((level, index) => (
@@ -85,20 +69,20 @@ export function Terms() {
                       <div className="space-y-2 text-sm">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                           <div>
-                            <span className="font-medium">Daily Limit:</span>
+                            <span className="font-medium">{t('terms.dailyLimit')}</span>
                             <p className="text-muted-foreground">{level.dailyLimit}</p>
                           </div>
                           <div>
-                            <span className="font-medium">Monthly Limit:</span>
+                            <span className="font-medium">{t('terms.monthlyLimit')}</span>
                             <p className="text-muted-foreground">{level.monthlyLimit}</p>
                           </div>
                           <div>
-                            <span className="font-medium">Max Balance:</span>
+                            <span className="font-medium">{t('terms.maxBalance')}</span>
                             <p className="text-muted-foreground">{level.maxBalance}</p>
                           </div>
                         </div>
                         <div className="pt-2 border-t border-border mt-3">
-                          <span className="font-medium">KYC Requirements:</span>
+                          <span className="font-medium">{t('terms.kycRequirements')}</span>
                           <p className="text-muted-foreground">{level.kyc}</p>
                         </div>
                       </div>
@@ -108,94 +92,79 @@ export function Terms() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">3. Use of Services</h2>
+                <h2 className="text-2xl font-bold mb-4">3. {t('terms.sections.services')}</h2>
                 <p className="text-muted-foreground">
-                  MytelPay services include cash-in, cash-out, transfers, bill payment, merchant payment, and top-up.
-                  Registration requires a phone number and KYC identity details. Users warrant the accuracy and freshness
-                  of provided data. The provider may request additional evidence at any time for AML/CFT compliance.
+                  {t('terms.servicesContent')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">4. Transaction Processing</h2>
+                <h2 className="text-2xl font-bold mb-4">4. {t('terms.sections.transactions')}</h2>
                 <p className="text-muted-foreground">
-                  Users authorize transaction records and instructions linked to account credentials. Processing may be
-                  delayed or failed due to system, network, or partner dependencies. The provider may request identity
-                  confirmation or reject/suspend instructions under defined risk/compliance conditions.
+                  {t('terms.transactionsContent')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">5. Fees</h2>
+                <h2 className="text-2xl font-bold mb-4">5. {t('terms.sections.fees')}</h2>
                 <p className="text-muted-foreground">
-                  Fees are applied per published fee schedule. Fee changes may be notified in advance subject to
-                  regulatory/emergency constraints. The provider may debit your account for valid service fees and
-                  related liabilities.
+                  {t('terms.feesContent')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">6. Security Codes (OTP/PIN)</h2>
+                <h2 className="text-2xl font-bold mb-4">6. {t('terms.sections.security')}</h2>
                 <p className="text-muted-foreground">
-                  Users are fully responsible for the secrecy and protection of credentials. Any suspected compromise
-                  requires immediate report/reset action. Unauthorized usage risk is shifted to users where account
-                  security duties are breached.
+                  {t('terms.securityContent')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">7. Complaint Handling</h2>
+                <h2 className="text-2xl font-bold mb-4">7. {t('terms.sections.complaints')}</h2>
                 <p className="text-muted-foreground mb-4">
-                  Complaints should be submitted within 30 days from the transaction date. Late submissions beyond that
-                  period may be rejected. Initial handling target is within 5 business days. If unresolved, follow-up
-                  handling may extend up to 10 additional business days with notice.
+                  {t('terms.complaintsContent')}
                 </p>
                 <p className="text-muted-foreground">
-                  For complaints, contact our customer care hotline at 999 or 09688000999.
+                  {t('terms.complaintsContact')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">8. Limitation of Liability</h2>
+                <h2 className="text-2xl font-bold mb-4">8. {t('terms.sections.liability')}</h2>
                 <p className="text-muted-foreground">
-                  Broad exclusion/limitation for indirect, consequential, technical/network, third-party, force-majeure,
-                  and user-input errors. Liability carve-outs generally tied to severe negligence/intent as applicable.
+                  {t('terms.liabilityContent')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">9. Termination</h2>
+                <h2 className="text-2xl font-bold mb-4">9. {t('terms.sections.termination')}</h2>
                 <p className="text-muted-foreground mb-4">
-                  The provider may terminate or suspend accounts for inactivity, invalid information, suspicious behavior,
-                  or other policy/legal grounds. Users may request formal account closure following the prescribed process.
+                  {t('terms.terminationContent')}
                 </p>
                 <p className="text-muted-foreground">
-                  Note: App uninstall alone does not close your wallet account. Formal closure requires a request and
-                  balance handling per policy/regulatory instruction.
+                  {t('terms.terminationNote')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">10. Dispute Resolution</h2>
+                <h2 className="text-2xl font-bold mb-4">10. {t('terms.sections.dispute')}</h2>
                 <p className="text-muted-foreground">
-                  These terms are governed by Myanmar law. Disputes are subject to arbitration in Yangon under the
-                  Myanmar Arbitration Law (2016) framework, with hearing language in English.
+                  {t('terms.disputeContent')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">11. Changes to Terms</h2>
+                <h2 className="text-2xl font-bold mb-4">11. {t('terms.sections.changes')}</h2>
                 <p className="text-muted-foreground">
-                  These terms may be updated from time to time. Continued use of MytelPay services implies acceptance
-                  of updated terms.
+                  {t('terms.changesContent')}
                 </p>
               </section>
             </div>
 
             <div className="mt-12 p-6 bg-muted/30 rounded-[var(--radius-card)]">
               <p className="text-sm text-muted-foreground text-center">
-                Last updated: December 2025<br />
-                Mytel Wallet International Myanmar Co, LTD
+                {t('terms.lastUpdated')} {t('terms.lastUpdatedDate')}<br />
+                {t('terms.companyName')}
               </p>
             </div>
           </div>

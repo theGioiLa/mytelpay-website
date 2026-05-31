@@ -40,12 +40,31 @@ type NavItem = NavLinkItem | NavDropdownItem;
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [apps, setApps] = useState<DigitalAppItem[]>([]);
+  const [showHeader, setShowHeader] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
   const location = useLocation();
   const { t } = useTranslation();
 
   useEffect(() => {
     fetchDigitalApplications().then(setApps).catch(() => setApps([]));
   }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY <= 50) {
+        setShowHeader(true);
+      } else if (currentScrollY < lastScrollY) {
+        setShowHeader(true);
+      } else {
+        setShowHeader(false);
+      }
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
 
   const navItems: NavItem[] = [
     { type: 'link', path: '/', labelKey: 'nav.home', show: true },
@@ -83,7 +102,10 @@ export function Header() {
     }`;
 
   return (
-    <header className="sticky top-0 z-50 w-full glass-header shadow-sm">
+    <header
+      className={`fixed top-0 z-50 w-full glass-header shadow-sm transition-transform duration-300 ${
+        showHeader ? 'translate-y-0' : '-translate-y-full'
+      }`}>
       <div className="container mx-auto px-4">
         <div className="flex h-16 md:h-20 items-center justify-between">
           <Link to="/" className="flex items-center flex-shrink-0">
@@ -137,7 +159,7 @@ export function Header() {
             <div className="w-px h-8 bg-border/50 mx-2"></div>
             <LanguageSwitcher />
             <a
-              href="https://onelink.to/mytelpayeuv2"
+              href="http://onelink.to/mytelpayeuv2"
               target="_blank"
               rel="noopener noreferrer"
               className="ml-1 lg:ml-2 px-3 lg:px-6 py-2 lg:py-2.5 rounded-lg text-xs lg:text-sm font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg shadow-md whitespace-nowrap"
@@ -226,7 +248,7 @@ export function Header() {
                 <LanguageSwitcher />
               </div>
               <a
-                href="https://onelink.to/mytelpayeuv2"
+                href="http://onelink.to/mytelpayeuv2"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mx-5 px-5 py-3.5 rounded-xl text-base font-semibold text-center transition-all shadow-md"
