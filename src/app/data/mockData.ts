@@ -438,7 +438,7 @@ export const mockAppData = {
     },
     {
       storeType: 'APK',
-      storeUrl: 'http://onelink.to/mytelpay',
+      storeUrl: 'https://onelink.to/mytelpayeuv2',
     },
   ],
   features: [

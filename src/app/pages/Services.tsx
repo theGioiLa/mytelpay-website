@@ -175,7 +175,7 @@ export function Services() {
             {t('services.ctaSubtitle')}
           </p>
           <a
-            href="http://onelink.to/mytelpay"
+            href="https://onelink.to/mytelpayeuv2"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-10 py-5 rounded-xl text-white font-semibold text-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl"

@@ -137,7 +137,7 @@ export function Header() {
             <div className="w-px h-8 bg-border/50 mx-2"></div>
             <LanguageSwitcher />
             <a
-              href="http://onelink.to/mytelpay"
+              href="https://onelink.to/mytelpayeuv2"
               target="_blank"
               rel="noopener noreferrer"
               className="ml-1 lg:ml-2 px-3 lg:px-6 py-2 lg:py-2.5 rounded-lg text-xs lg:text-sm font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg shadow-md whitespace-nowrap"
@@ -226,7 +226,7 @@ export function Header() {
                 <LanguageSwitcher />
               </div>
               <a
-                href="http://onelink.to/mytelpay"
+                href="https://onelink.to/mytelpayeuv2"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mx-5 px-5 py-3.5 rounded-xl text-base font-semibold text-center transition-all shadow-md"

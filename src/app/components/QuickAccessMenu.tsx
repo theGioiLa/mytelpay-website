@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { Home, HelpCircle, FileText, Info, Shield, Newspaper, Menu as MenuIcon, X } from 'lucide-react';
+import { Home, HelpCircle, FileText, Info, Shield, Newspaper, Menu as MenuIcon, X, ArrowUp } from 'lucide-react';
 
 export function QuickAccessMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +16,7 @@ export function QuickAccessMenu() {
 
   return (
     <>
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center">
         {isOpen && (
           <div className="absolute bottom-16 right-0 mb-2 space-y-2">
             {menuItems.map((item, index) => (
@@ -39,8 +39,17 @@ export function QuickAccessMenu() {
         )}
 
         <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="flex items-center justify-center w-10 h-10 rounded-full shadow-[var(--shadow-lg)] transition-all duration-300 hover:scale-110 active:scale-95 mb-3"
+          style={{ backgroundColor: 'var(--primary-soft)' }}
+          aria-label="Scroll to top"
+        >
+          <ArrowUp className="h-5 w-5" style={{ color: 'var(--primary)' }} />
+        </button>
+
+        <button
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center justify-center w-14 h-14 rounded-full shadow-[var(--shadow-lg)] transition-all duration-300 hover:scale-110 active:scale-95"
+          className="flex items-center justify-center w-12 h-12 rounded-full shadow-[var(--shadow-lg)] transition-all duration-300 hover:scale-110 active:scale-95"
           style={{ backgroundColor: 'var(--primary)' }}
           aria-label="Quick access menu"
         >

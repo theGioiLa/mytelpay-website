@@ -549,7 +549,7 @@ Expanded Q/A captured:
   - A: Contact MytelPay Call Center (`999` or `09688000999`) and provide correct information; reset support is stated to be handled quickly.
 
 4. Q: How to join MytelPay?
-  - A: Download from App Store / Play Store or direct link `http://onelink.to/mytelpay`.
+  - A: Download from App Store / Play Store or direct link `https://onelink.to/mytelpayeuv2`.
   - Registration steps shown:
     - Step 1: Create/Activate new account
     - Step 2: Fill phone number, full name, date of birth
@@ -683,7 +683,7 @@ Q3. How to solve your locked account?
 
 Q4. How to join MytelPay?
 - Answer summary:
-  - Download from App Store or Play Store, or direct link http://onelink.to/mytelpay.
+  - Download from App Store or Play Store, or direct link https://onelink.to/mytelpayeuv2.
   - Register flow: Create account -> fill profile -> verification code -> set PIN -> completed.
 
 Q5. What is MytelPay?

@@ -178,7 +178,7 @@
     "items": {
       "general": [
         { "q": "What is MytelPay?", "a": "MytelPay is a super app for daily payment utilities. It offers free cash-in for wallet accounts, account-to-account and account-to-non-account transfers, top-up and discounted pin code purchases, fast utility bill payment, and cash-out via our find-store/agent function." },
-        { "q": "How to join MytelPay?", "a": "Download from App Store or Play Store, or visit http://onelink.to/mytelpay. Registration steps: 1) Create/Activate new account, 2) Fill phone number, full name, date of birth, 3) Enter verification code, 4) Set and confirm PIN, 5) Registration successful." },
+        { "q": "How to join MytelPay?", "a": "Download from App Store or Play Store, or visit https://onelink.to/mytelpayeuv2. Registration steps: 1) Create/Activate new account, 2) Fill phone number, full name, date of birth, 3) Enter verification code, 4) Set and confirm PIN, 5) Registration successful." },
         { "q": "Can we register MytelPay account with other operators?", "a": "Yes, account registration is supported with other operators beyond Mytel." },
         { "q": "How to solve your locked account?", "a": "Contact MytelPay Call Center at 999 or 09688000999 and provide correct information. Our support team will help you recover/reset your account quickly." },
         { "q": "How to update KYC?", "a": "Click \"Verify Now\" in the app and fill in the requested information. This helps you increase your transaction limits and unlock more features." }
@@ -260,18 +260,21 @@
       "whoWeAreSupportEmail": "Support Email:",
       "whoWeAreSupportEmailValue": "mytelpay.teamcare@gmail.com",
       "whoWeArePhone": "Phone:",
-      "whoWeArePhoneValue": "+95 9 694 880634",
+      "whoWeArePhoneValue": "+95 9 688 000999",
       "scope": "Scope of This Policy",
       "scopeDesc": "This Privacy Policy explains how we collect, use, disclose, store, and protect your information when you use the MytelPay mobile application, our websites, and related services. This Policy does not apply to third-party services (such as banks, merchants, billers, or telecom operators) that may be linked or integrated with MytelPay. Their own privacy policies apply.",
       "infoCollect": "Information We Collect",
       "infoCollectItems": [
         "Mobile phone number and account registration details",
-        "Profile information (name, date of birth, address)",
-        "Identity verification (KYC) information including national ID or passport details",
-        "Transaction history and wallet account identifiers",
-        "Device information and technical logs",
-        "Biometric data (managed by your device, not stored by MytelPay)",
-        "Location information (only with your permission)"
+        "Profile information (name, date of birth, address, if provided)",
+        "Customer support communications",
+        "Identity verification (KYC) information, including national ID or passport details, ID images, and selfie/liveness checks, where required by law",
+        "Wallet account identifiers and transaction history (transfers, payments, top-ups, bill payments)",
+        "Dates, amounts, and transaction references",
+        "Device model, operating system, app version, IP address, network information, crash and performance logs",
+        "Authentication logs such as OTP verification",
+        "Biometric data is managed by your device operating system and is not stored by MytelPay (fingerprint or Face ID)",
+        "Location information collected only if you grant permission, used for security, fraud prevention, and service availability"
       ],
       "howWeUse": "How We Use Your Information",
       "howWeUseItems": [
@@ -312,6 +315,8 @@
       ],
       "children": "Children's Privacy",
       "childrenDesc": "MytelPay is not intended for use by children. Minors may use the service only with the consent and involvement of a parent or legal guardian, in accordance with applicable laws.",
+      "thirdPartyLinks": "Third-Party Links",
+      "thirdPartyLinksDesc": "Our services may contain links to third-party websites or services. We are not responsible for their privacy practices.",
       "changes": "Changes to This Privacy Policy",
       "changesDesc": "We may update this Privacy Policy from time to time. Any changes will be published on our official website and effective upon posting. We encourage you to review this policy periodically.",
       "legal": "Legal Basis",

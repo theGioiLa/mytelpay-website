@@ -40,7 +40,7 @@ export function Guideline() {
     {
       step: 1,
       title: 'Download the App',
-      description: 'Download MytelPay from App Store or Google Play Store, or visit http://onelink.to/mytelpay'
+      description: 'Download MytelPay from App Store or Google Play Store, or visit https://onelink.to/mytelpayeuv2'
     },
     {
       step: 2,
@@ -179,7 +179,7 @@ export function Guideline() {
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <a
-                      href="http://onelink.to/mytelpay"
+                      href="https://onelink.to/mytelpayeuv2"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium text-white transition-all duration-300 hover:scale-105"

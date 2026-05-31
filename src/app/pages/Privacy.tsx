@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { fadeUp } from '../utils/animation';
-import { Shield, Lock, Eye, UserCheck, Globe, Database, FileCheck, AlertTriangle } from 'lucide-react';
+import { Shield, Lock, Eye, UserCheck, Globe, Database, FileCheck, AlertTriangle, ExternalLink } from 'lucide-react';
 
 export function Privacy() {
   const { t } = useTranslation();
@@ -158,6 +158,16 @@ export function Privacy() {
                 </div>
                 <p className="text-muted-foreground">
                   {t('privacy.sections.childrenDesc')}
+                </p>
+              </section>
+
+              <section>
+                <div className="flex items-center gap-3 mb-4">
+                  <ExternalLink className="h-8 w-8" style={{ color: 'var(--primary)' }} />
+                  <h2 className="text-2xl font-bold">{t('privacy.sections.thirdPartyLinks')}</h2>
+                </div>
+                <p className="text-muted-foreground">
+                  {t('privacy.sections.thirdPartyLinksDesc')}
                 </p>
               </section>
 

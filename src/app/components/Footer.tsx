@@ -1,7 +1,39 @@
 import { Link } from 'react-router';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { type LucideIcon, Phone, Mail, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 const mytelpayLogo = '/assets/images/mytelpay-logo.svg';
+
+type LinkItem = {
+  to: string;
+  labelKey: string;
+};
+
+type ContactItem = {
+  Icon: LucideIcon;
+  text: string;
+  isStart?: boolean;
+};
+
+const quickLinks: (LinkItem & { show: boolean })[] = [
+  { to: '/', labelKey: 'nav.home', show: true },
+  { to: '/services', labelKey: 'nav.services', show: true },
+  { to: '/download', labelKey: 'nav.downloadPage', show: true },
+  { to: '/agents', labelKey: 'nav.findAgents', show: false },
+  { to: '/news', labelKey: 'nav.news', show: true },
+];
+
+const legalLinks: LinkItem[] = [
+  { to: '/privacy', labelKey: 'nav.privacy' },
+  { to: '/terms', labelKey: 'nav.terms' },
+];
+
+const contactItems: ContactItem[] = [
+  { Icon: MapPin, text: 'No. 61-63, Zoological Garden Road, Yangon, Myanmar', isStart: true },
+  { Icon: Phone, text: '999 / 09688000999' },
+  { Icon: Mail, text: 'mytelpay_business@mytel.com.mm' },
+];
+
+const linkClass = 'text-sm text-muted-foreground hover:text-[var(--primary)] transition-colors';
 
 export function Footer() {
   const { t } = useTranslation();
@@ -22,68 +54,48 @@ export function Footer() {
           <div>
             <h3 className="font-semibold mb-4">{t('footer.quickLinks')}</h3>
             <ul className="space-y-2">
-              <li>
-                <Link to="/" className="text-sm text-muted-foreground hover:text-[var(--primary)] transition-colors">
-                  {t('nav.home')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="text-sm text-muted-foreground hover:text-[var(--primary)] transition-colors">
-                  {t('nav.services')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/download" className="text-sm text-muted-foreground hover:text-[var(--primary)] transition-colors">
-                  {t('nav.downloadPage')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/agents" className="text-sm text-muted-foreground hover:text-[var(--primary)] transition-colors">
-                  {t('nav.findAgents')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/news" className="text-sm text-muted-foreground hover:text-[var(--primary)] transition-colors">
-                  {t('nav.news')}
-                </Link>
-              </li>
+              {quickLinks.filter(link => link.show).map(link => (
+                <li key={link.to}>
+                  <Link to={link.to} className={linkClass}>
+                    {t(link.labelKey)}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h3 className="font-semibold mb-4">{t('footer.legal')}</h3>
             <ul className="space-y-2">
-              <li>
-                <Link to="/privacy" className="text-sm text-muted-foreground hover:text-[var(--primary)] transition-colors">
-                  {t('nav.privacy')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/terms" className="text-sm text-muted-foreground hover:text-[var(--primary)] transition-colors">
-                  {t('nav.terms')}
-                </Link>
-              </li>
+              {legalLinks.map(link => (
+                <li key={link.to}>
+                  <Link to={link.to} className={linkClass}>
+                    {t(link.labelKey)}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h3 className="font-semibold mb-4">{t('footer.contact')}</h3>
             <ul className="space-y-3">
-              <li className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: 'var(--primary)' }} />
-                <span className="text-sm text-muted-foreground">
-                  No. 61-63, Zoological Garden Road, Yangon, Myanmar
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 flex-shrink-0" style={{ color: 'var(--primary)' }} />
-                <span className="text-sm text-muted-foreground">999 / 09688000999</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 flex-shrink-0" style={{ color: 'var(--primary)' }} />
-                <span className="text-sm text-muted-foreground">mytelpay_business@mytel.com.mm</span>
-              </li>
+              {contactItems.map((item, idx) => (
+                <li key={idx} className={`flex ${item.isStart ? 'items-start' : 'items-center'} gap-2`}>
+                  <item.Icon className="h-4 w-4 flex-shrink-0" style={{ color: 'var(--primary)' }} />
+                  <span className="text-sm text-muted-foreground">{item.text}</span>
+                </li>
+              ))}
             </ul>
+            <div className="mt-8 flex justify-center md:justify-start">
+              <div className="bg-black/5 dark:bg-white/5 backdrop-blur-sm rounded-xl p-2.5 inline-flex items-center gap-3">
+                <img src="/assets/images/mytelpayv2_qr.png" alt="Download MytelPay" className="h-14 w-14 object-contain" />
+                <div>
+                  <p className="text-xs md:text-sm font-medium">Download Now</p>
+                  <p className="text-[10px] md:text-xs text-muted-foreground">Scan QR code</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -92,25 +104,6 @@ export function Footer() {
             <p className="text-sm text-muted-foreground text-center md:text-left">
               2026 {t('footer.rights')}
             </p>
-            <div className="flex items-center gap-4">
-              <a
-                href="http://onelink.to/mytelpay"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium hover:text-[var(--primary)] transition-colors"
-              >
-                {t('footer.downloadStore')}
-              </a>
-              <span className="text-muted-foreground">|</span>
-              <a
-                href="http://onelink.to/mytelpay"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium hover:text-[var(--primary)] transition-colors"
-              >
-                {t('footer.downloadPlay')}
-              </a>
-            </div>
           </div>
         </div>
       </div>

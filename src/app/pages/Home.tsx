@@ -134,7 +134,7 @@ export function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="http://onelink.to/mytelpay"
+                href="https://onelink.to/mytelpayeuv2"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-xl bg-[#D93079] text-white font-semibold text-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl"
@@ -395,7 +395,7 @@ export function Home() {
 
           <div className="text-center mt-16">
             <a
-              href="http://onelink.to/mytelpay"
+              href="https://onelink.to/mytelpayeuv2"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 px-10 py-5 rounded-xl bg-[#D93079] text-white font-semibold text-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl"
