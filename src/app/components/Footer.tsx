@@ -46,6 +46,7 @@ export function Footer() {
             <div className="mb-4">
               <img src={mytelpayLogo} alt="MytelPay" className="h-8 w-auto" />
             </div>
+            <h2 className='text-primary mb-4 italic'>Pay it your way.</h2>
             <p className="text-sm text-muted-foreground">
               {t('footer.description')}
             </p>
@@ -88,8 +89,8 @@ export function Footer() {
               ))}
             </ul>
             <div className="mt-8 flex justify-center md:justify-start">
-              <div className="bg-black/5 dark:bg-white/5 backdrop-blur-sm rounded-xl p-2.5 inline-flex items-center gap-3">
-                <img src="/assets/images/mytelpayv2_qr.png" alt="Download MytelPay" className="h-14 w-14 object-contain" />
+              <div className="bg-black/5 dark:bg-white/5 backdrop-blur-sm rounded-xl p-2.5 inline-flex items-center gap-3 hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
+                <img src="/assets/images/mytelpayv2_qr.png" alt="Download MytelPay" className="h-24 w-24 object-contain" />
                 <div>
                   <p className="text-xs md:text-sm font-medium">Download Now</p>
                   <p className="text-[10px] md:text-xs text-muted-foreground">Scan QR code</p>
