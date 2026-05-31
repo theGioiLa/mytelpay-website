@@ -178,7 +178,7 @@
     "items": {
       "general": [
         { "q": "What is MytelPay?", "a": "MytelPay is a super app for daily payment utilities. It offers free cash-in for wallet accounts, account-to-account and account-to-non-account transfers, top-up and discounted pin code purchases, fast utility bill payment, and cash-out via our find-store/agent function." },
-        { "q": "How to join MytelPay?", "a": "Download from App Store or Play Store, or visit https://onelink.to/mytelpayeuv2. Registration steps: 1) Create/Activate new account, 2) Fill phone number, full name, date of birth, 3) Enter verification code, 4) Set and confirm PIN, 5) Registration successful." },
+        { "q": "How to join MytelPay?", "a": "Download from App Store or Play Store, or visit http://onelink.to/mytelpayeuv2. Registration steps: 1) Create/Activate new account, 2) Fill phone number, full name, date of birth, 3) Enter verification code, 4) Set and confirm PIN, 5) Registration successful." },
         { "q": "Can we register MytelPay account with other operators?", "a": "Yes, account registration is supported with other operators beyond Mytel." },
         { "q": "How to solve your locked account?", "a": "Contact MytelPay Call Center at 999 or 09688000999 and provide correct information. Our support team will help you recover/reset your account quickly." },
         { "q": "How to update KYC?", "a": "Click \"Verify Now\" in the app and fill in the requested information. This helps you increase your transaction limits and unlock more features." }
@@ -233,10 +233,26 @@
       "comingSoon": "Coming Soon"
     },
     "registration": {
-      "title": "Account Registration Guide"
+      "title": "Account Registration Guide",
+      "steps": [
+        { "title": "Download the App", "description": "Download MytelPay from App Store or Google Play Store, or visit http://onelink.to/mytelpayeuv2" },
+        { "title": "Create Account", "description": "Tap \"Create Account\" and enter your mobile phone number" },
+        { "title": "Verify Phone", "description": "Enter the OTP code sent to your phone number" },
+        { "title": "Set Up Profile", "description": "Fill in your personal information (name, date of birth)" },
+        { "title": "Create PIN", "description": "Set a 6-digit PIN to secure your account" },
+        { "title": "Complete Setup", "description": "Your account is ready! Start by verifying your KYC to unlock higher limits" }
+      ]
     },
     "tips": {
-      "title": "General Tips & Best Practices"
+      "title": "General Tips & Best Practices",
+      "items": [
+        { "title": "Keep Your PIN Secure", "description": "Never share your PIN with anyone. MytelPay staff will never ask for your PIN." },
+        { "title": "Enable Biometric Login", "description": "Use fingerprint or face recognition for faster and more secure login." },
+        { "title": "Verify KYC Early", "description": "Complete KYC verification to enjoy higher transaction limits and all features." },
+        { "title": "Check Transaction Details", "description": "Always verify recipient information and amounts before confirming transactions." },
+        { "title": "Keep App Updated", "description": "Regularly update the MytelPay app to access new features and security improvements." },
+        { "title": "Contact Support if Needed", "description": "If you face any issues, contact our 24/7 support at 999 or 09688000999." }
+      ]
     },
     "needHelp": {
       "title": "Need More Help?",
@@ -463,5 +479,9 @@
     "error": "Error",
     "success": "Success",
     "promotion": "Promotions"
+  },
+  "quickAccess": {
+    "menu": "Quick access menu",
+    "scrollToTop": "Scroll to top"
   }
 }

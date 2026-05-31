@@ -25,8 +25,18 @@ export function FAQ() {
 
   return (
     <div className="w-full">
-      <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)' }}>
-        <div className="container mx-auto px-4 py-16 md:py-24">
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        variants={fadeUp}
+        className="relative overflow-hidden bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: 'url("/assets/images/faq.png")',
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-br from-black/60 to-black/40" />
+        <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
           <div className="max-w-3xl mx-auto text-center text-white">
             <HelpCircle className="h-16 w-16 mx-auto mb-6" />
             <h1 className="text-4xl md:text-5xl font-bold mb-6">{t('faq.title')}</h1>

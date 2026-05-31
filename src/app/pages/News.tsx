@@ -147,7 +147,7 @@ export function News() {
                     >
                       <Link
                         to={`/news/${item.id}`}
-                        className="flex flex-col glass-card rounded-[var(--radius-card)] overflow-hidden transition-all duration-300 hover:shadow-[var(--shadow-md)] hover:scale-105 group w-full"
+                        className="flex flex-col glass-card rounded-[var(--radius-card)] overflow-hidden shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 group w-full"
                       >
                         {item.thumbnail && (
                           <div className="relative h-48 overflow-hidden bg-muted flex-shrink-0">

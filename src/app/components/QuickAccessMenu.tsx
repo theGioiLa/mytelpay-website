@@ -1,17 +1,19 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Home, HelpCircle, FileText, Info, Shield, Newspaper, Menu as MenuIcon, X, ArrowUp } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export function QuickAccessMenu() {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   const menuItems = [
-    { icon: Home, label: 'Home', path: '/' },
-    { icon: Info, label: 'About Us', path: '/about' },
-    { icon: Newspaper, label: 'News', path: '/news' },
-    { icon: HelpCircle, label: 'FAQ', path: '/faq' },
-    { icon: FileText, label: 'Guidelines', path: '/guideline' },
-    { icon: Shield, label: 'Privacy', path: '/privacy' }
+    { icon: Home, labelKey: 'nav.home', path: '/' },
+    { icon: Info, labelKey: 'nav.about', path: '/about' },
+    { icon: Newspaper, labelKey: 'nav.news', path: '/news' },
+    { icon: HelpCircle, labelKey: 'nav.faq', path: '/faq' },
+    { icon: FileText, labelKey: 'nav.guidelines', path: '/guideline' },
+    { icon: Shield, labelKey: 'nav.privacy', path: '/privacy' }
   ];
 
   return (
@@ -32,7 +34,7 @@ export function QuickAccessMenu() {
                 <div className="flex items-center justify-center w-10 h-10 rounded-full transition-colors" style={{ backgroundColor: 'var(--primary-soft)' }}>
                   <item.icon className="h-5 w-5 transition-colors" style={{ color: 'var(--primary)' }} />
                 </div>
-                <span className="text-sm font-medium whitespace-nowrap pr-2">{item.label}</span>
+                <span className="text-sm font-medium whitespace-nowrap pr-2">{t(item.labelKey)}</span>
               </Link>
             ))}
           </div>
@@ -42,7 +44,7 @@ export function QuickAccessMenu() {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="flex items-center justify-center w-10 h-10 rounded-full shadow-[var(--shadow-lg)] transition-all duration-300 hover:scale-110 active:scale-95 mb-3"
           style={{ backgroundColor: 'var(--primary-soft)' }}
-          aria-label="Scroll to top"
+          aria-label={t('quickAccess.scrollToTop')}
         >
           <ArrowUp className="h-5 w-5" style={{ color: 'var(--primary)' }} />
         </button>
@@ -51,7 +53,7 @@ export function QuickAccessMenu() {
           onClick={() => setIsOpen(!isOpen)}
           className="flex items-center justify-center w-12 h-12 rounded-full shadow-[var(--shadow-lg)] transition-all duration-300 hover:scale-110 active:scale-95"
           style={{ backgroundColor: 'var(--primary)' }}
-          aria-label="Quick access menu"
+          aria-label={t('quickAccess.menu')}
         >
           {isOpen ? (
             <X className="h-6 w-6 text-white" />

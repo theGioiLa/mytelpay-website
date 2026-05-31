@@ -87,7 +87,7 @@ export function Home() {
     <div className="w-full">
       {/* Hero with Carousel */}
       <section className="relative">
-        <div className="sm:container sm:mx-auto pb-16 md:pb-20">
+        <div className="w-full pb-16 xl:pb-20">
           <PromotionCarousel />
         </div>
       </section>

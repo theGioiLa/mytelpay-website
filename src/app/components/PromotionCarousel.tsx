@@ -87,7 +87,7 @@ export function PromotionCarousel() {
   }
 
   return (
-    <div className="w-full overflow-hidden shadow-2xl xl:pt-8">
+    <div className="w-full overflow-hidden shadow-2xl xl:p-8">
       <Slider {...settings}>
         {promotions.map((promo) => {
           const title = i18n.language === 'my' && promo.titleMm ? promo.titleMm : promo.title;
