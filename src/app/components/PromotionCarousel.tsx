@@ -78,7 +78,7 @@ export function PromotionCarousel() {
 
   if (loading) {
     return (
-      <div className="w-full h-[500px] bg-gradient-to-br from-gray-100 to-gray-50 animate-pulse"></div>
+      <div className="w-full h-[300px] md:h-[400px] lg:h-[500px] bg-gradient-to-br from-gray-100 to-gray-50 animate-pulse"></div>
     );
   }
 
@@ -87,20 +87,20 @@ export function PromotionCarousel() {
   }
 
   return (
-    <div className="w-full overflow-hidden shadow-2xl xl:p-8">
+    <div className="w-full overflow-hidden xl:p-8">
       <Slider {...settings}>
         {promotions.map((promo) => {
           const title = i18n.language === 'my' && promo.titleMm ? promo.titleMm : promo.title;
           const desc = i18n.language === 'my' && promo.shortDescriptionMm ? promo.shortDescriptionMm : promo.shortDescription;
           return (
           <div key={promo.id}>
-            <div className="relative h-[500px] w-full overflow-hidden xl:rounded-2xl">
+            <div className="relative h-[300px] md:h-[400px] lg:h-[500px] w-full overflow-hidden xl:rounded-2xl">
               {promo.hot && (
                 <div className="absolute top-4 right-4 z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500 text-white text-sm font-semibold shadow-xl">
                   🎉 {t('promotion.hotPromotion')}
                 </div>
               )}
-              {/* Background Image with Overlay */}
+              {/* Background Image with dark overlay */}
               <div className="absolute inset-0">
                 {promo.thumbnail ? (
                   <>
@@ -117,7 +117,7 @@ export function PromotionCarousel() {
                         }
                       }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30"></div>
                   </>
                 ) : (
                   <div className="w-full h-full bg-gradient-to-br from-[#D93079] via-[#A51F5D] to-[#1E293B]"></div>
@@ -125,15 +125,23 @@ export function PromotionCarousel() {
               </div>
 
               {/* Content */}
-              <div className="relative h-full flex items-end">
-                <div className="container mx-auto pb-16">
-                  <div className="max-w-3xl">
+              <div className="relative h-full flex items-center">
+                <div className="container mx-auto px-6 md:px-10">
+                  <div className="max-w-3xl bg-black/40 backdrop-blur-sm rounded-2xl p-4 sm:p-6 md:p-8 border border-white/10 space-y-3 sm:space-y-4 lg:space-y-8">
+                    <h2 className="text-white text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold leading-normal">
+                      {title}
+                    </h2>
+                    {desc && (
+                      <p className="text-gray-200 text-sm sm:text-base md:text-lg leading-relaxed md:leading-loose line-clamp-2 sm:line-clamp-3">
+                        {desc}
+                      </p>
+                    )}
                     <Link
                       to={`/promotion/${promo.id}`}
-                      className="ml-4 inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-semibold transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+                      className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-primary text-white text-sm sm:text-base font-semibold transition-all duration-300 hover:scale-105 hover:shadow-2xl"
                     >
                       {t('promotion.learnMore')}
-                      <ArrowRight className="h-5 w-5" />
+                      <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
                 </div>

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router';
+import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router';
 import { motion, AnimatePresence } from 'motion/react';
 import { Layout } from './components/Layout';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -70,11 +70,11 @@ function AnimatedRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ScrollToTop />
       <Layout>
         <AnimatedRoutes />
       </Layout>
-    </BrowserRouter>
+    </HashRouter>
   );
 }

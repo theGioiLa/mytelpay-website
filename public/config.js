@@ -1,3 +1,3 @@
 window.CONFIG = {
-  baseUrl: "https://apis-uat.mytelpay.com.mm:8000/homepage/api"
+  baseUrl: "https://mytelpay.mytel.com.mm:8000/mytelpay-website-be/api"
 };

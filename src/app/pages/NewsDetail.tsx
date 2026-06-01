@@ -293,7 +293,7 @@ export function NewsDetail() {
 
               {/* Sidebar */}
               <aside className="lg:col-span-1">
-                <div className="sticky top-24 space-y-8">
+                <div className="top-24 lg:sticky space-y-8">
                   {/* Related News */}
                   {relatedNews.length > 0 && (
                     <div className="glass-card p-6 rounded-[var(--radius-xl)]">

@@ -9,9 +9,9 @@ interface LayoutProps {
 
 export function Layout({ children }: LayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col bg-background overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-background overflow-x-clip">
       <Header />
-      <main className="flex-1 pb-24">
+      <main className="flex-1 flex flex-col pb-24 pt-16 md:pt-20">
         {children}
       </main>
       <Footer />

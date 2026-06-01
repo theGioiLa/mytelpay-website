@@ -13,6 +13,7 @@ yarn-error.log
 
 # IDEs and editors
 .idea/
+.opencode/
 .project
 .classpath
 .c9/

@@ -44,9 +44,29 @@
       "cashin": "Cash-in",
       "cashinDesc": "Add money from banks and cards"
     },
+    "features": {
+      "badge": "Why MyTelPay",
+      "secure": {
+        "title": "Secure & Reliable",
+        "desc": "Protected by advanced encryption and multi-factor authentication to keep your money safe"
+      },
+      "instant": {
+        "title": "Lightning Fast",
+        "desc": "Send and receive money instantly with real-time transaction processing"
+      },
+      "global": {
+        "title": "Global Reach",
+        "desc": "Send money across borders and make international payments with ease"
+      },
+      "rewards": {
+        "title": "Rewards & Cashback",
+        "desc": "Earn exciting cashback and rewards on every transaction you make"
+      }
+    },
     "categories": {
       "title": "What You Can Pay For",
       "subtitle": "From utilities to entertainment, we've got you covered",
+      "count": "{{count}} categories and growing",
       "items": [
         "Top-up & Data",
         "Internet Bills",
