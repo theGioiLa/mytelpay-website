@@ -17,7 +17,7 @@ export function LanguageSwitcher() {
     >
       <Languages className="h-3.5 w-3.5 lg:h-4 lg:w-4 text-[var(--primary)]" />
       <span className="text-xs lg:text-sm font-semibold text-gray-700">
-        {i18n.language === 'en' ? 'မြန်မာ' : 'EN'}
+        {i18n.language === 'en' ? 'EN' : 'မြန်မာ'}
       </span>
     </button>
   );

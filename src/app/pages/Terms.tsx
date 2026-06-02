@@ -123,13 +123,6 @@ export function Terms() {
 
   const limitTableData = [
     {
-      tier: 'Level 1 (individuals only)',
-      kyc: 'Presentation of ID (the national ID is first priority, driving license is second priority or passport) is required if and when necessary',
-      daily: '100,000 Kyat',
-      monthly: '2,500,000 Kyat',
-      maxBalance: '400,000 Kyat',
-    },
-    {
       tier: 'Level 2 (individuals only)',
       kyc: 'SIM registration or (the national ID is first priority, driving license is second priority or passport) is required to submit',
       daily: '1,000,000 Kyat',
@@ -234,7 +227,7 @@ export function Terms() {
                   { key: 'kyc' as const, label: 'KYC/CDD', align: 'text-left' as const },
                 ]).map((row, ri) => (
                   <tr key={row.key} className={`${ri < 3 ? 'border-b border-border' : ''} hover:bg-gray-50/50 transition-colors`}>
-                    <td className={`p-4 font-semibold align-top whitespace-pre-line`}>{row.label}</td>
+                    <td className={`p-4 font-semibold align-top whitespace-nowrap`}>{row.label}</td>
                     {limitTableData.map((d, ci) => (
                       <td key={ci} className={`p-4 text-muted-foreground align-top text-xs leading-relaxed ${row.align} ${row.key === 'kyc' ? '' : 'whitespace-nowrap'}`}>
                         {d[row.key]}

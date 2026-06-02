@@ -32,7 +32,6 @@ const SERVICE_CODE_ROUTES: Record<string, string> = {
 const stats = [
   { value: '5M+', labelKey: 'home.stats.users', icon: Users },
   { value: '50K+', labelKey: 'home.stats.agents', icon: MapPin },
-  { value: '100K+', labelKey: 'home.stats.merchants', icon: CreditCard },
   { value: '24/7', labelKey: 'home.stats.support', icon: Headphones },
 ];
 
@@ -43,6 +42,7 @@ interface Partner {
 
 const partners: Partner[] = [
   { name: 'KBZ Bank', icon: '/assets/images/kbz.png' },
+  { name: 'CBM ', icon: '/assets/images/cbm.png' },
   { name: 'CB Bank ', icon: '/assets/images/cb.png' },
   { name: 'MTB Bank', icon: '/assets/images/mtb.png' },
   { name: 'MOE', icon: '/assets/images/moe-edu.png' },
@@ -51,6 +51,8 @@ const partners: Partner[] = [
   { name: 'MPT', icon: '/assets/images/mpt.png' },
   { name: 'TV360', icon: '/assets/images/tv360.jpg' },
   { name: 'AYA Bank', icon: '/assets/images/aya.png' },
+  { name: 'Sky Net', icon: '/assets/images/sky-net.png' },
+  { name: 'Aung Bar Lay', icon: '/assets/images/aung-bar-lay.jpg' },
 ];
 
 const whyChooseUs = [
@@ -208,7 +210,7 @@ export function Home() {
             <button
               onClick={() => partnerSliderRef.current?.slickPrev()}
               className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center text-gray-600 hover:text-[var(--primary)] hover:border-[var(--primary)]/30 transition-all hover:scale-110"
-              aria-label="Previous"
+              aria-label={t('common.previous')}
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -240,7 +242,7 @@ export function Home() {
             <button
               onClick={() => partnerSliderRef.current?.slickNext()}
               className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center text-gray-600 hover:text-[var(--primary)] hover:border-[var(--primary)]/30 transition-all hover:scale-110"
-              aria-label="Next"
+              aria-label={t('common.next')}
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -264,14 +266,14 @@ export function Home() {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Growing Every Day
+              {t('home.stats.title')}
             </h2>
             <p className="text-white/70 text-lg max-w-2xl mx-auto">
-              Millions trust MytelPay for their everyday financial needs
+              {t('home.stats.subtitle')}
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {stats.map((stat, index) => (
               <motion.div
                 key={index}
@@ -285,7 +287,7 @@ export function Home() {
                   <stat.icon className="h-7 w-7 text-white" />
                 </div>
                 <div className="text-4xl md:text-5xl font-bold text-white mb-1 tracking-tight">
-                  {stat.value.includes('+') || stat.value.includes('/') ? (
+                  {stat.value.includes('+') ? (
                     <CountUp value={stat.value} />
                   ) : (
                     stat.value
@@ -449,7 +451,7 @@ export function Home() {
           >
             <div className="text-center mb-10">
               <h3 className="text-2xl font-bold text-gray-900 mb-3">
-                Pay for Everything
+                {t('home.categories.payForEverything')}
               </h3>
               <p className="text-gray-500">
                 {t('home.categories.count', { count: usageCategories.length })}
@@ -564,29 +566,28 @@ export function Home() {
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-600 text-sm font-semibold mb-6 border border-emerald-100">
                 <BadgeCheck className="h-4 w-4" />
-                Secure & Reliable
+                {t('home.security.badge')}
               </div>
               <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900 leading-tight">
-                Your Money,<br />
-                <span className="text-[var(--primary)]">Fully Protected</span>
+                {t('home.security.title')}<br />
+                <span className="text-[var(--primary)]">{t('home.security.titleHighlight')}</span>
               </h2>
               <p className="text-gray-500 text-lg mb-8 leading-relaxed">
-                Industry-leading security measures to keep your transactions safe.
-                End-to-end encryption, biometric authentication, and 24/7 monitoring.
+                {t('home.security.subtitle')}
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: Fingerprint, label: 'Biometric & PIN Authentication', desc: 'Multi-layer security for every transaction' },
-                  { icon: Shield, label: 'End-to-End Encryption', desc: 'Your data is protected at every step' },
-                  { icon: RefreshCw, label: 'Real-time Fraud Monitoring', desc: 'AI-powered detection system active 24/7' },
+                  { icon: Fingerprint, labelKey: 'home.security.item1Label', descKey: 'home.security.item1Desc' },
+                  { icon: Shield, labelKey: 'home.security.item2Label', descKey: 'home.security.item2Desc' },
+                  { icon: RefreshCw, labelKey: 'home.security.item3Label', descKey: 'home.security.item3Desc' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 rounded-xl hover:bg-gray-50 transition-colors">
                     <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex-shrink-0">
                       <item.icon className="h-6 w-6" />
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-900">{item.label}</p>
-                      <p className="text-sm text-gray-500">{item.desc}</p>
+                      <p className="font-semibold text-gray-900">{t(item.labelKey)}</p>
+                      <p className="text-sm text-gray-500">{t(item.descKey)}</p>
                     </div>
                   </div>
                 ))}
@@ -601,37 +602,11 @@ export function Home() {
               className="relative"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-teal-600/20 rounded-3xl blur-3xl" />
-              <div className="relative bg-gradient-to-br from-gray-900 to-[#0B0F1A] rounded-3xl p-8 border border-white/10 shadow-2xl">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="flex gap-1.5">
-                    {['bg-red-500', 'bg-yellow-500', 'bg-green-500'].map((c, i) => (
-                      <div key={i} className={`w-3 h-3 rounded-full ${c}`} />
-                    ))}
-                  </div>
-                  <div className="flex-1 flex justify-center">
-                    <div className="px-4 py-1 rounded-full bg-white/5 text-white/50 text-xs font-medium">
-                      security.mytelpay.com
-                    </div>
-                  </div>
-                </div>
-                <div className="space-y-3 font-mono text-sm">
-                  {[
-                    { label: 'Encryption', status: 'AES-256', color: 'text-green-400' },
-                    { label: 'Auth', status: '2FA Enabled', color: 'text-green-400' },
-                    { label: 'Session', status: 'Secure (HTTPS)', color: 'text-green-400' },
-                    { label: 'Monitoring', status: 'Active 24/7', color: 'text-green-400' },
-                    { label: 'Compliance', status: 'PCI DSS', color: 'text-emerald-300' },
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
-                      <span className="text-gray-400">{item.label}</span>
-                      <div className="flex items-center gap-2">
-                        <CheckCircle className={`h-3.5 w-3.5 ${item.color}`} />
-                        <span className={`${item.color} font-semibold`}>{item.status}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <img
+                src="/assets/images/topup-1.png"
+                alt={t('common.appSecurityFeatures')}
+                className="relative rounded-3xl shadow-lg object-cover w-full h-auto"
+              />
             </motion.div>
           </div>
         </div>
@@ -783,13 +758,13 @@ export function Home() {
             </div>
             <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap justify-center gap-6 text-white/50 text-sm">
               <span className="flex items-center gap-1.5">
-                <Clock className="h-4 w-4" /> 24/7 Support
+                <Clock className="h-4 w-4" /> {t('home.cta.support247')}
               </span>
               <span className="flex items-center gap-1.5">
-                <BadgeCheck className="h-4 w-4" /> Free to Use
+                <BadgeCheck className="h-4 w-4" /> {t('home.cta.freeToUse')}
               </span>
               <span className="flex items-center gap-1.5">
-                <Shield className="h-4 w-4" /> Licensed & Regulated
+                <Shield className="h-4 w-4" /> {t('home.cta.licensed')}
               </span>
             </div>
           </motion.div>
