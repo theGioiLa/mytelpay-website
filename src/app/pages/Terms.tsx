@@ -145,6 +145,24 @@ export function Terms() {
   const isRefundSection = (title: string) =>
     title.includes('REFUND') || title.includes('ငွေပြန်အမ်း');
 
+  const subsectionRegex = /^(\s*)((?:\d+\.)+\d+|\d+\.|[a-z]\.|\([ivxlcdm]+\)|[\u1040-\u1049]+(?:\.[\u1040-\u1049]+)+|\([\u1000-\u1021]\))\s*/;
+  const renderBoldSubsection = (content: string, extraClass = '') => {
+    const lines = content.split('\n');
+    return (
+      <div className={`text-muted-foreground whitespace-pre-wrap leading-relaxed ${extraClass}`}>
+        {lines.map((line, i) => {
+          const m = line.match(subsectionRegex);
+          if (m) {
+            const suffix = m[2].endsWith('.') ? '' : '.';
+            const isSubItem = /^[a-z]\.$/.test(m[2]) || /^\([ivxlcdm]+\)$/.test(m[2]) || /^\([\u1000-\u1021]\)$/.test(m[2]);
+            return <p key={i} className={isSubItem ? 'ml-5' : ''}>{m[1]}<strong>{m[2]}{suffix}</strong>{line.slice(m[1].length + m[2].length)}</p>;
+          }
+          return <p key={i}>{line || '\u00A0'}</p>;
+        })}
+      </div>
+    );
+  };
+
   const renderSectionContent = (section: Section, index: number) => {
     if (isRefundSection(section.title)) {
       const refundData = currentLang === 'en' ? refundTableDataEn : refundTableDataMy;
@@ -161,7 +179,7 @@ export function Terms() {
           : '';
       return (
         <div>
-          <p className="text-muted-foreground whitespace-pre-wrap mb-6 leading-relaxed">{headPart}</p>
+          {renderBoldSubsection(headPart, 'mb-6')}
           <div className="overflow-x-auto rounded-xl border border-border bg-white shadow-sm mb-6">
             <table className="w-full text-sm">
               <thead>
@@ -186,14 +204,14 @@ export function Terms() {
             <AlertTriangle className="h-4 w-4 text-amber-600 flex-shrink-0 mt-0.5" />
             <p className="text-muted-foreground text-xs italic">{note}</p>
           </div>
-          {tailPart && <p className="text-muted-foreground whitespace-pre-wrap leading-relaxed">{tailPart}</p>}
+          {tailPart && renderBoldSubsection(tailPart)}
         </div>
       );
     }
     if (isLimitsSection(section.title)) {
       return (
         <div>
-          <p className="text-muted-foreground whitespace-pre-wrap mb-6 leading-relaxed">{section.content}</p>
+          {renderBoldSubsection(section.content, 'mb-6')}
           <div className="bg-gradient-to-r from-[var(--primary-soft)]/30 to-transparent rounded-xl p-4 mb-6">
             <p className="text-muted-foreground text-sm leading-relaxed">
               {currentLang === 'en'
@@ -351,11 +369,7 @@ export function Terms() {
         </div>
       );
     }
-    return (
-      <div>
-        <p className="text-muted-foreground whitespace-pre-wrap leading-relaxed">{section.content}</p>
-      </div>
-    );
+    return renderBoldSubsection(section.content);
   };
 
   return (
