@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { fadeUp } from '../utils/animation';
 import { FileText, UserPlus, Wallet, CreditCard, Send, AlertCircle } from 'lucide-react';
+import { SEO } from '../components/SEO';
 
 interface StepItem {
   title: string;
@@ -48,6 +49,8 @@ export function Guideline() {
   const generalTips = t('guideline.tips.items', { returnObjects: true }) as StepItem[];
 
   return (
+    <>
+    <SEO title="Guidelines" description="Step-by-step guides for MytelPay..." canonicalPath="/guideline" />
     <div className="w-full">
       <motion.section
         initial="hidden"
@@ -162,5 +165,6 @@ export function Guideline() {
         </div>
       </motion.section>
     </div>
+    </>
   );
 }

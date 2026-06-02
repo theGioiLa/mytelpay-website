@@ -6,6 +6,7 @@ import { fadeUp } from '../utils/animation';
 import { Loader2, ArrowLeft, Smartphone, ChevronRight, Star } from 'lucide-react';
 import { fetchDigitalApplicationDetail } from '../apis/api';
 import type { DigitalAppItem } from '../apis/api';
+import { SEO } from '../components/SEO';
 const qrCodeFallback = '/assets/images/mytelpayv2_qr.png';
 
 export function DownloadDetail() {
@@ -59,6 +60,8 @@ export function DownloadDetail() {
   const featDesc = i18n.language === 'my' ? app.featureDescriptionMm : app.featureDescription;
 
   return (
+    <>
+    <SEO title="Download App" description="Download MytelPay app details..." canonicalPath="/download/:appId" />
     <div className="w-full">
       <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="border-b border-border/30 bg-background/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4">
@@ -176,5 +179,6 @@ export function DownloadDetail() {
         </div>
       </motion.section>
     </div>
+    </>
   );
 }

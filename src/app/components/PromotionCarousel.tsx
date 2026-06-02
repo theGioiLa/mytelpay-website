@@ -6,6 +6,7 @@ import { Link } from 'react-router';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { fetchPromotions as fetchPromotionsApi } from '../apis/api';
+import { localeContent } from '../utils/shared';
 import '../../styles/carousel.css';
 
 interface PromotionItem {
@@ -90,8 +91,8 @@ export function PromotionCarousel() {
     <div className="w-full overflow-hidden xl:p-8">
       <Slider {...settings}>
         {promotions.map((promo) => {
-          const title = i18n.language === 'my' && promo.titleMm ? promo.titleMm : promo.title;
-          const desc = i18n.language === 'my' && promo.shortDescriptionMm ? promo.shortDescriptionMm : promo.shortDescription;
+          const title = localeContent(promo, 'title', i18n.language) || promo.title;
+          const desc = localeContent(promo, 'shortDescription', i18n.language) || promo.shortDescription;
           return (
           <div key={promo.id}>
             <div className="relative h-[300px] md:h-[400px] lg:h-[500px] w-full overflow-hidden xl:rounded-2xl">

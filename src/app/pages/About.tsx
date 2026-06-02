@@ -2,6 +2,7 @@ import { Target, Eye, Rocket, Users, Shield, Award } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { fadeUp, stagger, slideLeft, slideRight } from '../utils/animation';
+import { SEO } from '../components/SEO';
 
 export function About() {
   const { t } = useTranslation();
@@ -38,6 +39,8 @@ export function About() {
   ];
 
   return (
+    <>
+    <SEO title="About Us" description="Learn about MytelPay..." canonicalPath="/about" />
     <div className="w-full">
       <section className="relative overflow-hidden bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url("/assets/images/about-us.png")' }}>
         <div className="absolute inset-0 bg-gradient-to-br from-black/60 to-black/40" />
@@ -185,5 +188,6 @@ export function About() {
         </div>
       </motion.section>
     </div>
+    </>
   );
 }

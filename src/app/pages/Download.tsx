@@ -1,9 +1,12 @@
 import { motion } from 'motion/react';
 import { fadeUp } from '../utils/animation';
 import { Smartphone, CheckCircle } from 'lucide-react';
+import { SEO } from '../components/SEO';
 
 export function Download() {
   return (
+    <>
+    <SEO title="Download" description="Download the MytelPay app..." canonicalPath="/download" />
     <div className="w-full">
       <motion.section
         initial="hidden"
@@ -74,5 +77,6 @@ export function Download() {
         </div>
       </motion.section>
     </div>
+    </>
   );
 }

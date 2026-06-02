@@ -6,6 +6,7 @@ import { Share2, Scan } from 'lucide-react';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import { EasyToUse } from '../../components/EasyToUse';
+import { SEO } from '../../components/SEO';
 const qrHero = '/assets/images/qr-pay.jpeg';
 const qrFeature = '/assets/images/topup-1.png';
 
@@ -14,6 +15,8 @@ export function QrPay() {
   const [qrTab, setQrTab] = useState(0);
 
   return (
+    <>
+    <SEO title="QR Pay" description="Pay with QR code via MytelPay..." canonicalPath="/services/qr-pay" />
     <motion.div
       initial="hidden"
       animate="visible"
@@ -337,5 +340,6 @@ export function QrPay() {
         </motion.div>
       </div>
     </motion.div>
+    </>
   );
 }

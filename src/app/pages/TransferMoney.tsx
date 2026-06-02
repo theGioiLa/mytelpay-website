@@ -4,6 +4,7 @@ import { ArrowRight, Send, ShieldCheck, Gauge, Smartphone } from 'lucide-react';
 import { motion } from 'motion/react';
 import { fadeUp, slideLeft, slideRight } from '../utils/animation';
 import { EasyToUse } from '../components/EasyToUse';
+import { SEO } from '../components/SEO';
 const transferHero = '/assets/images/transfer-money.jpeg';
 const transferFeature = '/assets/images/transfer-money-1.png';
 
@@ -20,6 +21,8 @@ export function TransferMoney() {
   ];
 
   return (
+    <>
+    <SEO title="Money Transfer" description="Send and receive money instantly with MytelPay..." canonicalPath="/services/transfer-money" />
     <motion.div
       initial="hidden"
       animate="visible"
@@ -268,5 +271,6 @@ export function TransferMoney() {
         </motion.div>
       </div>
     </motion.div>
+    </>
   );
 }

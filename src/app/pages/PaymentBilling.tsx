@@ -4,6 +4,7 @@ import { Zap, Wifi, Satellite, Tv, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { fadeUp } from '../utils/animation';
 import { EasyToUse } from '../components/EasyToUse';
+import { SEO } from '../components/SEO';
 const paymentBillingImg = '/assets/images/payment-billing.jpeg';
 
 type ServiceKey = 'electricity' | 'ftth' | 'skynet' | 'tv360';
@@ -68,6 +69,8 @@ export function PaymentBilling() {
     ));
 
   return (
+    <>
+    <SEO title="Bill Payment" description="Pay your bills easily with MytelPay..." canonicalPath="/services/payment-billing" />
     <motion.div
       initial="hidden"
       animate="visible"
@@ -303,5 +306,6 @@ export function PaymentBilling() {
         </motion.div>
       </div>
     </motion.div>
+    </>
   );
 }

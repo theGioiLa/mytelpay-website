@@ -3,8 +3,8 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowRight, Smartphone, Wallet, Users, Calendar, TrendingUp,
-  Shield, Zap, Globe, Star, CheckCircle, Download,
-  ChevronRight, ChevronLeft, Sparkles, Clock, CreditCard, Gift,
+  Shield, Zap, Download, Gift, Star,
+  ChevronRight, ChevronLeft, Sparkles, Clock,
   ArrowDownToLine, Layers, Phone,
   MapPin, Headphones,
   Fingerprint, BadgeCheck, RefreshCw
@@ -14,23 +14,25 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import Skeleton from '@mui/material/Skeleton';
-import { fadeUp, stagger, scaleIn } from '../utils/animation';
+import { fadeUp, stagger } from '../utils/animation';
+import { SERVICE_CODE_ROUTES } from '../utils/shared';
 import { PromotionCarousel } from '../components/PromotionCarousel';
 import { fetchLatestNews, fetchServices } from '../apis/api';
 import { mockServices } from '../data/mockData';
 import type { NewsItem, ServiceItem } from '../apis/api';
+import { SEO } from '../components/SEO';
 
-const SERVICE_CODE_ROUTES: Record<string, string> = {
-  Transfer_money: '/services/transfer-money',
-  QR_Pay: '/services/qr-pay',
-  Topup: '/services/top-up',
-  Games_Utility: '/services/game-utility',
-  'E-Commerce': '/services/e-commerce',
-  Payment_Billing: '/services/payment-billing',
-};
+const cfg = () => window.CONFIG || {};
+const SITE_NAME = cfg().siteName || 'MytelPay';
+const SITE_URL = cfg().siteUrl || 'https://mytelpay.mytel.com.mm';
+const DEFAULT_DESCRIPTION = cfg().defaultDescription || "Myanmar's leading mobile payment platform. Send money, pay bills, top-up, and more with MytelPay.";
+const DEFAULT_OG_IMAGE = cfg().defaultOgImage || '/assets/images/mytelpay-logo.svg';
+const ADDRESS = cfg().address || { streetAddress: 'No. 61-63, Zoological Garden Road', addressLocality: 'Dagon Township', addressRegion: 'Yangon', addressCountry: 'MM' };
+const CONTACT_POINT = cfg().contactPoint || { telephone: '+95-9-688-000-999', contactType: 'customer service' };
+const SAME_AS: string[] = cfg().sameAs || ['https://www.facebook.com/mytelpay'];
 
 const stats = [
-  { value: '5M+', labelKey: 'home.stats.users', icon: Users },
+  { value: '1M+', labelKey: 'home.stats.users', icon: Users },
   { value: '50K+', labelKey: 'home.stats.agents', icon: MapPin },
   { value: '24/7', labelKey: 'home.stats.support', icon: Headphones },
 ];
@@ -42,10 +44,8 @@ interface Partner {
 
 const partners: Partner[] = [
   { name: 'KBZ Bank', icon: '/assets/images/kbz.png' },
-  { name: 'CBM ', icon: '/assets/images/cbm.png' },
   { name: 'CB Bank ', icon: '/assets/images/cb.png' },
   { name: 'MTB Bank', icon: '/assets/images/mtb.png' },
-  { name: 'MOE', icon: '/assets/images/moe-edu.png' },
   { name: 'MOE', icon: '/assets/images/moe-electric.jpg' },
   { name: 'Mytel', icon: '/assets/images/mytel.png' },
   { name: 'MPT', icon: '/assets/images/mpt.png' },
@@ -171,10 +171,9 @@ export function Home() {
     }
   };
 
-  const formatDate = (dateString: string) => {
+  const simpleDate = (dateString: string) => {
     try {
-      const [datePart] = dateString.split(' ');
-      return datePart;
+      return dateString.split(' ')[0];
     } catch {
       return dateString;
     }
@@ -183,6 +182,27 @@ export function Home() {
   const usageCategories = t('home.categories.items', { returnObjects: true }) as string[];
 
   return (
+    <>
+    <SEO title="Home" canonicalPath="/" />
+    <script type="application/ld+json">
+      {JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+        description: DEFAULT_DESCRIPTION,
+        address: {
+          '@type': 'PostalAddress',
+          ...ADDRESS,
+        },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          ...CONTACT_POINT,
+        },
+        sameAs: SAME_AS,
+      })}
+    </script>
     <div className="w-full overflow-hidden">
       {/* ───── HERO SLIDER ───── */}
       <section className="relative sm:container mx-auto min-h-[300px] md:min-h-[400px] lg:min-h-[70vh] overflow-hidden xl:mt-8">
@@ -222,7 +242,7 @@ export function Home() {
               slidesToShow={partnerSlides}
               slidesToScroll={1}
               autoplay
-              autoplaySpeed={3000}
+              autoplaySpeed={2000}
               swipeToSlide
               arrows={false}
             >
@@ -603,7 +623,7 @@ export function Home() {
             >
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-teal-600/20 rounded-3xl blur-3xl" />
               <img
-                src="/assets/images/topup-1.png"
+                src="/assets/images/home.png"
                 alt={t('common.appSecurityFeatures')}
                 className="relative rounded-3xl shadow-lg object-cover w-full h-auto"
               />
@@ -677,7 +697,7 @@ export function Home() {
                         <div className="p-5">
                           <div className="flex items-center gap-2 text-xs font-semibold mb-2 text-[var(--primary)]">
                             <Calendar className="h-3.5 w-3.5" />
-                            <span>{formatDate(newsItem.createdAt)}</span>
+                            <span>{simpleDate(newsItem.createdAt)}</span>
                           </div>
                           <h3 className="font-bold text-base mb-1.5 line-clamp-2 text-gray-900 group-hover:text-[var(--primary)] transition-colors">
                             {title}
@@ -771,5 +791,6 @@ export function Home() {
         </div>
       </section>
     </div>
+    </>
   );
 }

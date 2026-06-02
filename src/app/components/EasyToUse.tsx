@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import { Slider } from './Slider';
+import { DesktopLayout, TabletLayout, MobileLayout, renderBreakpoints } from './ResponsiveLayout';
 
 /* Electricity */
 const eImg1 = '/assets/images/easy-to-use/electric/1.jpg';
@@ -21,47 +22,35 @@ const ElectricBill = [
   { no: 6, text: 'Transaction successful.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။', image: eImg6 },
 ];
 
-/* FTTH Postpaid */
-const ftthPost1 = '/assets/images/easy-to-use/ftth/1.jpg';
-const ftthPost2 = '/assets/images/easy-to-use/ftth/2.jpg';
-const ftthPost3 = '/assets/images/easy-to-use/ftth/3.jpg';
-const ftthPost4 = '/assets/images/easy-to-use/ftth/4.jpg';
-const ftthPost5 = '/assets/images/easy-to-use/ftth/5.jpg';
-const ftthPost6 = '/assets/images/easy-to-use/ftth/6.jpg';
-const ftthPost7 = '/assets/images/easy-to-use/ftth/7.jpg';
-const ftthPost8 = '/assets/images/easy-to-use/ftth/8.jpg';
+/* FTTH - shared images */
+const ftthImgs = Array.from({ length: 8 }, (_, i) => `/assets/images/easy-to-use/ftth/${i + 1}.jpg`);
 
-/* FTTH Prepaid */
-const ftthPre1 = '/assets/images/easy-to-use/ftth/1.jpg';
-const ftthPre2 = '/assets/images/easy-to-use/ftth/2.jpg';
-const ftthPre3 = '/assets/images/easy-to-use/ftth/3.jpg';
-const ftthPre4 = '/assets/images/easy-to-use/ftth/4.jpg';
-const ftthPre5 = '/assets/images/easy-to-use/ftth/5.jpg';
-const ftthPre6 = '/assets/images/easy-to-use/ftth/6.jpg';
-const ftthPre7 = '/assets/images/easy-to-use/ftth/7.jpg';
-const ftthPre8 = '/assets/images/easy-to-use/ftth/8.jpg';
+const POSTPAID = Array.from({ length: 8 }, (_, i) => ({
+  no: i + 1,
+  text: [
+    'Click "Mytel FTTH".',
+    'Select FTTH account and Contract ID to make payment.',
+    'Confirm your account.',
+    'Select duration (12 month, 6 month, 3 month, 1 month).',
+    'Click "Confirm".',
+    'Enter your PIN number.',
+    'Enter your OTP code.',
+    'Transaction successful.',
+  ][i],
+  textMm: [
+    'Mytel FTTH ကိုနှိပ်ပါ။',
+    'ငွေပေးချေရန် FTTH အကောင့် နှင့် စာချုပ် ID ကို ရွေးပါ။',
+    'Postpaid ကိုရွေးချယ်ပြီး Postpaid ကိုနှိပ်ပါ။',
+    'ကြာချိန် (၁၂လ၊ ၆လ၊ ၃လ၊ ၁လ)ကို ရွေးပါ။',
+    'Confirm ကိုနှိပ်ပါ။',
+    'စကားဝှက် ကိုရိုက်ထည့်ပါ။',
+    'OTP ကုဒ်ကို ထည့်ပါ။',
+    'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။',
+  ][i],
+  image: ftthImgs[i],
+}));
 
-const POSTPAID = [
-  { no: 1, text: 'Click "Mytel FTTH".', textMm: 'Mytel FTTH ကိုနှိပ်ပါ။', image: ftthPost1 },
-  { no: 2, text: 'Select FTTH account and Contract ID to make payment.', textMm: 'ငွေပေးချေရန် FTTH အကောင့် နှင့် စာချုပ် ID ကို ရွေးပါ။', image: ftthPost2 },
-  { no: 3, text: 'Confirm your account.', textMm: 'Postpaid ကိုရွေးချယ်ပြီး Postpaid ကိုနှိပ်ပါ။', image: ftthPost3 },
-  { no: 4, text: 'Select duration (12 month, 6 month, 3 month, 1 month).', textMm: 'ကြာချိန် (၁၂လ၊ ၆လ၊ ၃လ၊ ၁လ)ကို ရွေးပါ။', image: ftthPost4 },
-  { no: 5, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: ftthPost5 },
-  { no: 6, text: 'Enter your PIN number.', textMm: 'စကားဝှက် ကိုရိုက်ထည့်ပါ။', image: ftthPost6 },
-  { no: 7, text: 'Enter your OTP code.', textMm: 'OTP ကုဒ်ကို ထည့်ပါ။', image: ftthPost7 },
-  { no: 8, text: 'Transaction successful.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။', image: ftthPost8 },
-];
-
-const PREPAID = [
-  { no: 1, text: 'Click "Mytel FTTH".', textMm: 'Mytel FTTH ကိုနှိပ်ပါ။', image: ftthPre1 },
-  { no: 2, text: 'Select FTTH account and Contract ID to make payment.', textMm: 'ငွေပေးချေရန် FTTH အကောင့် နှင့် စာချုပ် ID ကို ရွေးပါ။', image: ftthPre2 },
-  { no: 3, text: 'Confirm your account.', textMm: 'Postpaid ကိုရွေးချယ်ပြီး Postpaid ကိုနှိပ်ပါ။', image: ftthPre3 },
-  { no: 4, text: 'Select duration (12 month, 6 month, 3 month, 1 month).', textMm: 'ကြာချိန် (၁၂လ၊ ၆လ၊ ၃လ၊ ၁လ)ကို ရွေးပါ။', image: ftthPre4 },
-  { no: 5, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: ftthPre5 },
-  { no: 6, text: 'Enter your PIN number.', textMm: 'စကားဝှက် ကိုရိုက်ထည့်ပါ။', image: ftthPre6 },
-  { no: 7, text: 'Enter your OTP code.', textMm: 'OTP ကုဒ်ကို ထည့်ပါ။', image: ftthPre7 },
-  { no: 8, text: 'Transaction successful.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။', image: ftthPre8 },
-];
+const PREPAID = POSTPAID.map(s => ({ ...s }));
 
 /* Skynet */
 const skynet1 = '/assets/images/easy-to-use/skynet/1.jpg';
@@ -217,18 +206,6 @@ type EasyToUseProps = {
   service?: ServiceType;
 };
 
-function DesktopLayout({ children }: { children: React.ReactNode }) {
-  return <div className="hidden md:block">{children}</div>;
-}
-
-function TabletLayout({ children }: { children: React.ReactNode }) {
-  return <div className="hidden sm:block md:hidden">{children}</div>;
-}
-
-function MobileLayout({ children }: { children: React.ReactNode }) {
-  return <div className="block sm:hidden">{children}</div>;
-}
-
 function PrimarySliderWrapper({ children }: { children: React.ReactNode }) {
   return (
     <div className="px-12 pt-6">
@@ -303,16 +280,6 @@ function SlideContainer({ activeKey, direction, children }: { activeKey: string;
     <div key={activeKey} className={slideClass}>
       {children}
     </div>
-  );
-}
-
-function renderBreakpoints(desktop: React.ReactNode, tablet: React.ReactNode, mobile: React.ReactNode) {
-  return (
-    <>
-      <DesktopLayout>{desktop}</DesktopLayout>
-      <TabletLayout>{tablet}</TabletLayout>
-      <MobileLayout>{mobile}</MobileLayout>
-    </>
   );
 }
 

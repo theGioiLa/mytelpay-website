@@ -5,6 +5,7 @@ import { fadeUp, stagger, scaleIn } from '../utils/animation';
 import { FileText, Wallet, ArrowDownToLine, ArrowUpFromLine, ArrowRightLeft, Receipt, Store, Smartphone, AlertTriangle, ChevronDown, Menu, X, CheckCircle } from 'lucide-react';
 import { enContent, enSections } from '../data/termsEn';
 import { myContent, mySections } from '../data/termsMy';
+import { SEO } from '../components/SEO';
 
 type Section = { title: string; content: string };
 
@@ -373,6 +374,8 @@ export function Terms() {
   };
 
   return (
+    <>
+    <SEO title="Terms & Conditions" description="Terms and conditions for using MytelPay..." canonicalPath="/terms" />
     <div className="w-full min-h-0 flex-1 flex flex-col">
       {/* ───── HERO ───── */}
       <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative overflow-hidden bg-cover bg-center bg-no-repeat flex-shrink-0" style={{ backgroundImage: 'url("/assets/images/toc.png")' }}>
@@ -537,5 +540,6 @@ export function Terms() {
         </div>
       </section>
     </div>
+    </>
   );
 }

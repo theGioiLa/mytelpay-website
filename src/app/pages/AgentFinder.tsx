@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { fadeUp } from '../utils/animation';
 import { MapPin, Search, Phone, Clock, Navigation } from 'lucide-react';
+import { SEO } from '../components/SEO';
 
 interface Agent {
   id: string;
@@ -85,6 +86,8 @@ export function AgentFinder() {
   });
 
   return (
+    <>
+    <SEO title="Find Agents" description="Find MytelPay agents near you..." canonicalPath="/agents" />
     <div className="w-full">
       <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative overflow-hidden bg-gradient-to-br from-[#D93079] to-[#A51F5D] py-20">
         <div className="container mx-auto px-4 text-center text-white">
@@ -223,5 +226,6 @@ export function AgentFinder() {
         </div>
       </motion.section>
     </div>
+    </>
   );
 }

@@ -4,7 +4,9 @@ import { Calendar, TrendingUp, Loader2, ArrowLeft, Share2, Clock, ChevronRight }
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { fadeUp, slideLeft } from '../utils/animation';
+import { formatDate, localeContent } from '../utils/shared';
 import { fetchPromotionDetail, fetchPromotions } from '../apis/api';
+import { SEO } from '../components/SEO';
 
 interface PromotionItem {
   id: string;
@@ -55,22 +57,6 @@ export function PromotionDetail() {
       setError(t('promotion.failedToLoad'));
     } finally {
       setLoading(false);
-    }
-  };
-
-  const formatDate = (dateString: string) => {
-    try {
-      const [datePart] = dateString.split(' ');
-      const [year, month, day] = datePart.split('-');
-      const fullYear = year.length === 2 ? `20${year}` : year;
-      const date = new Date(`${fullYear}-${month}-${day}`);
-      return date.toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
-    } catch {
-      return dateString;
     }
   };
 
@@ -129,11 +115,13 @@ export function PromotionDetail() {
     );
   }
 
-  const currentTitle = i18n.language === 'my' && promotion.titleMm ? promotion.titleMm : promotion.title;
-  const currentDescription = i18n.language === 'my' && promotion.shortDescriptionMm ? promotion.shortDescriptionMm : promotion.shortDescription;
-  const currentContent = i18n.language === 'my' && promotion.contentMm ? promotion.contentMm : promotion.content;
+  const currentTitle = localeContent(promotion, 'title', i18n.language) || promotion.title;
+  const currentDescription = localeContent(promotion, 'shortDescription', i18n.language) || promotion.shortDescription;
+  const currentContent = localeContent(promotion, 'content', i18n.language) || promotion.content;
 
   return (
+    <>
+    <SEO title="Promotion Detail" description="View MytelPay promotion details..." canonicalPath="/promotion/:id" />
     <motion.div
       initial="hidden"
       animate="visible"
@@ -297,7 +285,7 @@ export function PromotionDetail() {
                       <h3 className="font-bold text-xl mb-6">{t('promotion.relatedPromotions')}</h3>
                       <div className="space-y-4">
                         {relatedPromotions.map((item) => {
-                          const relatedTitle = i18n.language === 'my' && item.titleMm ? item.titleMm : item.title;
+                          const relatedTitle = localeContent(item, 'title', i18n.language) || item.title;
                           return (
                             <Link
                               key={item.id}
@@ -362,5 +350,6 @@ export function PromotionDetail() {
         </div>
       </motion.section>
     </motion.div>
+    </>
   );
 }

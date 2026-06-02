@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { fadeUp } from '../utils/animation';
 import { Shield, Lock, Eye, UserCheck, Globe, Database, FileCheck, AlertTriangle, ExternalLink } from 'lucide-react';
+import { SEO } from '../components/SEO';
 
 export function Privacy() {
   const { t } = useTranslation();
@@ -30,6 +31,8 @@ export function Privacy() {
   ];
 
   return (
+    <>
+    <SEO title="Privacy Policy" description="Privacy policy for MytelPay..." canonicalPath="/privacy" />
     <div className="w-full">
       <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative overflow-hidden bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url("/assets/images/privacy.png")' }}>
         <div className="absolute inset-0 bg-gradient-to-br from-black/60 to-black/40" />
@@ -196,5 +199,6 @@ export function Privacy() {
         </div>
       </motion.section>
     </div>
+    </>
   );
 }

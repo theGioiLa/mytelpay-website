@@ -6,27 +6,13 @@ import { ArrowRight, Loader2, LayoutDashboard } from 'lucide-react';
 import { fetchServices } from '../apis/api';
 import type { ServiceItem as ServiceItemBase } from '../apis/api';
 import { fadeUp, fadeUpLight, stagger } from '../utils/animation';
+import { SERVICE_CODE_ROUTES, skeletonSx } from '../utils/shared';
 import Skeleton from '@mui/material/Skeleton';
+import { SEO } from '../components/SEO';
 
 interface ServiceItem extends ServiceItemBase {
   show: boolean;
 }
-
-const SERVICE_CODE_ROUTES: Record<string, string> = {
-  MONEY_TRANSFER: '/services/transfer-money',
-  QR_PAYMENT: '/services/qr-pay',
-  MOBILE_TOPUP: '/services/top-up',
-  GAME_CARDS: '/services/game-utility',
-  E_COMMERCE: '/services/e-commerce',
-  BILL_PAYMENT: '/services/payment-billing',
-};
-
-const skeletonSx = {
-  backgroundColor: 'color-mix(in srgb, var(--primary) 15%, transparent)',
-  '&::after': {
-    background: 'linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary) 25%, transparent), transparent)'
-  }
-};
 
 export function Services() {
   const { t } = useTranslation();
@@ -59,6 +45,8 @@ export function Services() {
   };
 
   return (
+    <>
+    <SEO title="Services" description="Explore our digital payment services..." canonicalPath="/services" />
     <div className="w-full">
       <motion.div
         initial="hidden"
@@ -187,5 +175,6 @@ export function Services() {
         </div>
       </section>
     </div>
+    </>
   );
 }

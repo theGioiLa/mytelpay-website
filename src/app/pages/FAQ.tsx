@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { fadeUp } from '../utils/animation';
 import { HelpCircle, ChevronDown, ChevronUp, Phone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { SEO } from '../components/SEO';
 
 interface FaqItem {
   q: string;
@@ -24,6 +25,8 @@ export function FAQ() {
   ];
 
   return (
+    <>
+    <SEO title="FAQ" description="Frequently asked questions about MytelPay..." canonicalPath="/faq" />
     <div className="w-full">
       <motion.section
         initial="hidden"
@@ -124,5 +127,6 @@ export function FAQ() {
         </div>
       </motion.section>
     </div>
+    </>
   );
 }

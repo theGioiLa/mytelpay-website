@@ -1,10 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
+import { SEO } from '../../components/SEO';
 
 export function GameUtility() {
   const { t } = useTranslation();
 
   return (
+    <>
+    <SEO title="Game & Utility" description="Purchase game cards and digital content..." canonicalPath="/services/games-utility" />
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="w-full min-h-[70vh] flex items-center justify-center px-4">
       <div className="text-center">
         <div className="mx-auto w-48 h-48 rounded-full bg-gradient-to-br from-pink-50 to-purple-50 flex items-center justify-center mb-8">
@@ -15,5 +18,6 @@ export function GameUtility() {
         <h2 className="text-2xl font-bold text-primary">{t('gameUtility.comingSoon')}</h2>
       </div>
     </motion.div>
+    </>
   );
 }

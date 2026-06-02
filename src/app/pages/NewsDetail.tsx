@@ -3,8 +3,10 @@ import { useParams, Link, useNavigate } from 'react-router';
 import { Calendar, TrendingUp, Loader2, ArrowLeft, Share2, Clock, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
-import { fadeUp, slideLeft, slideRight } from '../utils/animation';
+import { fadeUp, slideLeft } from '../utils/animation';
+import { formatDate, localeContent } from '../utils/shared';
 import { fetchNewsDetail, fetchNews } from '../apis/api';
+import { SEO } from '../components/SEO';
 
 interface NewsItem {
   id: string;
@@ -57,22 +59,6 @@ export function NewsDetail() {
       setError(t('news.detail.failedToLoad'));
     } finally {
       setLoading(false);
-    }
-  };
-
-  const formatDate = (dateString: string) => {
-    try {
-      const [datePart] = dateString.split(' ');
-      const [year, month, day] = datePart.split('-');
-      const fullYear = year.length === 2 ? `20${year}` : year;
-      const date = new Date(`${fullYear}-${month}-${day}`);
-      return date.toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
-    } catch {
-      return dateString;
     }
   };
 
@@ -132,11 +118,13 @@ export function NewsDetail() {
     );
   }
 
-  const currentTitle = i18n.language === 'my' && news.titleMm ? news.titleMm : news.title;
-  const currentDescription = i18n.language === 'my' && news.shortDescriptionMm ? news.shortDescriptionMm : news.shortDescription;
-  const currentContent = i18n.language === 'my' && news.contentMm ? news.contentMm : news.content;
+  const currentTitle = localeContent(news, 'title', i18n.language) || news.title;
+  const currentDescription = localeContent(news, 'shortDescription', i18n.language) || news.shortDescription;
+  const currentContent = localeContent(news, 'content', i18n.language) || news.content;
 
   return (
+    <>
+    <SEO title="News Detail" description="Read MytelPay news..." canonicalPath="/news/:id" />
     <motion.div
       initial="hidden"
       animate="visible"
@@ -300,7 +288,7 @@ export function NewsDetail() {
                       <h3 className="font-bold text-xl mb-6">{t('news.detail.relatedNews')}</h3>
                       <div className="space-y-4">
                         {relatedNews.map((item) => {
-                          const relatedTitle = i18n.language === 'my' && item.titleMm ? item.titleMm : item.title;
+                          const relatedTitle = localeContent(item, 'title', i18n.language) || item.title;
                           return (
                             <Link
                               key={item.id}
@@ -365,5 +353,6 @@ export function NewsDetail() {
         </div>
       </motion.section>
     </motion.div>
+    </>
   );
 }

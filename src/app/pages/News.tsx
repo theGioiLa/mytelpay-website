@@ -5,7 +5,9 @@ import { Calendar, TrendingUp, Search, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { fetchNews } from '../apis/api';
 import { fadeUp, fadeUpLight, stagger } from '../utils/animation';
+import { skeletonSx, formatDate, localeContent } from '../utils/shared';
 import Skeleton from '@mui/material/Skeleton';
+import { SEO } from '../components/SEO';
 
 interface NewsItem {
   id: string;
@@ -25,13 +27,6 @@ interface NewsItem {
   createdAt: string;
   updatedAt: string;
 }
-
-const skeletonSx = {
-  backgroundColor: 'color-mix(in srgb, var(--primary) 15%, transparent)',
-  '&::after': {
-    background: 'linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary) 25%, transparent), transparent)'
-  }
-};
 
 export function News() {
   const { t, i18n } = useTranslation();
@@ -56,23 +51,9 @@ export function News() {
     }
   };
 
-  const formatDate = (dateString: string) => {
-    try {
-      const [datePart] = dateString.split(' ');
-      const [year, month, day] = datePart.split('-');
-      const fullYear = year.length === 2 ? `20${year}` : year;
-      const date = new Date(`${fullYear}-${month}-${day}`);
-      return date.toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
-    } catch {
-      return dateString;
-    }
-  };
-
   return (
+    <>
+    <SEO title="News" description="Latest news and updates from MytelPay..." canonicalPath="/news" />
     <div className="w-full">
       <motion.div
         initial="hidden"
@@ -137,8 +118,8 @@ export function News() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {news.map((item) => {
-                  const title = i18n.language === 'my' && item.titleMm ? item.titleMm : item.title;
-                  const description = i18n.language === 'my' && item.shortDescriptionMm ? item.shortDescriptionMm : item.shortDescription;
+                  const title = localeContent(item, 'title', i18n.language) || item.title;
+                  const description = localeContent(item, 'shortDescription', i18n.language) || item.shortDescription;
 
                   return (
                     <div
@@ -196,5 +177,6 @@ export function News() {
         </div>
       </section>
     </div>
+    </>
   );
 }

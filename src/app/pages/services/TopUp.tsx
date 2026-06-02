@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { fadeUp } from '../../utils/animation';
 import { Zap, Gift } from 'lucide-react';
 import { EasyToUse } from '../../components/EasyToUse';
+import { SEO } from '../../components/SEO';
 const topupHero = '/assets/images/topup.jpeg';
 const topupFeature = '/assets/images/topup-1.png';
 const mytelLogo = '/assets/images/mytel.png';
@@ -28,6 +29,8 @@ export function TopUp() {
   const { t } = useTranslation();
 
   return (
+    <>
+    <SEO title="Top Up" description="Recharge mobile credit for all operators with MytelPay..." canonicalPath="/services/top-up" />
     <motion.div
       initial="hidden"
       animate="visible"
@@ -325,5 +328,6 @@ export function TopUp() {
         </motion.div>
       </div>
     </motion.div>
+    </>
   );
 }
