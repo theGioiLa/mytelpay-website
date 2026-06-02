@@ -117,6 +117,7 @@ export function Home() {
   const [latestNews, setLatestNews] = useState<NewsItem[]>([]);
   const [services, setServices] = useState<(ServiceItem & { show: boolean })[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [partnerSlides, setPartnerSlides] = useState(2);
   const partnerSliderRef = useRef<Slider>(null);
 
@@ -146,28 +147,24 @@ export function Home() {
     }
   };
 
-  const mapServices = (items: ServiceItem[]) =>
-    items.map(item => ({
-      ...item,
-      show: !['QR_Pay', 'Games_Utility', 'E-Commerce'].includes(item.serviceCode),
-    }));
-
   const loadServices = async () => {
     setLoading(true);
-    let timedOut = false;
-    const timeout = setTimeout(() => {
-      timedOut = true;
-      setServices(mapServices(mockServices));
-      setLoading(false);
-    }, 5000);
+    setError(null);
     try {
       const result = await fetchServices();
-      if (!timedOut) setServices(mapServices(result));
+      if (result.length === 0) {
+        setError(t('services.noServices'));
+      } else {
+        setServices(result.map(item => ({
+          ...item,
+          show: !['QR_Pay', 'Games_Utility', 'E-Commerce'].includes(item.serviceCode),
+        })));
+      }
     } catch {
-      if (!timedOut) setServices([]);
+      setServices([]);
+      setError(t('services.failedToLoad'));
     } finally {
-      clearTimeout(timeout);
-      if (!timedOut) setLoading(false);
+      setLoading(false);
     }
   };
 
