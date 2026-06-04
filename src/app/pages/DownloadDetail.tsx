@@ -7,7 +7,7 @@ import { Loader2, ArrowLeft, Smartphone, ChevronRight, Star } from 'lucide-react
 import { fetchDigitalApplicationDetail } from '../apis/api';
 import type { DigitalAppItem } from '../apis/api';
 import { SEO } from '../components/SEO';
-const qrCodeFallback = '/assets/images/mytelpayv2_qr.png';
+const qrCodeFallback = '/assets/images/mytelpayv2_qr.jpg';
 
 export function DownloadDetail() {
   const { appId } = useParams<{ appId: string }>();

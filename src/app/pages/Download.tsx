@@ -27,7 +27,7 @@ export function Download() {
 
             <div className="mt-10 flex justify-center">
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 sm:p-4 inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-4 hover:bg-white/20 transition-colors">
-                <img src="/assets/images/mytelpayv2_qr.png" alt="Download MytelPay" className="h-28 w-28 sm:h-32 sm:w-32 object-contain" />
+                <img src="/assets/images/mytelpayv2_qr.jpg" alt="Download MytelPay" className="h-28 w-28 sm:h-32 sm:w-32 object-contain" />
                 <div className="text-center sm:text-left">
                   <p className="text-base sm:text-lg font-bold text-white">Download Now</p>
                   <p className="text-xs sm:text-sm text-white/70">Scan QR code to download</p>

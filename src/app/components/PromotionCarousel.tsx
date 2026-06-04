@@ -95,7 +95,7 @@ export function PromotionCarousel() {
           const desc = localeContent(promo, 'shortDescription', i18n.language) || promo.shortDescription;
           return (
           <div key={promo.id}>
-            <div className="relative h-[300px] md:h-[400px] lg:h-[500px] w-full overflow-hidden xl:rounded-2xl">
+            <div className="relative h-[300px] md:h-[400px] lg:h-[500px] w-full overflow-hidden md:rounded-md xl:rounded-2xl">
               {promo.hot && (
                 <div className="absolute top-4 right-4 z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500 text-white text-sm font-semibold shadow-xl">
                   🎉 {t('promotion.hotPromotion')}

@@ -46,11 +46,11 @@ const partners: Partner[] = [
   { name: 'KBZ Bank', icon: '/assets/images/kbz.png' },
   { name: 'CB Bank ', icon: '/assets/images/cb.png' },
   { name: 'MTB Bank', icon: '/assets/images/mtb.png' },
+  { name: 'AYA Bank', icon: '/assets/images/aya.png' },
   { name: 'MOE', icon: '/assets/images/moe-electric.jpg' },
   { name: 'Mytel', icon: '/assets/images/mytel.png' },
   { name: 'MPT', icon: '/assets/images/mpt.png' },
   { name: 'TV360', icon: '/assets/images/tv360.jpg' },
-  { name: 'AYA Bank', icon: '/assets/images/aya.png' },
   { name: 'Sky Net', icon: '/assets/images/sky-net.png' },
   { name: 'Aung Bar Lay', icon: '/assets/images/aung-bar-lay.jpg' },
 ];
@@ -202,9 +202,11 @@ export function Home() {
     </script>
     <div className="w-full overflow-hidden">
       {/* ───── HERO SLIDER ───── */}
-      <section className="relative sm:container mx-auto min-h-[300px] md:min-h-[400px] lg:min-h-[70vh] overflow-hidden xl:mt-8">
-        <div className="absolute inset-0">
-          <PromotionCarousel />
+      <section className="relative sm:container mx-auto h-[300px] md:h-[400px] lg:h-[70vh] overflow-hidden">
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-full">
+            <PromotionCarousel />
+          </div>
         </div>
       </section>
 

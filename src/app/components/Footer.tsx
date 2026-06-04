@@ -90,7 +90,7 @@ export function Footer() {
             </ul>
             <div className="mt-8 flex justify-center md:justify-start">
               <div className="bg-black/5 dark:bg-white/5 backdrop-blur-sm rounded-xl p-2.5 inline-flex items-center gap-3 hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
-                <img src="/assets/images/mytelpayv2_qr.png" alt="Download MytelPay" className="h-24 w-24 object-contain" />
+                <img src="/assets/images/mytelpayv2_qr.jpg" alt="Download MytelPay" className="h-24 w-24 object-contain" />
                 <div>
                   <p className="text-xs md:text-sm font-medium">Download Now</p>
                   <p className="text-[10px] md:text-xs text-muted-foreground">Scan QR code</p>
