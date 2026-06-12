@@ -1,6 +1,17 @@
 import { mockNews, mockPromotions, mockServices } from '../data/mockData';
 import { API_URLS, NEWS_BASE } from './api-urls';
 
+const cache = new Map<string, { data: unknown; expiry: number }>();
+const CACHE_TTL = 5 * 60 * 1000;
+
+async function cachedFetch<T>(key: string, fetcher: () => Promise<T>, ttl: number = CACHE_TTL): Promise<T> {
+  const cached = cache.get(key);
+  if (cached && Date.now() < cached.expiry) return cached.data as T;
+  const data = await fetcher();
+  cache.set(key, { data: data as unknown, expiry: Date.now() + ttl });
+  return data;
+}
+
 interface NewsItem {
   id: string;
   name: string;
@@ -70,37 +81,29 @@ async function apiRequest<T>(url: string): Promise<T | null> {
   }
 }
 
-async function fetchNewsList(url: string): Promise<NewsItem[]> {
-  const data = await apiRequest<NewsResponse>(url);
-  if (data?.success && Array.isArray(data.result)) {
-    return data.result;
-  }
-  return [];
-}
-
-async function fetchPromotionsList(url: string): Promise<PromotionItem[]> {
-  const data = await apiRequest<PromotionsResponse>(url);
+async function fetchList<T>(url: string): Promise<T[]> {
+  const data = await apiRequest<{ success: boolean; result: T[] | { content: T[] } }>(url);
   if (data?.success) {
-    if (Array.isArray(data.result)) {
-      return data.result;
-    }
-    if (data.result && typeof data.result === 'object' && Array.isArray((data.result as Record<string, unknown>).content)) {
-      return (data.result as Record<string, unknown>).content as PromotionItem[];
+    if (Array.isArray(data.result)) return data.result;
+    if (data.result && typeof data.result === 'object' && 'content' in data.result && Array.isArray(data.result.content)) {
+      return data.result.content as T[];
     }
   }
   return [];
 }
 
 export async function fetchNews(): Promise<NewsItem[]> {
-  const [hot, regular] = await Promise.all([
-    fetchNewsList(API_URLS.HOT_NEWS),
-    fetchNewsList(API_URLS.NEWS),
-  ]);
-  const merged = mergeUnique(hot, regular);
-  if (merged.length > 0) return merged;
-  const hotMock = mockNews.filter(n => n.hot);
-  const regularMock = mockNews.filter(n => !n.hot);
-  return mergeUnique(hotMock, regularMock);
+  return cachedFetch('news', async () => {
+    const [hot, regular] = await Promise.all([
+      fetchList<NewsItem>(API_URLS.HOT_NEWS),
+      fetchList<NewsItem>(API_URLS.NEWS),
+    ]);
+    const merged = mergeUnique(hot, regular);
+    if (merged.length > 0) return merged;
+    const hotMock = mockNews.filter(n => n.hot);
+    const regularMock = mockNews.filter(n => !n.hot);
+    return mergeUnique(hotMock, regularMock);
+  });
 }
 
 export async function fetchNewsDetail(id: string): Promise<NewsItem | null> {
@@ -125,15 +128,17 @@ export async function fetchLatestNews(count: number = 4): Promise<NewsItem[]> {
 }
 
 export async function fetchPromotions(): Promise<PromotionItem[]> {
-  const [hot, regular] = await Promise.all([
-    fetchPromotionsList(API_URLS.HOT_PROMOTIONS),
-    fetchPromotionsList(API_URLS.PROMOTIONS),
-  ]);
-  const merged = mergeUnique(hot, regular);
-  if (merged.length > 0) return merged;
-  const hotMock = mockPromotions.filter(p => p.hot);
-  const regularMock = mockPromotions.filter(p => !p.hot);
-  return mergeUnique(hotMock, regularMock);
+  return cachedFetch('promotions', async () => {
+    const [hot, regular] = await Promise.all([
+      fetchList<PromotionItem>(API_URLS.HOT_PROMOTIONS),
+      fetchList<PromotionItem>(API_URLS.PROMOTIONS),
+    ]);
+    const merged = mergeUnique(hot, regular);
+    if (merged.length > 0) return merged;
+    const hotMock = mockPromotions.filter(p => p.hot);
+    const regularMock = mockPromotions.filter(p => !p.hot);
+    return mergeUnique(hotMock, regularMock);
+  });
 }
 
 export async function fetchPromotionDetail(id: string): Promise<PromotionItem | null> {
@@ -173,11 +178,13 @@ interface ServicesResponse {
 }
 
 export async function fetchServices(): Promise<ServiceItem[]> {
-  const data = await apiRequest<ServicesResponse>(API_URLS.SERVICES);
-  if (data?.success && Array.isArray(data.result)) {
-    return data.result;
-  }
-  return mockServices;
+  return cachedFetch('services', async () => {
+    const data = await apiRequest<ServicesResponse>(API_URLS.SERVICES);
+    if (data?.success && Array.isArray(data.result)) {
+      return data.result;
+    }
+    return mockServices;
+  });
 }
 
 interface DownloadChannel {
@@ -242,20 +249,69 @@ export async function fetchDigitalApplicationDetail(id: string): Promise<Digital
 }
 
 export async function fetchDigitalApplications(): Promise<DigitalAppItem[]> {
-  const data = await apiRequest<unknown>(API_URLS.DIGITAL_APPLICATIONS);
-  if (data) {
-    const obj = data as Record<string, unknown>;
-    if (obj.success && Array.isArray(obj.result)) {
-      return obj.result as DigitalAppItem[];
+  return cachedFetch('digitalApps', async () => {
+    const data = await apiRequest<unknown>(API_URLS.DIGITAL_APPLICATIONS);
+    if (data) {
+      const obj = data as Record<string, unknown>;
+      if (obj.success && Array.isArray(obj.result)) {
+        return obj.result as DigitalAppItem[];
+      }
+      if (Array.isArray(obj)) {
+        return obj as DigitalAppItem[];
+      }
+      if (obj.data && Array.isArray(obj.data)) {
+        return obj.data as DigitalAppItem[];
+      }
     }
-    if (Array.isArray(obj)) {
-      return obj as DigitalAppItem[];
-    }
-    if (obj.data && Array.isArray(obj.data)) {
-      return obj.data as DigitalAppItem[];
-    }
-  }
-  return [{ appId: '', appCode: '', appLogo: '', appName: 'MytelPay', shortTagline: '', routePath: '', appNameSection: '', appNameSectionMm: '', appDescription: '', appDescriptionMm: '', backgroundImage: '', qrCodeImage: '', stores: [], featureTitle: '', featureTitleMm: '', featureDescription: '', featureDescriptionMm: '', features: [], status: true, createdAt: '', lastUpdatedAt: '' }];
+    return [{ appId: '', appCode: '', appLogo: '', appName: 'MytelPay', shortTagline: '', routePath: '', appNameSection: '', appNameSectionMm: '', appDescription: '', appDescriptionMm: '', backgroundImage: '', qrCodeImage: '', stores: [], featureTitle: '', featureTitleMm: '', featureDescription: '', featureDescriptionMm: '', features: [], status: true, createdAt: '', lastUpdatedAt: '' }];
+  }, 10 * 60 * 1000);
 }
 
-export type { NewsItem, PromotionItem, ServiceItem, DigitalAppItem, DownloadChannel, AppFeature };
+interface GuidelineStep {
+  id: string;
+  no: number;
+  title: string;
+  titleMm: string;
+  stepKey: string;
+  imageUrl: string;
+}
+
+interface GuidelineItem {
+  id: string;
+  title: string;
+  titleMm: string;
+  subtitle: string;
+  subtitleMm: string;
+  deepLink: string;
+  status: boolean;
+  guidelineType: string;
+  image: string;
+  steps: GuidelineStep[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface GuidelineResponse {
+  success: boolean;
+  result: GuidelineItem[];
+  code: string;
+  message: string;
+}
+
+export async function fetchGuidelines(type: string): Promise<GuidelineItem[]> {
+  const data = await apiRequest<GuidelineResponse>(`${API_URLS.GUIDELINE}?guidelineType=${type}`);
+  if (data?.success && Array.isArray(data.result) && data.result.length > 0) {
+    return data.result;
+  }
+  return [];
+}
+
+export async function fetchInstruction(): Promise<GuidelineItem[]> {
+  const data = await apiRequest<GuidelineResponse>(API_URLS.INSTRUCTION);
+  if (data?.success && Array.isArray(data.result) && data.result.length > 0) {
+    return data.result;
+  }
+  return [];
+}
+
+export type { NewsItem, PromotionItem, ServiceItem, DigitalAppItem, DownloadChannel, AppFeature, GuidelineItem, GuidelineStep };

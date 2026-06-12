@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guideline Detail</title>
+    <style>
+        :root {
+            --primary: #D93079;
+            --primary-dark: #A51F5D;
+            --primary-soft: #FCE7F1;
+            --primary-foreground: #FFFFFF;
+
+            --accent: #00C8B3;
+            --text-black: #0F172A;
+            --muted-foreground: #64748B;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --white: #ffffff;
+
+            --radius-button: 10px;
+            --radius-card: 16px;
+
+            --shadow-sm: 0px 4px 12px rgba(13, 10, 44, 0.06);
+            --shadow-md: 0px 8px 24px rgba(13, 10, 44, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-black);
+            min-height: 100vh;
+            background: linear-gradient(135deg, #E0E7FF 0%, #FDE4F3 50%, #E0F2FE 100%);
+            overscroll-behavior: none;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .step-title { text-align: center; line-height: 1.6; font-size: 0.9375rem; color: var(--muted-foreground); }
+
+        .text-lg { font-size: 1.125rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-3xl { font-size: 1.875rem; }
+
+        .font-bold { font-weight: 700; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+
+        .space-y-4 > * + * { margin-top: 0.75rem; }
+        .space-x-3 > * + * { margin-left: 0.75rem; }
+
+        .step-badge {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            letter-spacing: 0.05em;
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            touch-action: pan-y;
+            cursor: grab;
+            border-radius: var(--radius-card);
+            margin-top: 0.5rem;
+        }
+
+        .carousel-container:active {
+            cursor: grabbing;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0.5rem;
+        }
+
+        .slider-img {
+            height: 430px;
+            border-radius: var(--radius-card);
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-button);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 700;
+            font-family: inherit;
+            white-space: nowrap;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(217, 48, 121, 0.35);
+            flex: 1;
+            max-width: 140px;
+        }
+
+        .nav-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 8px rgba(217, 48, 121, 0.3);
+        }
+
+        .lang-toggle {
+            padding: 0.35rem 0.7rem;
+            border-radius: 3rem;
+            border: 1px solid var(--primary);
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            color: var(--primary);
+            transition: background-color 0.2s;
+            box-shadow: var(--shadow-sm);
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .step-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .step-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gray-300);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            padding: 0;
+        }
+
+        .step-dot.active {
+            width: 24px;
+            border-radius: 6px;
+            background: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <div>
+        <div style="display: flex; justify-content: flex-end;">
+            <button class="lang-toggle" onclick="toggleLanguage()" id="lang-toggle">
+                <span style="font-size: 1.1rem;">🌐</span>
+                <span id="lang-label">EN</span>
+            </button>
+        </div>
+        <h4 class="text-lg font-bold text-center" id="guideline-title" style="color: var(--primary); line-height: 1.5;"></h4>
+    </div>
+        <div class="space-y-4">
+                <div class="carousel-container" id="carousel-container">
+                    <div class="carousel-track" id="carousel"></div>
+                </div>
+
+                <div class="step-dots" id="step-dots" style="margin-bottom: 0.75rem;"></div>
+
+                <div class="text-center">
+                    <span class="step-badge" id="step-number"></span>
+                </div>
+                <div class="step-title font-medium text-center" id="step-title"></div>
+
+                <div class="flex flex-col items-center" style="margin-top: 1.5rem;">
+                    <div class="flex items-center justify-center space-x-3">
+                        <button class="nav-btn" onclick="prevSlide()">Prev</button>
+                        <button class="nav-btn" onclick="nextSlide()">Next</button>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <script>
+        let currentLang = 'en';
+        let currentSlide = 0;
+
+        const mockGuideline = {
+            title: 'Cash-in via AYA',
+            titleMm: 'AYA မှငွေသွင်းနည်း',
+            steps: [
+                {
+                    "id": "bc0bb71e-55c3-4f67-ab17-a9ffbb1c9d9b",
+                    "no": 1,
+                    "title": "Log in to the AYA Mobile app and select the Bill Payment option.",
+                    "titleMm": "AYA Mobile အက်ပ်သို့ဝင်ရောက်ပြီး Bill Payment ဝန်ဆောင်မှုကို ရွေးချယ်ပါ။",
+                    "stepKey": "Aya1",
+                    "image": "https://cdn.mytelpay.com.mm/guidelines/images/AYA_1.webp"
+                },
+                {
+                    "id": "f846a0d5-168a-4b8a-a036-52cd4858e66d",
+                    "no": 2,
+                    "title": "Type 'MytelPay' in the search bar and select MytelPay (Mytel Wallet).",
+                    "titleMm": "Search Bar တွင် 'MytelPay' ဟုရိုက်ထည့်ပြီး MytelPay (Mytel Wallet) ကို ရွေးချယ်ပေးပါ။",
+                    "stepKey": "Aya2",
+                    "image": "https://cdn.mytelpay.com.mm/guidelines/images/AYA_2.webp"
+                },
+                {
+                    "id": "da6a6e36-ded6-4144-a0be-08c5b1ae11ef",
+                    "no": 3,
+                    "title": "Enter your phone number and include the Agent Code if required.",
+                    "titleMm": "ဖုန်းနံပါတ်ရိုက်ထည့်ပါ။ အေးဂျင့်ဖြစ်ပါက ကုဒ်နံပါတ်ကိုပါ ထည့်သွင်းပေးပါ။",
+                    "stepKey": "Aya4",
+                    "image": "https://cdn.mytelpay.com.mm/guidelines/images/AYA_3.webp"
+                },
+                {
+                    "id": "91d20a6a-dfe2-458e-8a9f-c326e166dc23",
+                    "no": 4,
+                    "title": "Verify your transaction details and tap the Confirm Payment button.",
+                    "titleMm": "အချက်အလက်များကိုစစ်ဆေးပြီး Confirm Payment ခလုတ်ကို နှိပ်ပေးပါ။",
+                    "stepKey": "Aya5",
+                    "image": "https://cdn.mytelpay.com.mm/guidelines/images/AYA_4.webp"
+                },
+                {
+                    "id": "fde7a7d6-400c-44b0-af68-6fa55cfba03f",
+                    "no": 5,
+                    "title": "Please enter your secret PIN number to authorize the transaction.",
+                    "titleMm": "လုပ်ငန်းစဉ်ကို အတည်ပြုရန် သင်၏ လျှို့ဝှက် PIN နံပါတ်ကို ရိုက်ထည့်ပါ။",
+                    "stepKey": "Aya6",
+                    "image": "https://cdn.mytelpay.com.mm/guidelines/images/AYA_5.webp"
+                },
+                {
+                    "id": "53e5be6c-1a1e-4861-af40-2674572e6b24",
+                    "no": 6,
+                    "title": "Your MytelPay cash-in was successful.",
+                    "titleMm": "MytelPay ငွေဖြည့်သွင်းမှု အောင်မြင်ပါသည်။",
+                    "stepKey": "Aya7",
+                    "image": "https://cdn.mytelpay.com.mm/guidelines/images/AYA_6.webp"
+                }
+            ]
+        };
+
+        let isInitialized = false;
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'mm' : 'en';
+            document.getElementById('lang-label').textContent = currentLang === 'en' ? 'EN' : 'MM';
+            updateContent();
+        }
+
+        function getLocalizedText(en, mm) {
+            return currentLang === 'en' ? en : mm;
+        }
+
+        function renderContent() {
+            if (!isInitialized) {
+                const guideline = mockGuideline;
+                const steps = guideline.steps;
+                document.getElementById('guideline-title').textContent = getLocalizedText(guideline.title, guideline.titleMm);
+                renderCarousel(steps);
+                renderStepDots(steps);
+                renderStepContent(steps);
+                isInitialized = true;
+            }
+        }
+
+        function updateContent() {
+            const guideline = mockGuideline;
+            document.getElementById('guideline-title').textContent = getLocalizedText(guideline.title, guideline.titleMm);
+            renderStepDots(guideline.steps);
+            renderStepContent(guideline.steps);
+        }
+
+        function renderCarousel(steps) {
+            const container = document.getElementById('carousel');
+            const slides = steps.map((step, index) => `
+                <div class="carousel-slide">
+                    <img src="${step.image}" class="slider-img" alt="Step ${step.no}">
+                </div>
+            `).join('');
+            container.innerHTML = slides + slides + slides;
+            totalSlides = steps.length;
+            currentSlide = totalSlides;
+            updateCarousel(false);
+        }
+
+        function renderStepDots(steps) {
+            const container = document.getElementById('step-dots');
+            const activeIndex = currentSlide % totalSlides;
+            container.innerHTML = steps.map((step, index) => `
+                <div class="step-dot ${index === activeIndex ? 'active' : ''}" onclick="goToSlide(${index})"></div>
+            `).join('');
+        }
+
+        function renderStepContent(steps) {
+            const step = steps[currentSlide % totalSlides];
+            document.getElementById('step-number').textContent = `Step ${step.no}`;
+            document.getElementById('step-title').textContent = getLocalizedText(step.title, step.titleMm);
+        }
+
+        let totalSlides = 0;
+
+        function updateCarousel(animate = true) {
+            const track = document.getElementById('carousel');
+            track.style.transition = animate ? 'transform 0.3s ease-in-out' : 'none';
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            renderStepDots(mockGuideline.steps);
+            renderStepContent(mockGuideline.steps);
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            updateCarousel();
+            if (currentSlide >= totalSlides * 2) {
+                setTimeout(() => {
+                    currentSlide = totalSlides;
+                    updateCarousel(false);
+                }, 300);
+            }
+        }
+
+        function prevSlide() {
+            currentSlide--;
+            updateCarousel();
+            if (currentSlide < totalSlides) {
+                setTimeout(() => {
+                    currentSlide = totalSlides * 2 - 1;
+                    updateCarousel(false);
+                }, 300);
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = totalSlides + index;
+            updateCarousel();
+        }
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let isDragging = false;
+        let startX = 0;
+
+        const carouselContainer = document.getElementById('carousel-container');
+
+        carouselContainer.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        carouselContainer.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX < touchStartX - 50) nextSlide();
+            if (touchEndX > touchStartX + 50) prevSlide();
+        });
+
+        carouselContainer.addEventListener('mousedown', e => {
+            isDragging = true;
+            startX = e.clientX;
+            carouselContainer.style.cursor = 'grabbing';
+        });
+
+        document.addEventListener('mouseup', e => {
+            if (!isDragging) return;
+            isDragging = false;
+            carouselContainer.style.cursor = 'grab';
+            const diff = startX - e.clientX;
+            if (diff > 50) nextSlide();
+            if (diff < -50) prevSlide();
+        });
+
+        document.addEventListener('DOMContentLoaded', renderContent);
+
+        document.addEventListener('touchmove', e => {
+            if (window.scrollY === 0) e.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+</html>

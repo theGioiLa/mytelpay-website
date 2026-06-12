@@ -8,12 +8,12 @@ import '../i18n/config';
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
 const About = lazy(() => import('./pages/About').then(m => ({ default: m.About })));
 const Services = lazy(() => import('./pages/Services').then(m => ({ default: m.Services })));
-const TransferMoney = lazy(() => import('./pages/TransferMoney').then(m => ({ default: m.TransferMoney })));
+const TransferMoney = lazy(() => import('./pages/guidelines/TransferMoney').then(m => ({ default: m.TransferMoney })));
 const QrPay = lazy(() => import('./pages/services/QrPay').then(m => ({ default: m.QrPay })));
 const TopUp = lazy(() => import('./pages/services/TopUp').then(m => ({ default: m.TopUp })));
 const GameUtility = lazy(() => import('./pages/services/GameUtility').then(m => ({ default: m.GameUtility })));
 const ECommerce = lazy(() => import('./pages/services/ECommerce').then(m => ({ default: m.ECommerce })));
-const PaymentBilling = lazy(() => import('./pages/PaymentBilling').then(m => ({ default: m.PaymentBilling })));
+const PaymentBilling = lazy(() => import('./pages/guidelines/PaymentBilling').then(m => ({ default: m.PaymentBilling })));
 const Download = lazy(() => import('./pages/Download').then(m => ({ default: m.Download })));
 const DownloadDetail = lazy(() => import('./pages/DownloadDetail').then(m => ({ default: m.DownloadDetail })));
 const AgentFinder = lazy(() => import('./pages/AgentFinder').then(m => ({ default: m.AgentFinder })));
@@ -24,7 +24,11 @@ const PromotionDetail = lazy(() => import('./pages/PromotionDetail').then(m => (
 const Terms = lazy(() => import('./pages/Terms').then(m => ({ default: m.Terms })));
 const Privacy = lazy(() => import('./pages/Privacy').then(m => ({ default: m.Privacy })));
 const FAQ = lazy(() => import('./pages/FAQ').then(m => ({ default: m.FAQ })));
-const Guideline = lazy(() => import('./pages/Guideline').then(m => ({ default: m.Guideline })));
+const Guideline = lazy(() => import('./pages/guidelines/Guideline').then(m => ({ default: m.Guideline })));
+const CashInOut = lazy(() => import('./pages/guidelines/CashInOut').then(m => ({ default: m.CashInOut })));
+const CashInOutDetail = lazy(() => import('./pages/guidelines/CashInOutDetail').then(m => ({ default: m.CashInOutDetail })));
+const GuidelineRegistration = lazy(() => import('./pages/guidelines/GuidelineRegistration').then(m => ({ default: m.GuidelineRegistration })));
+const Remittance = lazy(() => import('./pages/guidelines/Remittance').then(m => ({ default: m.Remittance })));
 
 function PageLoader() {
   return (
@@ -69,6 +73,12 @@ function AnimatedRoutes() {
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/guideline" element={<Guideline />} />
+            <Route path="/guideline/payment-billing" element={<PaymentBilling />} />
+            <Route path="/guideline/transfer-money" element={<TransferMoney />} />
+            <Route path="/guideline/cash-in-out" element={<CashInOut />} />
+            <Route path="/guideline/cash-in-out/:id" element={<CashInOutDetail />} />
+            <Route path="/guideline/registration" element={<GuidelineRegistration />} />
+            <Route path="/guideline/remittance" element={<Remittance />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

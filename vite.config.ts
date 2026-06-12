@@ -22,11 +22,28 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      // Alias @ to the src directory
       '@': path.resolve(__dirname, './src'),
     },
   },
 
-  // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   assetsInclude: ['**/*.svg', '**/*.csv'],
+
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('@mui/')) return 'vendor-mui'
+          if (id.includes('node_modules/motion/')) return 'vendor-motion'
+          if (id.includes('node_modules/react-slick/') || id.includes('node_modules/slick-carousel/')) return 'vendor-carousel'
+          if (id.includes('node_modules/recharts/')) return 'vendor-charts'
+          if (id.includes('@radix-ui/')) return 'vendor-radix'
+          if (id.includes('node_modules/lucide-react/')) return 'vendor-icons'
+          if (id.includes('node_modules/i18next/') || id.includes('node_modules/react-i18next/')) return 'vendor-i18n'
+          if (id.includes('node_modules/react-router/')) return 'vendor-router'
+          if (id.includes('node_modules/react-helmet-async/')) return 'vendor-helmet'
+          if (id.includes('node_modules/@emotion/')) return 'vendor-emotion'
+        },
+      },
+    },
+  },
 })

@@ -415,6 +415,148 @@ export const mockServices = [
   },
 ];
 
+export const mockGuidelines: Record<string, { title: string; titleMm: string; subtitle: string; subtitleMm: string; image: string; steps: { no: number; title: string; titleMm: string; image: string }[] }[]> = {
+  CashInOut: [
+    {
+      title: "Transfer From KBZ Mobile Banking",
+      titleMm: "KBZ Mobile Banking မှ ငွေလွှဲခြင်း",
+      subtitle: "Step-by-step instructions for Deposit",
+      subtitleMm: "ငွေဖြည့်သွင်းရန် အဆင့်ဆင့် လုပ်ဆောင်ချက်များ",
+      image: "https://s3.mytel.com.mm/mytelpay-website/a0f1df19-ff69-4559-ab6b-df431615fb72-KBZ.png",
+      steps: [
+        { no: 1, title: "After logging into KBZ mobileBanking, tap QuickPay", titleMm: "KBZ mobileBanking ထဲကို login ဝင်ပြီးနောက် QuickPay ကို နှိပ်ပါ။", image: "" },
+        { no: 2, title: "Type 'Mytelpay' in the search bar, tap search, and then select the MytelPay(Mytel Wallet) option", titleMm: "Search bar ထဲမှာ 'Mytelpay' လို့ရိုက်ပါ၊ search ကိုနှိပ်ပါ၊ ပြီးရင် MytelPay(Mytel Wallet) ကို ရွေးပါ", image: "" },
+        { no: 3, title: "Select your account and enter the details into the fields indicated by the arrows. After verifying the information, click 'SUBMIT'", titleMm: "အကောင့်ကို ရွေးပါ၊ မြှားပြထားသော အကွက်များတွင် အသေးစိတ်အချက်အလက်များ ထည့်ပါ။ အချက်အလက်များကို စစ်ဆေးပြီးနောက် 'SUBMIT' ကို နှိပ်ပါ။", image: "" },
+        { no: 4, title: "Please check the information and if it is correct, click 'CONFIRM' to confirm.", titleMm: "အချက်အလက်များကို စစ်ဆေးပြီး မှန်ကန်ပါက 'CONFIRM' ကို နှိပ်၍ အတည်ပြုပါ။", image: "" },
+        { no: 5, title: "Please enter the OTP sent to your linked mobile number.", titleMm: "သင့်ဘဏ်အကောင့်နှင့် ချိတ်ဆက်ထားသော ဖုန်းနံပါတ်ထံသို့ ပေးပို့ထားသည့် တစ်ခါသုံးကုဒ် (OTP) ကို ရိုက်ထည့်ပါ။", image: "" },
+        { no: 6, title: "Your MytelPay top-up was successful.", titleMm: "သင်၏ MytelPay အကောင့်အတွင်းသို့ ငွေဖြည့်သွင်းမှု အောင်မြင်ပါသည်။", image: "" },
+      ]
+    },
+    {
+      title: "Transfer From CB Mobile Banking",
+      titleMm: "CB Mobile Banking မှ ငွေလွှဲခြင်း။",
+      subtitle: "Step-by-step instructions for Deposit",
+      subtitleMm: "အပ်ငွေအတွက် အဆင့်ဆင့် ညွှန်ကြားချက်များ",
+      image: "https://s3.mytel.com.mm/mytelpay-website/2e0f1956-76b4-4637-9727-b6a476e8ae79-CB.webp",
+      steps: [
+        { no: 1, title: "Log in to the CB mobile banking app and tap Pay Bill.", titleMm: "CB mobile banking သို၀င်ရောက်ပီးနောက် Pay Bill ကိုနိပ်ပါ", image: "" },
+        { no: 2, title: "Select Mobile Money Payment.", titleMm: "Mobile Money Payment ကိုရွေးချယ်ပါ", image: "" },
+        { no: 3, title: "Choose the Bill Type, select MytelPay under Biller, and then tap Pay Bill.", titleMm: "Bill Type ရွေးချယ်ပီးနောက် Biller တွင် MytelPay ကိုရွေးချယ်ပီး Pay Bill ကိုနှိပ်ပါ", image: "" },
+        { no: 4, title: "Click NEXT to proceed", titleMm: "NEXT ကိုထပ်နှိပ်ပါ", image: "" },
+        { no: 5, title: "Enter the transfer amount and press NEXT.", titleMm: "မိမိလွဲချင်သော ပမာဏကို Amount တွင်ထည့်သွင်း၍ NEXT ကိုနှိပ်ပါ", image: "" },
+        { no: 6, title: "Check that the information is correct and press CONFIRM.", titleMm: "အချက်အလက်များမှန်မှန်စစ်ဆေးပီးနောက် CONFIRM ကိုနှိပ်ပါ", image: "" },
+        { no: 7, title: "Your MytelPay account top-up was successful.", titleMm: "သင်၏ MytelPay Account သိုငွေဖြည့်သွင်းမှုအောင်မြင်ပါသည်", image: "" },
+      ]
+    },
+    {
+      title: "Transfer From AYA",
+      titleMm: "AYA ဘဏ်မှ ငွေလွှဲမည်",
+      subtitle: "Step-by-step instructions for Deposit",
+      subtitleMm: "ငွေဖြည့်သွင်းရန် အဆင့်ဆင့် လုပ်ဆောင်ချက်များ",
+      image: "https://s3.mytel.com.mm/mytelpay-website/7a36be90-a92e-4c79-abd9-2f98c3c441d2-AYA.png",
+      steps: [
+        { no: 1, title: "Log in to the AYA app and tap Bill payment", titleMm: "AYA အက်ပ်သို့ အကောင့်ဝင်ပြီး ဘေလ်ပေးချေမှုကို နှိပ်ပါ။", image: "" },
+        { no: 2, title: "Type 'MytelPay' in the search bar.", titleMm: "search bar မှာMytelPay လို ရိုက် လိုက် ပါ", image: "" },
+        { no: 3, title: "Choose MytelPay (Mytel Wallet).", titleMm: "MytelPay (Mytel Wallet )ကိုရွေးချယ်ပါ", image: "" },
+        { no: 4, title: "Please Enter phone number .If agent ,need to enter code", titleMm: "ဖုန်းနံပါတ် ထည့်သွင်းပေးပါ။ အေးဂျင့်ဖြစ်ပါက ကုဒ်နံပါတ်ကိုပါ မှန်ကန်စွာ ထည့်သွင်းရန် လိုအပ်ပါသည်။", image: "" },
+        { no: 5, title: "After confirming your information, please press the 'Confirm Payment' button", titleMm: "အချက်အလက်ကို အတည်ပြုပြီးသည်နှင့် 'Confirm Payment' ကို နှိပ်ပါ။", image: "" },
+        { no: 6, title: "please enter pin number.", titleMm: "ကျေးဇူးပြု၍ ပင်နံပါတ်ထည့်ပါ။", image: "" },
+        { no: 7, title: "The deposit to your Mytel Pay (Mytel Wallet) was successful.", titleMm: "သင်၏ Mytel Pay သို့ ငွေသွင်းမှု အောင်မြင်ပါသည်။", image: "" },
+      ]
+    }
+  ],
+  BillPayment: [
+    {
+      title: "Electricity",
+      titleMm: "လျှပ်စစ်မီတာခများ",
+      subtitle: "How to pay electricity bills",
+      subtitleMm: "လျှပ်စစ်မီတာခပေးချေနည်း",
+      image: "https://s3.mytel.com.mm/mytelpay-website/a0f1df19-ff69-4559-ab6b-df431615fb72-KBZ.png",
+      steps: [
+        { no: 1, title: "Open MytelPay App", titleMm: "MytelPay App ကိုဖွင့်ပါ", image: "" },
+        { no: 2, title: "Select Bill Payment", titleMm: "Bill Payment ကိုရွေးချယ်ပါ", image: "" },
+        { no: 3, title: "Choose Electricity provider", titleMm: "လျှပ်စစ်မီတာခဝန်ဆောင်မှုကိုရွေးချယ်ပါ", image: "" },
+        { no: 4, title: "Enter your customer ID", titleMm: "သင်၏ ဖောက်သည်အမှတ်ကိုထည့်ပါ", image: "" },
+        { no: 5, title: "Confirm and pay", titleMm: "အတည်ပြုပြီး ငွေပေးချေပါ", image: "" },
+      ]
+    },
+    {
+      title: "FTTH",
+      titleMm: "FTTH",
+      subtitle: "How to pay FTTH internet bills",
+      subtitleMm: "FTTH အင်တာနက်ဘေလ်ပေးချေနည်း",
+      image: "https://s3.mytel.com.mm/mytelpay-website/2e0f1956-76b4-4637-9727-b6a476e8ae79-CB.webp",
+      steps: [
+        { no: 1, title: "Open MytelPay App", titleMm: "MytelPay App ကိုဖွင့်ပါ", image: "" },
+        { no: 2, title: "Select Bill Payment", titleMm: "Bill Payment ကိုရွေးချယ်ပါ", image: "" },
+        { no: 3, title: "Choose FTTH provider", titleMm: "FTTH ဝန်ဆောင်မှုကိုရွေးချယ်ပါ", image: "" },
+        { no: 4, title: "Enter your account number", titleMm: "သင်၏ အကောင့်နံပါတ်ကိုထည့်ပါ", image: "" },
+        { no: 5, title: "Confirm and pay", titleMm: "အတည်ပြုပြီး ငွေပေးချေပါ", image: "" },
+      ]
+    },
+    {
+      title: "Skynet",
+      titleMm: "Skynet",
+      subtitle: "How to pay Skynet bills",
+      subtitleMm: "Skynet ဘေလ်ပေးချေနည်း",
+      image: "https://s3.mytel.com.mm/mytelpay-website/7a36be90-a92e-4c79-abd9-2f98c3c441d2-AYA.png",
+      steps: [
+        { no: 1, title: "Open MytelPay App", titleMm: "MytelPay App ကိုဖွင့်ပါ", image: "" },
+        { no: 2, title: "Select Bill Payment", titleMm: "Bill Payment ကိုရွေးချယ်ပါ", image: "" },
+        { no: 3, title: "Choose Skynet", titleMm: "Skynet ကိုရွေးချယ်ပါ", image: "" },
+        { no: 4, title: "Enter your subscriber ID", titleMm: "သင်၏ စာရင်းသွင်းသူအမှတ်ကိုထည့်ပါ", image: "" },
+        { no: 5, title: "Confirm and pay", titleMm: "အတည်ပြုပြီး ငွေပေးချေပါ", image: "" },
+      ]
+    },
+    {
+      title: "TV360",
+      titleMm: "TV360",
+      subtitle: "How to pay TV360 bills",
+      subtitleMm: "TV360 ဘေလ်ပေးချေနည်း",
+      image: "https://s3.mytel.com.mm/mytelpay-website/a0f1df19-ff69-4559-ab6b-df431615fb72-KBZ.png",
+      steps: [
+        { no: 1, title: "Open MytelPay App", titleMm: "MytelPay App ကိုဖွင့်ပါ", image: "" },
+        { no: 2, title: "Select Bill Payment", titleMm: "Bill Payment ကိုရွေးချယ်ပါ", image: "" },
+        { no: 3, title: "Choose TV360", titleMm: "TV360 ကိုရွေးချယ်ပါ", image: "" },
+        { no: 4, title: "Enter your customer ID", titleMm: "သင်၏ ဖောက်သည်အမှတ်ကိုထည့်ပါ", image: "" },
+        { no: 5, title: "Confirm and pay", titleMm: "အတည်ပြုပြီး ငွေပေးချေပါ", image: "" },
+      ]
+    }
+  ],
+  Instruction: [
+    {
+      title: "Account Registration",
+      titleMm: "အကောင့်ဖွင့်သွင်းခြင်း",
+      subtitle: "Step-by-step instructions for registration",
+      subtitleMm: "မှတ်ပုံတင်ရန် အဆင့်ဆင့် လုပ်ဆောင်ချက်များ",
+      image: "https://s3.mytel.com.mm/mytelpay-website/a0f1df19-ff69-4559-ab6b-df431615fb72-KBZ.png",
+      steps: [
+        { no: 1, title: "Download MytelPay App from Google Play Store or App Store", titleMm: "Google Play Store သို့မဟုတ် App Store မှ MytelPay အက်ပ်ကို ဒေါင်းလုဒ်လုပ်ပါ", image: "" },
+        { no: 2, title: "Open the app and tap 'Register'", titleMm: "အက်ပ်ကိုဖွင့်ပြီး 'Register' ကိုနှိပ်ပါ", image: "" },
+        { no: 3, title: "Enter your mobile number and verify with OTP", titleMm: "သင့်ဖုန်းနံပါတ်ထည့်ကာ OTP ဖြင့်အတည်ပြုပါ", image: "" },
+        { no: 4, title: "Fill in your personal information", titleMm: "သင့်ကိုယ်ရေးအချက်အလက်များဖြည့်ပါ", image: "" },
+        { no: 5, title: "Create a PIN and complete registration", titleMm: "PIN ဖန်တီးပြီး မှတ်ပုံတင်ခြင်းပြီးဆုံးပါစေ", image: "" },
+      ]
+    }
+  ],
+  TransferMoney: [
+    {
+      title: "Transfer Money via MytelPay",
+      titleMm: "MytelPay မှတစ်ဆင့် ငွေလွှဲခြင်း",
+      subtitle: "Step-by-step guide for sending money",
+      subtitleMm: "ငွေပေးပို့ရန် အဆင့်ဆင့်လမ်းညွှန်",
+      image: "",
+      steps: [
+        { no: 1, title: "Login to the MytelPay App", titleMm: "MytelPay App သို့ဝင်ပါ။", image: "" },
+        { no: 2, title: "Enter 'Transfer money' feature", titleMm: "'ငွေလွှဲခြင်း' လုပ်ဆောင်ချက်ကို နှိပ်ပါ", image: "" },
+        { no: 3, title: "Choose wallet-to-wallet or wallet-to-non-wallet", titleMm: "Wallet-to-Wallet သို့မဟုတ် Wallet-to-Non-Wallet ရွေးပါ", image: "" },
+        { no: 4, title: "Fill in receiver details and amount", titleMm: "လက်ခံမည့်သူအချက်အလက်နှင့် ပမာဏဖြည့်ပါ", image: "" },
+        { no: 5, title: "Confirm with PIN and OTP", titleMm: "PIN နှင့် OTP ဖြင့်အတည်ပြုပါ", image: "" },
+      ]
+    }
+  ],
+};
+
 export const mockAppData = {
   appCode: 'MYTELPAY',
   tagline: 'Your Digital Wallet',

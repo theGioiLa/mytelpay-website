@@ -11,7 +11,7 @@ type Section = { title: string; content: string };
 
 export function Terms() {
   const { t, i18n } = useTranslation();
-  const currentLang = i18n.language as 'en' | 'my';
+  const currentLang = (i18n.resolvedLanguage || i18n.language?.split('-')[0] || 'en') as 'en' | 'my';
   const content = currentLang === 'en' ? enContent : myContent;
   const sections = currentLang === 'en' ? enSections : mySections;
 

@@ -1,7 +1,6 @@
 import { useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-const phoneFrame = '/assets/images/phone-frame.png';
 
 type Step = {
   no: number;
@@ -15,6 +14,40 @@ type SliderProps = {
   titleMm: string;
   steps: Step[];
 };
+
+function StepItem({ step, isActive, index, totalSteps, onClick, lang }: {
+  step: Step;
+  isActive: boolean;
+  index: number;
+  totalSteps: number;
+  onClick: (step: Step) => void;
+  lang: string;
+}) {
+  return (
+    <button
+      onClick={() => onClick(step)}
+      className={`flex items-center space-x-4 w-full text-left p-2.5 rounded-xl transition-all duration-300 ${
+        isActive ? 'bg-[var(--primary-soft)]/60 shadow-sm' : 'hover:bg-gray-50'
+      }`}
+    >
+      <div className="relative flex-shrink-0">
+        {index < totalSteps - 1 && (
+          <div className="absolute left-1/2 -translate-x-1/2 top-8 w-0.5 h-8 bg-gray-200" />
+        )}
+        <div className={`flex items-center justify-center rounded-full w-8 h-8 text-sm font-bold transition-all duration-300 relative z-10 ${
+          isActive ? 'bg-primary text-white shadow-md' : 'bg-gray-200 text-gray-700'
+        }`}>
+          {step.no}
+        </div>
+      </div>
+      <p className={`text-sm leading-relaxed transition-all duration-300 ${
+        isActive ? 'text-primary font-medium' : 'text-gray-600'
+      }`}>
+        {lang === 'en' ? step.text : step.textMm}
+      </p>
+    </button>
+  );
+}
 
 export function Slider({ title, titleMm, steps }: SliderProps) {
   const { i18n } = useTranslation();
@@ -80,24 +113,24 @@ export function Slider({ title, titleMm, steps }: SliderProps) {
   const phoneSlot = (
     <div
       className="relative"
-      style={{ width: 200, height: 406 }}
+      style={{ width: 200 }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div
-        key={imgKey}
-        className={`animate-in ${slideClass} duration-300`}
-      >
-        <img
-          src={selected.image}
-          alt=""
-          className="w-[200px] h-[406px] rounded-[30px] object-cover"
-        />
-        <img
-          src={phoneFrame}
-          alt=""
-          className="w-[200px] h-[406px] absolute top-0 pointer-events-none"
-        />
+      <div key={imgKey} className={`animate-in ${slideClass} duration-300 w-full`}>
+        <img src={selected.image} alt="" className="w-full min-h-[440px]" />
+      </div>
+    </div>
+  );
+
+  const phoneSlotMobile = (
+    <div
+      className="relative w-[232px]"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      <div key={imgKey} className={`animate-in ${slideClass} duration-300 w-full`}>
+        <img src={selected.image} alt="" className="w-full h-auto" />
       </div>
     </div>
   );
@@ -118,33 +151,35 @@ export function Slider({ title, titleMm, steps }: SliderProps) {
     </div>
   );
 
-  const phoneSlotMobile = (
-    <div
-      className="relative w-[233px] max-w-[270px] h-[463px]"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-    >
-      <div
-        key={imgKey}
-        className={`animate-in ${slideClass} duration-300`}
-      >
-        <img
-          src={selected.image}
-          alt=""
-          className="w-[233px] max-w-[270px] h-[463px] rounded-[30px] object-cover"
-        />
-        <img
-          src={phoneFrame}
-          alt=""
-          className="w-[233px] max-w-[270px] h-[463px] absolute top-0 pointer-events-none"
-        />
+  const stepList = (
+    <div className="mt-5">
+      <div className="space-y-2">
+        {steps.map((step, i) => (
+          <StepItem
+            key={step.no}
+            step={step}
+            isActive={selected.no === step.no}
+            index={i}
+            totalSteps={steps.length}
+            onClick={selectItem}
+            lang={currentLang}
+          />
+        ))}
       </div>
+    </div>
+  );
+
+  const stepSection = (
+    <div className="flex-1 min-w-0">
+      <h4 className="text-lg font-semibold text-gray-900">
+        {currentLang === 'en' ? title : titleMm}
+      </h4>
+      {stepList}
     </div>
   );
 
   return (
     <>
-      {/* Desktop */}
       <div className="hidden md:block">
         <div className="flex space-x-12">
           <div className="flex items-center space-x-1">
@@ -155,50 +190,13 @@ export function Slider({ title, titleMm, steps }: SliderProps) {
             </div>
             {navBtn(nextStep, 'next')}
           </div>
-
-          <div className="flex-1 min-w-0">
-            <h4 className="text-lg font-semibold text-gray-900">
-              {currentLang === 'en' ? title : titleMm}
-            </h4>
-            <div className="mt-5 space-y-2">
-              {steps.map((step) => {
-                const isActive = selected.no === step.no;
-                return (
-                  <button
-                    key={step.no}
-                    onClick={() => selectItem(step)}
-                    className={`flex items-center space-x-4 w-full text-left p-2.5 rounded-xl transition-all duration-300 ${
-                      isActive
-                        ? 'bg-[var(--primary-soft)]/60 shadow-sm'
-                        : 'hover:bg-gray-50'
-                    }`}
-                  >
-                    <div
-                      className={`flex-none flex items-center justify-center rounded-full w-8 h-8 text-sm font-bold transition-all duration-300 ${
-                        isActive
-                          ? 'bg-primary text-white shadow-md'
-                          : 'bg-gray-200 text-gray-700'
-                      }`}
-                    >
-                      {step.no}
-                    </div>
-                    <p className={`text-sm leading-relaxed transition-all duration-300 ${
-                      isActive ? 'text-primary font-medium' : 'text-gray-600'
-                    }`}>
-                      {currentLang === 'en' ? step.text : step.textMm}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          {stepSection}
         </div>
       </div>
 
-      {/* Tablet sm */}
       <div className="hidden sm:block md:hidden">
         <div className="flex space-x-4">
-          <div className="w-1/2 flex flex-col items-center">
+          <div className="flex-1 flex flex-col items-center">
             <div className="flex items-center space-x-1">
               {navBtn(prevStep, 'prev')}
               {phoneSlot}
@@ -206,46 +204,10 @@ export function Slider({ title, titleMm, steps }: SliderProps) {
             </div>
             {stepIndicator}
           </div>
-          <div className="w-1/2 min-w-0">
-            <h4 className="text-lg font-semibold text-gray-900">
-              {currentLang === 'en' ? title : titleMm}
-            </h4>
-            <div className="mt-5 space-y-2">
-              {steps.map((step) => {
-                const isActive = selected.no === step.no;
-                return (
-                  <button
-                    key={step.no}
-                    onClick={() => selectItem(step)}
-                    className={`flex items-center space-x-4 w-full text-left p-2.5 rounded-xl transition-all duration-300 ${
-                      isActive
-                        ? 'bg-[var(--primary-soft)]/60 shadow-sm'
-                        : 'hover:bg-gray-50'
-                    }`}
-                  >
-                    <div
-                      className={`flex-none flex items-center justify-center rounded-full w-8 h-8 text-sm font-bold transition-all duration-300 ${
-                        isActive
-                          ? 'bg-primary text-white shadow-md'
-                          : 'bg-gray-200 text-gray-700'
-                      }`}
-                    >
-                      {step.no}
-                    </div>
-                    <p className={`text-sm leading-relaxed transition-all duration-300 ${
-                      isActive ? 'text-primary font-medium' : 'text-gray-600'
-                    }`}>
-                      {currentLang === 'en' ? step.text : step.textMm}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          {stepSection}
         </div>
       </div>
 
-      {/* Mobile xs */}
       <div className="block sm:hidden">
         <div className="flex flex-col items-center">
           <div className="flex items-center space-x-1">

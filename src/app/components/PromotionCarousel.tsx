@@ -1,7 +1,5 @@
 import { useState, useEffect } from 'react';
 import Slider from 'react-slick';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
 import { Link } from 'react-router';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -52,15 +50,11 @@ export function PromotionCarousel() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchPromotions();
+    fetchPromotionsApi().then((data) => {
+      setPromotions(data);
+      setLoading(false);
+    });
   }, []);
-
-  const fetchPromotions = async () => {
-    setLoading(true);
-    const data = await fetchPromotionsApi();
-    setPromotions(data);
-    setLoading(false);
-  };
 
   const settings = {
     dots: true,
@@ -108,6 +102,9 @@ export function PromotionCarousel() {
                     <img
                       src={promo.thumbnail}
                       alt={title}
+                      width="1920"
+                      height="500"
+                      fetchpriority="high"
                       className="w-full h-full object-cover"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;

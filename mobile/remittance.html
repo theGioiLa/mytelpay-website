@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Receive International Remittance | MytelPay</title>
+    <style>
+        :root {
+            --primary: #D93079;
+            --primary-dark: #A51F5D;
+            --primary-soft: #FCE7F1;
+            --accent: #00C8B3;
+            --text-black: #0F172A;
+            --muted-foreground: #64748B;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --white: #ffffff;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --success: #22C55E;
+            --success-bg: #F0FDF4;
+            --success-border: #BBF7D0;
+            --warning: #F59E0B;
+            --warning-bg: #FFFBEB;
+            --warning-border: #FDE68A;
+            --info: #3B82F6;
+            --info-bg: #EFF6FF;
+            --info-border: #BFDBFE;
+            --radius-btn: 10px;
+            --radius-card: 16px;
+            --shadow-sm: 0px 4px 12px rgba(13, 10, 44, 0.06);
+            --shadow-md: 0px 8px 24px rgba(13, 10, 44, 0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-black);
+            min-height: 100vh;
+            background: linear-gradient(135deg, #E0E7FF 0%, #FDE4F3 50%, #E0F2FE 100%);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overscroll-behavior: none;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0.75rem 0;
+        }
+
+        .lang-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 3rem;
+            border: 1px solid var(--gray-300);
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: inherit;
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--primary);
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .lang-toggle:active { background: rgba(255, 255, 255, 0.95); }
+
+        section { padding: 2.5rem 0; }
+
+        .section-header { text-align: center; margin-bottom: 1.5rem; }
+
+        .section-title {
+            font-size: 1.375rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+            color: var(--text-black);
+        }
+
+        .section-sub {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            line-height: 1.5;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 2rem 0 1.5rem;
+            text-align: center;
+        }
+
+        .hero-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 1.625rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+            color: var(--primary-dark);
+        }
+
+        .hero p {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            max-width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            max-width: 280px;
+            padding: 0.875rem 1.5rem;
+            border-radius: var(--radius-btn);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(217, 48, 121, 0.35);
+            -webkit-tap-highlight-color: transparent;
+            min-height: 48px;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 8px rgba(217, 48, 121, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            max-width: 280px;
+            padding: 0.875rem 1.5rem;
+            border-radius: var(--radius-btn);
+            background: transparent;
+            color: var(--primary);
+            font-family: inherit;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 48px;
+        }
+
+        .btn-secondary:active {
+            background: var(--primary-soft);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 1.25rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card:active {
+            box-shadow: var(--shadow-md);
+            transform: scale(0.98);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .benefit-card { text-align: center; padding: 1.25rem 0.75rem; }
+
+        .benefit-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            margin-bottom: 0.625rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--text-black);
+        }
+
+        .benefit-card p {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            line-height: 1.4;
+        }
+
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .step-card {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            padding: 1rem 1.25rem;
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .step-content { flex: 1; padding-top: 0.15rem; }
+
+        .step-content h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: var(--text-black);
+        }
+
+        .step-content p {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            line-height: 1.5;
+        }
+
+        .guideline-req {
+            display: flex;
+            gap: 0.875rem;
+            align-items: flex-start;
+            padding: 1rem 1.25rem;
+        }
+
+        .guideline-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            flex-shrink: 0;
+        }
+
+        .guideline-req h4 {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: var(--text-black);
+        }
+
+        .guideline-req p {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            line-height: 1.5;
+        }
+
+        .tip-card {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            padding: 1rem 1.125rem;
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tip-card:active { box-shadow: var(--shadow-md); transform: scale(0.98); }
+
+        .tip-card.tip-success { background: var(--success-bg); border-color: var(--success-border); }
+        .tip-card.tip-warning { background: var(--warning-bg); border-color: var(--warning-border); }
+        .tip-card.tip-info { background: var(--info-bg); border-color: var(--info-border); }
+
+        .tip-card h4 {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+            color: var(--text-black);
+        }
+
+        .tip-card p {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            line-height: 1.5;
+        }
+
+        .checklist { padding: 0; list-style: none; }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.625rem;
+            padding: 0.5rem 0;
+            font-size: 0.8125rem;
+            color: var(--muted-foreground);
+            line-height: 1.5;
+        }
+
+        .checklist li::before {
+            content: '';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.125rem;
+            height: 1.125rem;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .countries-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .country-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem 0.75rem;
+            gap: 0.5rem;
+        }
+
+        .country-card img {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .country-card span { font-size: 0.8125rem; font-weight: 500; color: var(--text-black); }
+
+        .countries-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.375rem;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        .why-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .why-card {
+            display: flex;
+            gap: 0.875rem;
+            align-items: flex-start;
+        }
+
+        .why-card h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: var(--text-black);
+        }
+
+        .why-card p {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            line-height: 1.5;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.125rem;
+            background: none;
+            border: none;
+            color: var(--text-black);
+            font-family: inherit;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.2s;
+            line-height: 1.4;
+            min-height: 48px;
+        }
+
+        .faq-question:active { background: var(--gray-300); }
+
+        .faq-answer {
+            padding: 0 1.125rem 1rem;
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            line-height: 1.6;
+            display: none;
+        }
+
+        .faq-answer.open { display: block; }
+
+        .faq-chevron {
+            flex-shrink: 0;
+            transition: transform 0.2s;
+            color: var(--gray-400);
+        }
+
+        .faq-chevron.open { transform: rotate(180deg); }
+
+        .bg-muted { background: rgba(226, 232, 240, 0.4); }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-black);
+        }
+
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .gap-sm { gap: 0.75rem; }
+        .flex-col { display: flex; flex-direction: column; }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 2px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="top-bar">
+            <button class="lang-toggle" onclick="toggleLang()" id="langBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                <span id="langLabel">EN</span>
+            </button>
+        </div>
+    </div>
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+            </div>
+            <h1 data-en="Receive Money from Abroad with MytelPay" data-mm="MytelPay ဖြင့် နိုင်ငံခြားမှ ငွေလက်ခံပါ">
+                Receive Money from Abroad with MytelPay
+            </h1>
+            <p data-en="Instantly receive money from family, friends, and partners around the world directly into your MytelPay wallet." data-mm="မိသားစု၊ သူငယ်ချင်းများနှင့် မိတ်ဖက်များထံမှ ငွေများကို သင့် MytelPay wallet သို့ တိုက်ရိုက်လက်ခံပါ။">
+                Instantly receive money from family, friends, and partners around the world directly into your MytelPay wallet.
+            </p>
+            <div class="hero-actions">
+                <a href="http://onelink.to/mytelpayeuv2" class="btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span data-en="Receive Now" data-mm="ယခုလက်ခံမည်">Receive Now</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Key Benefits -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title" data-en="Why Receive with MytelPay?" data-mm="MytelPay ဖြင့် ဘာကြောင့် လက်ခံသင့်သလဲ">Why Receive with MytelPay?</h2>
+                <p class="section-sub" data-en="Enjoy fast, safe, and convenient international money transfers right to your wallet." data-mm="မြန်ဆန်၊ လုံခြုံပြီး အဆင်ပြေသော နိုင်ငံတကာငွေလွှဲခြင်းကို သင့် wallet သို့တိုက်ရိုက်ခံစားပါ။">Enjoy fast, safe, and convenient international money transfers right to your wallet.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="card benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <h3 data-en="Fast Transfer" data-mm="မြန်ဆန်သော လွှဲပြောင်းမှု">Fast Transfer</h3>
+                    <p data-en="Receive funds quickly from anywhere in the world." data-mm="ကမ္ဘာ့နေရာမရွေး ငွေများကို လျင်မြန်စွာလက်ခံပါ။">Receive funds quickly from anywhere in the world.</p>
+                </div>
+                <div class="card benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 data-en="Secure Transactions" data-mm="လုံခြုံသော ငွေပေးငွေယူ">Secure Transactions</h3>
+                    <p data-en="Industry-standard encryption on every transfer." data-mm="လွှဲပြောင်းမှုတိုင်းတွင် လုံခြုံရေးကာကွယ်မှုရှိသည်။">Industry-standard encryption on every transfer.</p>
+                </div>
+                <div class="card benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"/></svg>
+                    </div>
+                    <h3 data-en="Direct Wallet Credit" data-mm="တိုက်ရိုက် Wallet သွင်းငွေ">Direct Wallet Credit</h3>
+                    <p data-en="Money arrives directly into your MytelPay wallet." data-mm="ငွေများသည် သင့် MytelPay wallet သို့ တိုက်ရိုက်ရောက်ရှိပါသည်။">Money arrives directly into your MytelPay wallet.</p>
+                </div>
+                <div class="card benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h3 data-en="Available Anytime" data-mm="အချိန်မရွေးရရှိနိုင်">Available Anytime</h3>
+                    <p data-en="Receive funds 24/7 without visiting a branch." data-mm="ဘဏ်ခွဲသို့သွားစရာမလိုဘဲ 24/7 ငွေလက်ခံပါ။">Receive funds 24/7 without visiting a branch.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="bg-muted" style="padding: 2.5rem 1rem; margin: 0 -1rem;">
+            <div class="section-header">
+                <h2 class="section-title" data-en="How It Works" data-mm="မည်သို့အလုပ်လုပ်သည်">How It Works</h2>
+                <p class="section-sub" data-en="Four simple steps from overseas to your wallet." data-mm="နိုင်ငံရပ်ခြားမှ သင့် wallet သို့ ရိုးရှင်းသော အဆင့် (၄) ဆင့်">Four simple steps from overseas to your wallet.</p>
+            </div>
+            <div class="steps-list">
+                <div class="card step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 data-en="Sender Initiates Transfer" data-mm="ပေးပို့သူမှ ငွေလွှဲခြင်းစတင်သည်">Sender Initiates Transfer</h3>
+                        <p data-en="Your family or friends initiate an international money transfer from their country." data-mm="သင့်မိသားစု သို့မဟုတ် သူငယ်ချင်းများက ၎င်းတို့နိုင်ငံမှ နိုင်ငံတကာငွေလွှဲခြင်းကို စတင်ပါသည်။">Your family or friends initiate an international money transfer from their country.</p>
+                    </div>
+                </div>
+                <div class="card step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 data-en="Select MytelPay" data-mm="MytelPay ကိုရွေးချယ်ပါ">Select MytelPay</h3>
+                        <p data-en="The sender chooses MytelPay as the receiving method and enters your phone number." data-mm="ပေးပို့သူက MytelPay ကို လက်ခံနည်းလမ်းအဖြစ်ရွေးချယ်ပြီး သင့်ဖုန်းနံပါတ်ကိုထည့်ပါသည်။">The sender chooses MytelPay as the receiving method and enters your phone number.</p>
+                    </div>
+                </div>
+                <div class="card step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 data-en="Secure Processing" data-mm="လုံခြုံစွာဆောင်ရွက်ခြင်း">Secure Processing</h3>
+                        <p data-en="The transfer is processed through our secure, encrypted payment network." data-mm="ငွေလွှဲမှုကို ကျွန်ုပ်တို့၏ လုံခြုံသော ကုဒ်ဝှက်ထားသည့် ငွေပေးချေမှုကွန်ရက်မှတစ်ဆင့် ဆောင်ရွက်ပါသည်။">The transfer is processed through our secure, encrypted payment network.</p>
+                    </div>
+                </div>
+                <div class="card step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 data-en="Funds Arrive" data-mm="ငွေများရောက်ရှိသည်">Funds Arrive</h3>
+                        <p data-en="Funds are credited directly into your MytelPay wallet. You'll receive a notification instantly." data-mm="ငွေများကို သင့် MytelPay wallet သို့ တိုက်ရိုက်အပ်နှံပါသည်။ ချက်ချင်းအကြောင်းကြားချက်တစ်ခုရရှိပါမည်။">Funds are credited directly into your MytelPay wallet. You'll receive a notification instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guidelines -->
+        <section id="guidelines">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Guidelines for Receiving International Money" data-mm="နိုင်ငံတကာငွေလက်ခံခြင်းအတွက် လမ်းညွှန်ချက်များ">Guidelines for Receiving International Money</h2>
+                <p class="section-sub" data-en="Follow these guidelines to ensure smooth international transfers." data-mm="ချောမွေ့သော နိုင်ငံတကာငွေလွှဲမှုများအတွက် ဤလမ်းညွှန်ချက်များကို လိုက်နာပါ။">Follow these guidelines to ensure smooth international transfers.</p>
+            </div>
+
+            <div class="section-label">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span data-en="Requirements Before Receiving" data-mm="မလက်ခံမီ လိုအပ်ချက်များ">Requirements Before Receiving</span>
+            </div>
+            <div class="flex-col gap-sm">
+                <div class="card guideline-req">
+                    <div class="guideline-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                    </div>
+                    <div>
+                        <h4 data-en="Active MytelPay Account" data-mm="အကောင့်ဖွင့်ထားရန်">Active MytelPay Account</h4>
+                        <p data-en="Ensure your MytelPay account is registered and fully verified." data-mm="သင့် MytelPay အကောင့်ကို မှတ်ပုံတင်ပြီး အတည်ပြုထားကြောင်း သေချာပါစေ။">Ensure your MytelPay account is registered and fully verified.</p>
+                    </div>
+                </div>
+                <div class="card guideline-req">
+                    <div class="guideline-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                    </div>
+                    <div>
+                        <h4 data-en="Complete KYC Verification" data-mm="KYC စစ်ဆေးခြင်းပြီးစီးရန်">Complete KYC Verification</h4>
+                        <p data-en="Complete KYC verification to unlock international transfer features." data-mm="နိုင်ငံတကာငွေလွှဲမှုများအတွက် KYC စစ်ဆေးခြင်းကို ပြီးစီးပါ။">Complete KYC verification to unlock international transfer features.</p>
+                    </div>
+                </div>
+                <div class="card guideline-req">
+                    <div class="guideline-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                    </div>
+                    <div>
+                        <h4 data-en="Valid ID Document" data-mm="တရားဝင်မှတ်ပုံတင်စာရွက်စာတမ်း">Valid ID Document</h4>
+                        <p data-en="Keep your NRC or Passport ready for verification." data-mm="အတည်ပြုရန်အတွက် နိုင်ငံသားစိစစ်ရေးကတ် (သို့) နိုင်ငံကူးလက်မှတ်ကို အဆင်သင့်ထားပါ။">Keep your NRC or Passport ready for verification.</p>
+                    </div>
+                </div>
+                <div class="card guideline-req">
+                    <div class="guideline-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div>
+                        <h4 data-en="Correct Phone Number" data-mm="မှန်ကန်သောဖုန်းနံပါတ်">Correct Phone Number</h4>
+                        <p data-en="Share your registered MytelPay phone number with the sender." data-mm="မှတ်ပုံတင်ထားသော သင့် MytelPay ဖုန်းနံပါတ်ကို ပေးပို့သူထံ ပေးပါ။">Share your registered MytelPay phone number with the sender.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label mt-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span data-en="Tips & Important Notes" data-mm="အကြံပြုချက်များနှင့် အရေးကြီးမှတ်စုများ">Tips & Important Notes</span>
+            </div>
+            <div class="flex-col gap-sm">
+                <div class="tip-card tip-success">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <div>
+                        <h4 data-en="Double-check the phone number" data-mm="ဖုန်းနံပါတ်ကို ပြန်စစ်ဆေးပါ">Double-check the phone number</h4>
+                        <p data-en="Verify the sender has your correct MytelPay phone number to avoid delays." data-mm="နှောင့်နှေးမှုများကိုရှောင်ရှားရန် ပေးပို့သူတွင် သင့်မှန်ကန်သော MytelPay ဖုန်းနံပါတ်ရှိကြောင်း အတည်ပြုပါ။">Verify the sender has your correct MytelPay phone number to avoid delays.</p>
+                    </div>
+                </div>
+                <div class="tip-card tip-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <div>
+                        <h4 data-en="Processing times vary by country" data-mm="ဆောင်ရွက်ချိန်သည် နိုင်ငံအလိုက်ကွာခြားနိုင်">Processing times vary by country</h4>
+                        <p data-en="Transfers from Thailand and Singapore arrive within minutes. Others may take 1-24 hours." data-mm="ထိုင်းနှင့် စင်ကာပူမှ လွှဲပြောင်းမှုများသည် မိနစ်ပိုင်းအတွင်းရောက်ရှိပြီး အခြားနိုင်ငံများမှ ၁-၂၄ နာရီကြာနိုင်သည်။">Transfers from Thailand and Singapore arrive within minutes. Others may take 1-24 hours.</p>
+                    </div>
+                </div>
+                <div class="tip-card tip-warning">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <div>
+                        <h4 data-en="Keep your account active" data-mm="အကောင့်ကိုအသုံးပြုနေပါ">Keep your account active</h4>
+                        <p data-en="Active accounts receive funds automatically. Ensure your account is not suspended." data-mm="အကောင့်အသုံးပြုနေပါက ငွေများကိုအလိုအလျောက်လက်ခံနိုင်ပါသည်။">Active accounts receive funds automatically. Ensure your account is not suspended.</p>
+                    </div>
+                </div>
+                <div class="tip-card tip-success">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <div>
+                        <h4 data-en="Check transfer limits" data-mm="လွှဲပြောင်းမှုကန့်သတ်ချက်များကိုစစ်ဆေးပါ">Check transfer limits</h4>
+                        <p data-en="Verify daily and monthly transfer limits with the sending partner." data-mm="ပေးပို့သည့်မိတ်ဖက်နှင့် နေ့စဉ်နှင့်လစဉ်လွှဲပြောင်းမှုကန့်သတ်ချက်များကို စစ်ဆေးပါ။">Verify daily and monthly transfer limits with the sending partner.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-2">
+                <div class="section-label" style="margin-bottom: 0.5rem;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span data-en="Quick Checklist Before Receiving" data-mm="မလက်ခံမီ အမြန်စစ်ဆေးရန်စာရင်း">Quick Checklist Before Receiving</span>
+                </div>
+                <ul class="checklist">
+                    <li data-en="MytelPay app is installed and updated" data-mm="MytelPay အက်ပ်ကိုထည့်သွင်းပြီး Update လုပ်ထားရန်">MytelPay app is installed and updated</li>
+                    <li data-en="Account registered with a valid Myanmar phone number" data-mm="မြန်မာဖုန်းနံပါတ်ဖြင့် အကောင့်မှတ်ပုံတင်ထားရန်">Account registered with a valid Myanmar phone number</li>
+                    <li data-en="KYC verification is completed" data-mm="KYC စစ်ဆေးခြင်းပြီးစီးရန်">KYC verification is completed</li>
+                    <li data-en="Phone number is shared correctly with the sender" data-mm="ဖုန်းနံပါတ်ကို ပေးပို့သူထံ မှန်ကန်စွာပေးထားရန်">Phone number is shared correctly with the sender</li>
+                    <li data-en="Account balance limit has not been reached" data-mm="အကောင့်လက်ကျန်ကန့်သတ်ချက်သို့မရောက်ရှိရန်">Account balance limit has not been reached</li>
+                    <li data-en="Transfer method is supported by MytelPay partners" data-mm="MytelPay မိတ်ဖက်များမှ ပံ့ပိုးထားသော ငွေလွှဲနည်းလမ်းဖြစ်ရန်">Transfer method is supported by MytelPay partners</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Supported Countries -->
+        <section style="padding: 2.5rem 1rem; margin: 0 -1rem; background: linear-gradient(135deg, rgba(217, 48, 121, 0.04) 0%, rgba(0, 200, 179, 0.04) 100%);">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Supported Countries" data-mm="ပံ့ပိုးထားသောနိုင်ငံများ">Supported Countries</h2>
+                <p class="section-sub" data-en="We accept transfers from these countries — with more being added regularly." data-mm="ဤနိုင်ငံများမှ ငွေလွှဲမှုများကိုလက်ခံပါသည် — ပိုမိုထည့်သွင်းလျက်ရှိသည်။">We accept transfers from these countries — with more being added regularly.</p>
+            </div>
+            <div class="countries-grid">
+                <div class="card country-card">
+                    <img src="https://hatscripts.github.io/circle-flags/flags/th.svg" alt="Thailand">
+                    <span data-en="Thailand" data-mm="ထိုင်း">Thailand</span>
+                </div>
+                <div class="card country-card">
+                    <img src="https://hatscripts.github.io/circle-flags/flags/sg.svg" alt="Singapore">
+                    <span data-en="Singapore" data-mm="စင်ကာပူ">Singapore</span>
+                </div>
+            </div>
+            <div class="countries-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span data-en="More countries coming soon as our network expands." data-mm="ကွန်ရက်ချဲ့ထွင်လာသည်နှင့်အမျှ နိုင်ငံများထပ်မံလာမည်။">More countries coming soon as our network expands.</span>
+            </div>
+        </section>
+
+        <!-- Why Choose MytelPay -->
+        <section>
+            <div class="section-header">
+                <h2 class="section-title" data-en="Why Choose MytelPay" data-mm="MytelPay ကိုဘာကြောင့်ရွေးချယ်သင့်သလဲ">Why Choose MytelPay</h2>
+                <p class="section-sub" data-en="The trusted choice for international remittance in Myanmar." data-mm="မြန်မာနိုင်ငံတွင် နိုင်ငံတကာငွေလွှဲခြင်းအတွက် ယုံကြည်စိတ်ချရသောရွေးချယ်မှု">The trusted choice for international remittance in Myanmar.</p>
+            </div>
+            <div class="why-list">
+                <div class="card why-card">
+                    <div class="guideline-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <div>
+                        <h3 data-en="Trusted Platform" data-mm="ယုံကြည်စိတ်ချရသော ပလက်ဖောင်း">Trusted Platform</h3>
+                        <p data-en="Operated by Mytel, one of Myanmar's leading telecommunications providers." data-mm="မြန်မာနိုင်ငံ၏ ထိပ်တန်းဆက်သွယ်ရေးကုမ္ပဏီတစ်ခုဖြစ်သော Mytel မှ ဆောင်ရွက်သည်။">Operated by Mytel, one of Myanmar's leading telecommunications providers.</p>
+                    </div>
+                </div>
+                <div class="card why-card">
+                    <div class="guideline-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div>
+                        <h3 data-en="Secure Transfers" data-mm="လုံခြုံသော ငွေလွှဲမှုများ">Secure Transfers</h3>
+                        <p data-en="End-to-end encryption ensures your money and data are always protected." data-mm="အဆုံးမှအဆုံး ကုဒ်ဝှက်ခြင်းသည် သင့်ငွေနှင့်ဒေတာကို အမြဲကာကွယ်ပေးသည်။">End-to-end encryption ensures your money and data are always protected.</p>
+                    </div>
+                </div>
+                <div class="card why-card">
+                    <div class="guideline-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div>
+                        <h3 data-en="Convenient Access" data-mm="အဆင်ပြေသော အသုံးပြုခွင့်">Convenient Access</h3>
+                        <p data-en="Manage everything from the MytelPay app — available on iOS and Android." data-mm="MytelPay အက်ပ်မှ အရာအားလုံးကိုစီမံပါ — iOS နှင့် Android တွင်ရနိုင်သည်။">Manage everything from the MytelPay app — available on iOS and Android.</p>
+                    </div>
+                </div>
+                <div class="card why-card">
+                    <div class="guideline-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D93079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <div>
+                        <h3 data-en="Growing International Network" data-mm="တိုးချဲ့နေသော နိုင်ငံတကာကွန်ရက်">Growing International Network</h3>
+                        <p data-en="Our partner network continues to expand, bringing more countries online." data-mm="ကျွန်ုပ်တို့၏ မိတ်ဖက်ကွန်ရက်သည် ဆက်လက်တိုးချဲ့ပြီး နိုင်ငံများထပ်မံထည့်သွင်းလျက်ရှိသည်။">Our partner network continues to expand, bringing more countries online.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="bg-muted" style="padding: 2.5rem 1rem; margin: 0 -1rem;">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Frequently Asked Questions" data-mm="မေးလေ့ရှိသောမေးခွန်းများ">Frequently Asked Questions</h2>
+                <p class="section-sub" data-en="Everything you need to know about receiving international transfers." data-mm="နိုင်ငံတကာငွေလွှဲမှုများလက်ခံခြင်းအကြောင်း သိသင့်သမျှ">Everything you need to know about receiving international transfers.</p>
+            </div>
+            <div class="faq-list" id="faqList">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span data-en="How can I receive money through MytelPay?" data-mm="MytelPay မှတစ်ဆင့် ငွေကိုမည်သို့လက်ခံနိုင်သနည်း။">How can I receive money through MytelPay?</span>
+                        <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer" data-en="You need an active MytelPay account. Share your registered phone number with the sender. Once they initiate a transfer via a supported partner, funds will be credited directly to your MytelPay wallet." data-mm="သင့်တွင် MytelPay အကောင့်တစ်ခုရှိရန်လိုအပ်ပါသည်။ သင့်မှတ်ပုံတင်ထားသော ဖုန်းနံပါတ်ကို ပေးပို့သူထံပေးပါ။ ၎င်းတို့သည် ပံ့ပိုးထားသောမိတ်ဖက်မှတစ်ဆင့် ငွေလွှဲခြင်းစတင်သည်နှင့် ငွေများကို သင့် MytelPay wallet သို့ တိုက်ရိုက်အပ်နှံပါမည်။">You need an active MytelPay account. Share your registered phone number with the sender. Once they initiate a transfer via a supported partner, funds will be credited directly to your MytelPay wallet.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span data-en="How long does the transfer take?" data-mm="ငွေလွှဲခြင်းသည်အချိန်မည်မျှကြာသနည်း။">How long does the transfer take?</span>
+                        <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer" data-en="Most transfers are processed within minutes. In some cases, depending on the sending country and partner, it may take up to a few hours. You will receive an in-app notification as soon as funds are received." data-mm="ငွေလွှဲမှုအများစုကို မိနစ်ပိုင်းအတွင်းဆောင်ရွက်ပါသည်။ အချို့ကိစ္စများတွင် ပေးပို့သည့်နိုင်ငံနှင့်မိတ်ဖက်ပေါ်မူတည်၍ နာရီအနည်းငယ်အထိကြာနိုင်ပါသည်။ ငွေလက်ခံရရှိသည်နှင့် အက်ပ်အတွင်းအကြောင်းကြားချက်တစ်ခုရရှိပါမည်။">Most transfers are processed within minutes. In some cases, depending on the sending country and partner, it may take up to a few hours. You will receive an in-app notification as soon as funds are received.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span data-en="Is there a receiving fee?" data-mm="လက်ခံခများရှိပါသလား။">Is there a receiving fee?</span>
+                        <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer" data-en="Receiving fees may vary depending on the sending partner and country. MytelPay does not charge additional receiving fees on most transactions. Please check with the sender's service provider for details." data-mm="လက်ခံခများသည် ပေးပို့သည့်မိတ်ဖက်နှင့်နိုင်ငံပေါ်မူတည်၍ ကွာခြားနိုင်ပါသည်။ MytelPay သည် ငွေပေးငွေယူအများစုအတွက် ထပ်ဆောင်းလက်ခံခများကောက်ခံခြင်းမရှိပါ။ အသေးစိတ်အတွက် ပေးပို့သူ၏ ဝန်ဆောင်မှုပေးသူကို ဆက်သွယ်မေးမြန်းပါ။">Receiving fees may vary depending on the sending partner and country. MytelPay does not charge additional receiving fees on most transactions. Please check with the sender's service provider for details.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span data-en="Which countries are supported?" data-mm="မည်သည့်နိုင်ငံများကိုပံ့ပိုးထားသနည်း။">Which countries are supported?</span>
+                        <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer" data-en="We currently support transfers from Thailand, Singapore. We are continuously expanding our international network." data-mm="လက်ရှိတွင် ထိုင်း၊ စင်ကာပူနိုင်ငံများမှ ငွေလွှဲမှုများကို ပံ့ပိုးထားပါသည်။ ကျွန်ုပ်တို့သည် နိုင်ငံတကာကွန်ရက်ကို ဆက်လက်တိုးချဲ့လျက်ရှိသည်။">We currently support transfers from Thailand, Singapore, Malaysia, South Korea, Japan, China, Australia, and the United Arab Emirates. We are continuously expanding our international network.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span data-en="Is MytelPay secure?" data-mm="MytelPay သည်လုံခြုံမှုရှိပါသလား။">Is MytelPay secure?</span>
+                        <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer" data-en="Yes. MytelPay uses industry-standard encryption and multi-layer security protocols. All transactions are monitored 24/7 to protect your funds and personal information." data-mm="ဟုတ်ကဲ့။ MytelPay သည် လုပ်ငန်းနယ်ပယ်စံကုဒ်ဝှက်ခြင်းနှင့် အလွှာပေါင်းစုံလုံခြုံရေးပရိုတိုကောများကိုအသုံးပြုပါသည်။ ငွေပေးငွေယူအားလုံးကို သင့်ငွေနှင့်ကိုယ်ရေးအချက်အလက်များကိုကာကွယ်ရန် 24/7 စောင့်ကြည့်လျက်ရှိသည်။">Yes. MytelPay uses industry-standard encryption and multi-layer security protocols. All transactions are monitored 24/7 to protect your funds and personal information.</div>
+                </div>
+            </div>
+        </section>
+
+
+
+    </main>
+
+    <script>
+        let currentLang = 'en';
+
+        function toggleLang() {
+            currentLang = currentLang === 'en' ? 'mm' : 'en';
+            document.getElementById('langLabel').textContent = currentLang === 'en' ? 'EN' : 'MM';
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const key = currentLang === 'en' ? 'en' : 'mm';
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = el.getAttribute('data-' + key) || el.getAttribute('data-en');
+                } else if (el.classList.contains('faq-answer')) {
+                    // handled by toggle
+                } else {
+                    el.textContent = el.getAttribute('data-' + key) || el.getAttribute('data-en');
+                }
+            });
+        }
+
+        function toggleFaq(btn) {
+            const answer = btn.nextElementSibling;
+            const chevron = btn.querySelector('.faq-chevron');
+            const isOpen = answer.classList.contains('open');
+
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-chevron').forEach(c => c.classList.remove('open'));
+
+            if (!isOpen) {
+                answer.classList.add('open');
+                chevron.classList.add('open');
+                const key = currentLang === 'en' ? 'en' : 'mm';
+                answer.textContent = answer.getAttribute('data-' + key) || answer.getAttribute('data-en');
+            }
+        }
+
+        applyLanguage();
+    </script>
+
+</body>
+</html>

@@ -6,95 +6,85 @@ import { Slider } from './Slider';
 import { DesktopLayout, TabletLayout, MobileLayout, renderBreakpoints } from './ResponsiveLayout';
 
 /* Electricity */
-const eImg1 = '/assets/images/easy-to-use/electric/1.jpg';
-const eImg2 = '/assets/images/easy-to-use/electric/2.jpg';
-const eImg3 = '/assets/images/easy-to-use/electric/3.jpg';
-const eImg4 = '/assets/images/easy-to-use/electric/4.jpg';
-const eImg5 = '/assets/images/easy-to-use/electric/5.jpg';
-const eImg6 = '/assets/images/easy-to-use/electric/6.jpg';
-
 const ElectricBill = [
-  { no: 1, text: 'Click "Electric bill".', textMm: 'Electric bill ကိုနှိပ်ပါ။', image: eImg1 },
-  { no: 2, text: 'Enter "Subscriber No".', textMm: 'Subscriber No ကိုရိုက်ထည့်ပါ။', image: eImg2 },
-  { no: 3, text: 'Enter password.', textMm: 'စကားဝှက် ကိုရိုက်ထည့်ပါ။', image: eImg3 },
-  { no: 4, text: 'Enter OTP.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: eImg4 },
-  { no: 5, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: eImg5 },
-  { no: 6, text: 'Transaction successful.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။', image: eImg6 },
+  { no: 1, text: 'Click "Electric bill".', textMm: 'Electric bill ကိုနှိပ်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Electric_1.webp' },
+  { no: 2, text: 'Enter "Subscriber No".', textMm: 'Subscriber No ကိုရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Electric_2.webp' },
+  { no: 3, text: 'Enter password.', textMm: 'စကားဝှက် ကိုရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Electric_3.webp' },
+  { no: 4, text: 'Enter OTP.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Electric_4.webp' },
+  { no: 5, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Electric_5.webp' },
+  { no: 6, text: 'Transaction successful.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Electric_6.webp' },
 ];
 
-/* FTTH - shared images */
-const ftthImgs = Array.from({ length: 8 }, (_, i) => `/assets/images/easy-to-use/ftth/${i + 1}.jpg`);
-
-const POSTPAID = Array.from({ length: 8 }, (_, i) => ({
-  no: i + 1,
-  text: [
-    'Click "Mytel FTTH".',
-    'Select FTTH account and Contract ID to make payment.',
-    'Confirm your account.',
-    'Select duration (12 month, 6 month, 3 month, 1 month).',
-    'Click "Confirm".',
-    'Enter your PIN number.',
-    'Enter your OTP code.',
-    'Transaction successful.',
-  ][i],
-  textMm: [
-    'Mytel FTTH ကိုနှိပ်ပါ။',
-    'ငွေပေးချေရန် FTTH အကောင့် နှင့် စာချုပ် ID ကို ရွေးပါ။',
-    'Postpaid ကိုရွေးချယ်ပြီး Postpaid ကိုနှိပ်ပါ။',
-    'ကြာချိန် (၁၂လ၊ ၆လ၊ ၃လ၊ ၁လ)ကို ရွေးပါ။',
-    'Confirm ကိုနှိပ်ပါ။',
-    'စကားဝှက် ကိုရိုက်ထည့်ပါ။',
-    'OTP ကုဒ်ကို ထည့်ပါ။',
-    'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။',
-  ][i],
-  image: ftthImgs[i],
-}));
-
-const PREPAID = POSTPAID.map(s => ({ ...s }));
+/* FTTH */
+const FTTH = [
+  { no: 1, text: 'Click "Mytel FTTH".', textMm: 'Mytel FTTH ကိုနှိပ်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/FTTH_1.webp' },
+  { no: 2, text: 'Select FTTH account and Contract ID to make payment.', textMm: 'ငွေပေးချေရန် FTTH အကောင့် နှင့် စာချုပ် ID ကို ရွေးပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/FTTH_2.webp' },
+  { no: 3, text: 'Confirm your account.', textMm: 'Postpaid ကိုရွေးချယ်ပြီး Postpaid ကိုနှိပ်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/FTTH_3.webp' },
+  { no: 4, text: 'Select duration (12 month, 6 month, 3 month, 1 month).', textMm: 'ကြာချိန် (၁၂လ၊ ၆လ၊ ၃လ၊ ၁လ)ကို ရွေးပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/FTTH_4.webp' },
+  { no: 5, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/FTTH_5.webp' },
+  { no: 6, text: 'Enter your PIN number.', textMm: 'စကားဝှက် ကိုရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/FTTH_6.webp' },
+  { no: 7, text: 'Enter your OTP code.', textMm: 'OTP ကုဒ်ကို ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/FTTH_7.webp' },
+  { no: 8, text: 'Transaction successful.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/FTTH_8.webp' },
+];
 
 /* Skynet */
-const skynet1 = '/assets/images/easy-to-use/skynet/1.jpg';
-const skynet2 = '/assets/images/easy-to-use/skynet/2.jpg';
-const skynet3 = '/assets/images/easy-to-use/skynet/3.jpg';
-const skynet4 = '/assets/images/easy-to-use/skynet/4.jpg';
-const skynet5 = '/assets/images/easy-to-use/skynet/5.jpg';
-const skynet6 = '/assets/images/easy-to-use/skynet/6.jpg';
-const skynet7 = '/assets/images/easy-to-use/skynet/7.jpg';
-
 const SKYNET = [
-  { no: 1, text: 'Choose "Skynet".', textMm: 'Skynet ကိုရွေးချယ်ပါ။', image: skynet1 },
-  { no: 2, text: 'Enter card number.', textMm: 'ကဒ်နံပါတ်ကိုရိုက်ထည့်ပါ။', image: skynet2 },
-  { no: 3, text: 'Choose the package that you want to buy.', textMm: 'ဝယ်ယူလိုသော ပက်ကေ့ချ် ကိုရွေးချယ်ပါ။', image: skynet3 },
-  { no: 4, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: skynet4 },
-  { no: 5, text: 'Enter your PIN number.', textMm: 'PIN နံပါတ်ကိုရိုက်ထည့်ပါ။', image: skynet5 },
-  { no: 6, text: 'Enter OTP code.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: skynet6 },
-  { no: 7, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီဖြစ်ပါသည်။', image: skynet7 },
+  { no: 1, text: 'Choose "Skynet".', textMm: 'Skynet ကိုရွေးချယ်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Skynet_1.webp' },
+  { no: 2, text: 'Enter card number.', textMm: 'ကဒ်နံပါတ်ကိုရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Skynet_2.webp' },
+  { no: 3, text: 'Choose the package that you want to buy.', textMm: 'ဝယ်ယူလိုသော ပက်ကေ့ချ် ကိုရွေးချယ်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Skynet_3.webp' },
+  { no: 4, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Skynet_4.webp' },
+  { no: 5, text: 'Enter your PIN number.', textMm: 'PIN နံပါတ်ကိုရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Skynet_5.webp' },
+  { no: 6, text: 'Enter OTP code.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Skynet_6.webp' },
+  { no: 7, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီဖြစ်ပါသည်။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Skynet_7.webp' },
 ];
 
 /* TV360 New */
-const tv360New1 = '/assets/images/easy-to-use/tv360/1.jpg';
-const tv360New2 = '/assets/images/easy-to-use/tv360/2.jpg';
-const tv360New3 = '/assets/images/easy-to-use/tv360/3.jpg';
-const tv360New4 = '/assets/images/easy-to-use/tv360/4.jpg';
-const tv360New5 = '/assets/images/easy-to-use/tv360/5.jpg';
-const tv360New6 = '/assets/images/easy-to-use/tv360/6.jpg';
-
-const TV360 = [
-  { no: 1, text: 'Click "TV360" and enter Beneficiary phone', textMm: 'TV360 သို့ဝင်ပါ။', image: tv360New1 },
-  { no: 2, text: 'Choose the package that you want to buy.', textMm: 'ဝယ်ယူလိုသော ပက်ကေ့ချ် ကိုရွေးချယ်ပါ။', image: tv360New2 },
-  { no: 3, text: 'Click "Confirm".', textMm: 'Confirm ကိုနှိပ်ပါ။', image: tv360New3 },
-  { no: 4, text: 'Enter your PIN number.', textMm: 'PIN နံပါတ်ကိုရိုက်ထည့်ပါ။', image: tv360New4 },
-  { no: 5, text: 'Enter OTP code.', textMm: 'OTP ကုဒ်ကိုရိုက်ထည့်ပါ။', image: tv360New5 },
-  { no: 6, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီဖြစ်ပါသည်။', image: tv360New6 },
+const Tv360Steps = [
+  {
+    no: 1,
+    text: 'Click TV360.',
+    textMm: 'TV360 ကိုနှိပ်ပါ။',
+    image: 'https://cdn.mytelpay.com.mm/guidelines/images/TV360_1.webp',
+  },
+  {
+    no: 2,
+    text: 'Enter the TV360 account number.',
+    textMm: 'TV360 အကောင့်နံပါတ်ထည့်ပါ။',
+    image: 'https://cdn.mytelpay.com.mm/guidelines/images/TV360_2.webp',
+  },
+  {
+    no: 3,
+    text: 'Select the package you want to buy.',
+    textMm: 'ဝယ်ယူလိုသော package ကိုရွေးချယ်ပါ။',
+    image: 'https://cdn.mytelpay.com.mm/guidelines/images/TV360_3.webp',
+  },
+  {
+    no: 4,
+    text: 'Click Confirm.',
+    textMm: 'Confirm ကိုနှိပ်ပါ။',
+    image: 'https://cdn.mytelpay.com.mm/guidelines/images/TV360_4.webp',
+  },
+  {
+    no: 5,
+    text: 'Enter your PIN.',
+    textMm: 'PIN နံပါတ်ထည့်ပါ။',
+    image: 'https://cdn.mytelpay.com.mm/guidelines/images/TV360_5.webp',
+  },
+  {
+    no: 6,
+    text: 'Enter the OTP code.',
+    textMm: 'OTP ကုဒ်ထည့်ပါ။',
+    image: 'https://cdn.mytelpay.com.mm/guidelines/images/TV360_6.webp',
+  },
+  {
+    no: 7,
+    text: 'The transaction is successful.',
+    textMm: 'ငွေပေးငွေယူအောင်မြင်ပါသည်။',
+    image: 'https://cdn.mytelpay.com.mm/guidelines/images/TV360_7.webp',
+  },
 ];
 
 /* Top Up */
-const top1 = '/assets/images/easy-to-use/topup/1.jpg';
-const top2 = '/assets/images/easy-to-use/topup/2.jpg';
-const top3 = '/assets/images/easy-to-use/topup/3.jpg';
-const top4 = '/assets/images/easy-to-use/topup/4.jpg';
-const top5 = '/assets/images/easy-to-use/topup/5.jpg';
-const top6 = '/assets/images/easy-to-use/topup/6.jpg';
 
 /* QR Pay */
 const qr1 = '/assets/images/easy-to-use/IMG_9418-2-2.png';
@@ -109,13 +99,6 @@ const qr9 = '/assets/images/easy-to-use/8095cdf0-f352-45fa-9187-63a6ded8ceba.jpg
 
 /* Transfer Money */
 const tw1 = '/assets/images/easy-to-use/transferww/1.jpg';
-const tw2 = '/assets/images/easy-to-use/transferww/2.jpg';
-const tw3 = '/assets/images/easy-to-use/transferww/3.jpg';
-const tw4 = '/assets/images/easy-to-use/transferww/4.jpg';
-const tw5 = '/assets/images/easy-to-use/transferww/5.jpg';
-const tw6 = '/assets/images/easy-to-use/transferww/6.jpg';
-const tw7 = '/assets/images/easy-to-use/transferww/7.jpg';
-const tw8 = '/assets/images/easy-to-use/transferww/8.jpg';
 
 const tfr6 = '/assets/images/easy-to-use/photo_2021-06-10_14-05-33.jpg';
 const tfr7 = '/assets/images/easy-to-use/photo_2021-06-10_14-05-28.jpg';
@@ -132,14 +115,14 @@ const tfr17 = '/assets/images/easy-to-use/2-9.jpg';
 const tfr18 = '/assets/images/easy-to-use/6.png';
 
 const TransferAccToAcc = [
-  { no: 1, text: 'Click "Money Out".', textMm: 'Money Out ကိုနှိပ်ပါ။', image: tw1 },
-  { no: 2, text: 'Click phone number field.', textMm: 'ဖုန်းနံပါတ်နေရာကိုနှိပ်ပါ။', image: tw2 },
-  { no: 3, text: 'Select beneficiary phone.', textMm: 'လက်ခံမည့်သူဖုန်းကိုရွေးပါ။', image: tw3 },
-  { no: 4, text: 'Enter amount.', textMm: 'ငွေပမာဏရိုက်ထည့်ပါ။', image: tw4 },
-  { no: 5, text: 'Click "Confirm".', textMm: 'Confirm နှိပ်ပါ။', image: tw5 },
-  { no: 6, text: 'Enter your PIN number.', textMm: 'PIN နံပါတ်ရိုက်ထည့်ပါ။', image: tw6 },
-  { no: 7, text: 'Enter OTP code.', textMm: 'OTP ကုဒ်ရိုက်ထည့်ပါ။', image: tw7 },
-  { no: 8, text: 'Transaction successful.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။', image: tw8 },
+  { no: 1, text: 'Click "Money Out".', textMm: 'Money Out ကိုနှိပ်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Transfer_ww_1.webp' },
+  { no: 2, text: 'Click phone number field.', textMm: 'ဖုန်းနံပါတ်နေရာကိုနှိပ်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Transfer_ww_2.webp' },
+  { no: 3, text: 'Select beneficiary phone.', textMm: 'လက်ခံမည့်သူဖုန်းကိုရွေးပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Transfer_ww_3.webp' },
+  { no: 4, text: 'Enter amount.', textMm: 'ငွေပမာဏရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Transfer_ww_4.webp' },
+  { no: 5, text: 'Click "Confirm".', textMm: 'Confirm နှိပ်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Transfer_ww_5.webp' },
+  { no: 6, text: 'Enter your PIN number.', textMm: 'PIN နံပါတ်ရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Transfer_ww_6.webp' },
+  { no: 7, text: 'Enter OTP code.', textMm: 'OTP ကုဒ်ရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Transfer_ww_7.webp' },
+  { no: 8, text: 'Transaction successful.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပါသည်။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/Transfer_ww_8.webp' },
 ];
 
 const TransferAccToNonAcc = [
@@ -184,12 +167,12 @@ const ReceiveMoneyWithQR = [
 ];
 
 const TopUpSteps = [
-  { no: 1, text: 'Select "Top Up".', textMm: '"ဖုန်းငွေ ဖြည့်ရန်" သို့ဝင်ပါ။', image: top1 },
-  { no: 2, text: 'Enter "Phone number & amount".', textMm: 'ဖြည့်သွင်းလိုသော ဖုန်းနံပါတ် နှင့် ငွေပမာဏ ကိုရိုက်ထည့်ပါ။', image: top2 },
-  { no: 3, text: 'Confirm your info and press "Confirm".', textMm: 'အချက်အလက်များကိုစစ်ဆေးပြီး Confirm နှိပ်ပါ။', image: top3 },
-  { no: 4, text: 'Enter your PIN number.', textMm: 'မိမိ၏ PIN နံပါတ်အားရိုက်ထည့်ပါ။', image: top4 },
-  { no: 5, text: 'Enter your OTP code.', textMm: 'မိမိဖုန်းသို့ပေးပို့သော OTP ကုဒ်အားရိုက်ထည့်ပါ။', image: top5 },
-  { no: 6, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီဖြစ်ပါသည်။', image: top6 },
+  { no: 1, text: 'Select "Top Up".', textMm: '"ဖုန်းငွေ ဖြည့်ရန်" သို့ဝင်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/TopUp_1.webp' },
+  { no: 2, text: 'Enter "Phone number & amount".', textMm: 'ဖြည့်သွင်းလိုသော ဖုန်းနံပါတ် နှင့် ငွေပမာဏ ကိုရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/TopUp_2.webp' },
+  { no: 3, text: 'Confirm your info and press "Confirm".', textMm: 'အချက်အလက်များကိုစစ်ဆေးပြီး Confirm နှိပ်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/TopUp_3.webp' },
+  { no: 4, text: 'Enter your PIN number.', textMm: 'မိမိ၏ PIN နံပါတ်အားရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/TopUp_4.webp' },
+  { no: 5, text: 'Enter your OTP code.', textMm: 'မိမိဖုန်းသို့ပေးပို့သော OTP ကုဒ်အားရိုက်ထည့်ပါ။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/TopUp_5.webp' },
+  { no: 6, text: 'Transaction done successfully.', textMm: 'လုပ်ဆောင်ချက် အောင်မြင်ပြီဖြစ်ပါသည်။', image: 'https://cdn.mytelpay.com.mm/guidelines/images/TopUp_6.webp' },
 ];
 
 
@@ -206,7 +189,7 @@ type EasyToUseProps = {
   service?: ServiceType;
 };
 
-function PrimarySliderWrapper({ children }: { children: React.ReactNode }) {
+export function PrimarySliderWrapper({ children }: { children: React.ReactNode }) {
   return (
     <div className="px-12 pt-6">
       <div className="flex px-5 py-12 rounded-2xl bg-white/80 backdrop-blur-md border border-white/30 shadow-sm">
@@ -227,13 +210,11 @@ function WhiteSliderWrapper({ children }: { children: React.ReactNode }) {
   );
 }
 
-function TransferSliderInWhite({ children }: { children: React.ReactNode }) {
+export function TransferSliderInWhite({ children }: { children: React.ReactNode }) {
   return (
-    <div className="px-2 pt-6">
-      <div className="px-12 pt-2">
-        <div className="px-1 rounded-md bg-white">
-          <div className="w-full h-auto items-center">{children}</div>
-        </div>
+    <div className="rounded-md bg-white">
+      <div className="px-4 md:px-12 py-6">
+        <div className="w-full h-auto items-center">{children}</div>
       </div>
     </div>
   );
@@ -243,7 +224,7 @@ function SimpleSliderWrapper({ children }: { children: React.ReactNode }) {
   return <div className="px-5 pt-2"><div className="w-full h-auto items-center">{children}</div></div>;
 }
 
-function TabBar({ tabs, active, onChange, className }: { tabs: { key: string; label: string }[]; active: string; onChange: (key: string) => void; className?: string }) {
+export function TabBar({ tabs, active, onChange, className }: { tabs: { key: string; label: string }[]; active: string; onChange: (key: string) => void; className?: string }) {
   const value = tabs.findIndex(t => t.key === active);
   return (
     <div className={`w-full ${className || ''}`}>
@@ -274,7 +255,7 @@ function TabBar({ tabs, active, onChange, className }: { tabs: { key: string; la
   );
 }
 
-function SlideContainer({ activeKey, direction, children }: { activeKey: string; direction: 'left' | 'right'; children: React.ReactNode }) {
+export function SlideContainer({ activeKey, direction, children }: { activeKey: string; direction: 'left' | 'right'; children: React.ReactNode }) {
   const slideClass = direction === 'right' ? 'slide-in-from-right-1/4 animate-in duration-300' : 'slide-in-from-left-1/4 animate-in duration-300';
   return (
     <div key={activeKey} className={slideClass}>
@@ -428,59 +409,20 @@ function TransferMoneyContent() {
   );
 }
 
-function ElectricityContent() {
-  const title = 'How to Electric bill payment';
-  const titleMm = 'လျှပ်စစ်မီး ဘေလ် ဘယ်လိုပေးဆောင်မလဲ?';
-
-  const slider = <Slider title={title} titleMm={titleMm} steps={ElectricBill} />;
-
-  return renderBreakpoints(
-    <><PrimarySliderWrapper>{slider}</PrimarySliderWrapper></>,
-    <><SimpleSliderWrapper>{slider}</SimpleSliderWrapper></>,
-    <><SimpleSliderWrapper>{slider}</SimpleSliderWrapper></>,
-  );
-}
-function FtthContent() {
-  return (
-    <TabbedSliderContent
-      tabs={[
-        { key: 'POSTPAID', label: 'FTTH bill (postpaid)' },
-        { key: 'PREPAID', label: 'FTTH bill (prepaid)' },
-      ]}
-      sliders={{
-        POSTPAID: { title: 'How to FTTH bill (postpaid) bill payment', titleMm: 'FTTH ဘေလ် (postpaid) ဘေလ်ပေးချေနည်း', steps: POSTPAID },
-        PREPAID: { title: 'How to FTTH bill (prepaid) bill payment', titleMm: 'FTTH ဘေလ် (ကြိုတင်ငွေဖြည့်) ဘေလ်ပေးချေနည်း', steps: PREPAID },
-      }}
-    />
-  );
-}
-
-function SkynetContent() {
-  const slider = <Slider title="How to SKYNET bill payment" titleMm="Skynet ဘေလ်ဘယ်လိုပေးဆောင်မလဲ?" steps={SKYNET} />;
+function SimpleServiceContent({ title, titleMm, steps, tabletVariant = 'primary' }: { title: string; titleMm: string; steps: StepItem[]; tabletVariant?: 'primary' | 'simple' }) {
+  const slider = <Slider title={title} titleMm={titleMm} steps={steps} />;
   return renderBreakpoints(
     <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
-    <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
+    tabletVariant === 'simple' ? <SimpleSliderWrapper>{slider}</SimpleSliderWrapper> : <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
     <SimpleSliderWrapper>{slider}</SimpleSliderWrapper>,
   );
 }
 
-function Tv360Content() {
-  const slider = <Slider title="How to TV360 payment" titleMm="TV360 ငွေပေးချေနည်း" steps={TV360} />;
-  return renderBreakpoints(
-    <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
-    <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
-    <SimpleSliderWrapper>{slider}</SimpleSliderWrapper>,
-  );
-}
-
-function TopupContent() {
-  const slider = <Slider title="How to Top up" titleMm="ဘယ်လိုဘေလ်ဖြည့်မလဲ?" steps={TopUpSteps} />;
-  return renderBreakpoints(
-    <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
-    <PrimarySliderWrapper>{slider}</PrimarySliderWrapper>,
-    <SimpleSliderWrapper>{slider}</SimpleSliderWrapper>,
-  );
-}
+const ElectricityContent = () => <SimpleServiceContent title="How to Electric bill payment" titleMm="လျှပ်စစ်မီး ဘေလ် ဘယ်လိုပေးဆောင်မလဲ?" steps={ElectricBill} tabletVariant="simple" />;
+const FtthContent = () => <SimpleServiceContent title="How to FTTH bill payment" titleMm="FTTH ဘေလ်ပေးချေနည်း" steps={FTTH} />;
+const SkynetContent = () => <SimpleServiceContent title="How to SKYNET bill payment" titleMm="Skynet ဘေလ်ဘယ်လိုပေးဆောင်မလဲ?" steps={SKYNET} />;
+const Tv360Content = () => <SimpleServiceContent title="How to buy TV360 Package" titleMm="TV360 Package ဝယ်ယူနည်း" steps={Tv360Steps} />;
+const TopupContent = () => <SimpleServiceContent title="How to Top up" titleMm="ဘယ်လိုဘေလ်ဖြည့်မလဲ?" steps={TopUpSteps} />;
 
 function QrContent() {
   const { t } = useTranslation();

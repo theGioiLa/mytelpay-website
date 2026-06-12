@@ -266,6 +266,8 @@
       "cashInOutDesc": "How to add and withdraw money from your wallet",
       "transfer": "Transfer Money",
       "transferDesc": "Guide for sending money to other users",
+      "remittance": "International Remittance",
+      "remittanceDesc": "Receive money from family and friends overseas directly to your wallet",
       "comingSoon": "Coming Soon"
     },
     "registration": {
@@ -289,6 +291,25 @@
         { "title": "Keep App Updated", "description": "Regularly update the MytelPay app to access new features and security improvements." },
         { "title": "Contact Support if Needed", "description": "If you face any issues, contact our 24/7 support at 999 or 09688000999." }
       ]
+    },
+    "noData": "No guidelines available at the moment.",
+    "back": "Back to Guidelines",
+    "cashInOut": {
+      "pageTitle": "Cash-in / Cash-out",
+      "pageSubtitle": "Add money to or withdraw from your MytelPay wallet using multiple convenient methods",
+      "cashIn": "Cash In",
+      "cashOut": "Cash Out",
+      "allMethods": "All Methods",
+      "stats": {
+        "supportedBanks": "Supported Banks",
+        "agentLocations": "Agent Locations",
+        "dailyLimit": "Daily Limit",
+        "noFees": "No Fees"
+      },
+      "partners": "Partner Banks",
+      "noCashOut": "Cash-out guides are coming soon. You can withdraw at any MytelPay agent location.",
+      "stepCount": "steps",
+      "securityNote": "All transactions are secured with encryption and OTP verification"
     },
     "needHelp": {
       "title": "Need More Help?",
@@ -497,7 +518,8 @@
     "step2Title": "Select Bill Payment",
     "step2Desc": "Choose the bill payment service and select your provider from the list.",
     "step3Title": "Confirm & Pay",
-    "step3Desc": "Enter your account number, review the amount, and confirm payment."
+    "step3Desc": "Enter your account number, review the amount, and confirm payment.",
+    "backToServices": "Back to Services"
   },
   "promotion": {
     "title": "Promotions",
@@ -555,7 +577,9 @@
     "easyOperation": "Easy operation",
     "simpleProcess": "Simple process",
     "phoneTransfer": "Transfer Money via Phone Number instantly",
-    "feeDetail": "More detail about transfer fee"
+    "feeDetail": "More detail about transfer fee",
+    "videoTitle": "Video Tutorial",
+    "guidelineSteps": "Step-by-Step Guide"
   },
   "services": {
     "title": "Our Services",
@@ -579,6 +603,94 @@
     "previous": "Previous",
     "next": "Next",
     "appSecurityFeatures": "App Security Features"
+  },
+  "remittance": {
+    "hero": {
+      "title": "Receive Money from Abroad with MytelPay",
+      "subtitle": "Instantly receive money from family, friends, and partners around the world directly into your MytelPay wallet.",
+      "receiveNow": "Receive Now"
+    },
+    "benefits": {
+      "title": "Why Receive with MytelPay?",
+      "subtitle": "Enjoy fast, safe, and convenient international money transfers right to your wallet.",
+      "items": [
+        { "title": "Fast Transfer", "description": "Receive funds quickly and conveniently from anywhere in the world." },
+        { "title": "Secure Transactions", "description": "Industry-standard encryption and security protection on every transfer." },
+        { "title": "Direct Wallet Credit", "description": "Money arrives directly into your MytelPay wallet — no extra steps." },
+        { "title": "Available Anytime", "description": "Receive funds 24/7 without visiting a branch or agent." }
+      ]
+    },
+    "howItWorks": {
+      "title": "How It Works",
+      "subtitle": "Four simple steps from overseas to your wallet.",
+      "steps": [
+        { "title": "Sender Initiates Transfer", "description": "Your family or friends initiate an international money transfer from their country." },
+        { "title": "Select MytelPay", "description": "The sender chooses MytelPay as the receiving method and enters your phone number." },
+        { "title": "Secure Processing", "description": "The transfer is processed through our secure, encrypted payment network." },
+        { "title": "Funds Arrive", "description": "Funds are credited directly into your MytelPay wallet. You'll receive a notification instantly." }
+      ]
+    },
+    "guidelines": {
+      "title": "Guidelines for Receiving International Money",
+      "subtitle": "Follow these guidelines to ensure smooth and successful international money transfers to your MytelPay wallet.",
+      "requirementsTitle": "Requirements Before Receiving",
+      "requirements": [
+        { "title": "Active MytelPay Account", "description": "Ensure your MytelPay account is registered and fully verified with your Myanmar phone number." },
+        { "title": "Complete KYC Verification", "description": "Complete your Know Your Customer (KYC) verification to unlock international transfer features." },
+        { "title": "Valid ID Document", "description": "Keep your National Registration Card (NRC) or Passport ready for verification purposes." },
+        { "title": "Correct Phone Number", "description": "Share your registered MytelPay phone number with the sender — this is how they identify your wallet." }
+      ],
+      "tipsTitle": "Tips & Important Notes",
+      "tips": [
+        { "title": "Double-check the phone number", "description": "Always verify that the sender has your correct MytelPay registered phone number to avoid delays." },
+        { "title": "Processing times vary by country", "description": "Transfers from Thailand and Singapore typically arrive within minutes. Other countries may take 1-24 hours." },
+        { "title": "Keep your account active", "description": "Ensure your MytelPay account is not suspended or frozen. Active accounts receive funds automatically." },
+        { "title": "Check transfer limits", "description": "Verify daily and monthly transfer limits with the sending partner. Limits may vary by country and provider." }
+      ],
+      "checklistTitle": "Quick Checklist Before Receiving Money",
+      "checklist": [
+        "MytelPay app is installed and updated to the latest version",
+        "Account is registered with a valid Myanmar phone number",
+        "KYC verification is completed",
+        "Phone number is shared correctly with the sender",
+        "Account balance limit has not been reached",
+        "Transfer method is supported by MytelPay partners"
+      ]
+    },
+    "countries": {
+      "title": "Supported Countries",
+      "subtitle": "We accept transfers from these countries — with more being added regularly.",
+      "moreComing": "More countries coming soon as our network expands.",
+      "thailand": "Thailand",
+      "singapore": "Singapore"
+    },
+    "whyChoose": {
+      "title": "Why Choose MytelPay",
+      "subtitle": "The trusted choice for international remittance in Myanmar.",
+      "items": [
+        { "title": "Trusted Platform", "description": "Operated by Mytel, one of Myanmar's leading telecommunications providers." },
+        { "title": "Secure Transfers", "description": "End-to-end encryption ensures your money and data are always protected." },
+        { "title": "Convenient Access", "description": "Manage everything from the MytelPay app — available on iOS and Android." },
+        { "title": "Growing International Network", "description": "Our partner network continues to expand, bringing more countries online." }
+      ]
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "subtitle": "Everything you need to know about receiving international transfers.",
+      "items": [
+        { "question": "How can I receive money through MytelPay?", "answer": "You need an active MytelPay account. Share your registered phone number with the sender. Once they initiate a transfer via a supported partner, funds will be credited directly to your MytelPay wallet." },
+        { "question": "How long does the transfer take?", "answer": "Most transfers are processed within minutes. In some cases, depending on the sending country and partner, it may take up to a few hours. You will receive an in-app notification as soon as funds are received." },
+        { "question": "Is there a receiving fee?", "answer": "Receiving fees may vary depending on the sending partner and country. MytelPay does not charge additional receiving fees on most transactions. Please check with the sender's service provider for details." },
+        { "question": "Which countries are supported?", "answer": "We currently support transfers from Thailand, Singapore, Malaysia, South Korea, Japan, China, Australia, and the United Arab Emirates. We are continuously expanding our international network." },
+        { "question": "Is MytelPay secure?", "answer": "Yes. MytelPay uses industry-standard encryption and multi-layer security protocols. All transactions are monitored 24/7 to protect your funds and personal information." }
+      ]
+    },
+    "cta": {
+      "title": "Start Receiving International Transfers Today",
+      "subtitle": "Connect with family and friends worldwide and receive money safely through MytelPay.",
+      "register": "Register MytelPay",
+      "contactUs": "Contact Us"
+    }
   },
   "quickAccess": {
     "menu": "Quick access menu",

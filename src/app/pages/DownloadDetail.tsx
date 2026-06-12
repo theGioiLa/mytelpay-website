@@ -108,11 +108,11 @@ export function DownloadDetail() {
               )}
             </div>
           </div>
-          {(app.qrCodeImage || qrCodeFallback) && (
+          {(app.stores[app.stores.length - 1].iconUrl || qrCodeFallback) && (
             <div className="mt-4 md:mt-6 self-center md:self-start">
               <div className="bg-black/30 backdrop-blur-md rounded-xl p-2.5 md:p-3 inline-flex items-center gap-3">
                 <img
-                  src={app.qrCodeImage || qrCodeFallback}
+                  src={app.stores[app.stores.length - 1].iconUrl || qrCodeFallback}
                   alt="QR Code"
                   className="w-14 h-14 md:w-20 md:h-20 object-contain"
                 />

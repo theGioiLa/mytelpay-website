@@ -11,8 +11,6 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import Slider from 'react-slick';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
 import Skeleton from '@mui/material/Skeleton';
 import { fadeUp, stagger } from '../utils/animation';
 import { SERVICE_CODE_ROUTES } from '../utils/shared';
@@ -251,6 +249,10 @@ export function Home() {
                     <img
                       src={partner.icon}
                       alt={partner.name}
+                      width="64"
+                      height="64"
+                      loading="lazy"
+                      decoding="async"
                       className="w-16 h-16 object-contain rounded"
                     />
                     <span>{partner.name}</span>
@@ -369,7 +371,7 @@ export function Home() {
                   <div className="flex items-start gap-4">
                     <div className="flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br from-[var(--primary-soft)] to-pink-50 flex-shrink-0">
                       {service.iconUrl ? (
-                        <img src={service.iconUrl} alt={service.name} className="w-7 h-7 object-contain" />
+                        <img src={service.iconUrl} alt={service.name} width="28" height="28" loading="lazy" decoding="async" className="w-7 h-7 object-contain" />
                       ) : (
                         <Wallet className="w-7 h-7 text-[var(--primary)]" />
                       )}
@@ -624,6 +626,10 @@ export function Home() {
               <img
                 src="/assets/images/home.png"
                 alt={t('common.appSecurityFeatures')}
+                width="600"
+                height="500"
+                loading="lazy"
+                decoding="async"
                 className="relative rounded-3xl shadow-lg object-cover w-full h-auto"
               />
             </motion.div>
@@ -673,9 +679,13 @@ export function Home() {
                       >
                         <div className="relative h-48 overflow-hidden">
                           {newsItem.thumbnail ? (
-                            <img
+                              <img
                               src={newsItem.thumbnail}
                               alt={title}
+                              width="400"
+                              height="192"
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                               onError={(e) => {
                                 const target = e.target as HTMLImageElement;

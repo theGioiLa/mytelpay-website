@@ -108,8 +108,8 @@ export function Header() {
       }`}>
       <div className="container mx-auto px-4">
         <div className="flex h-16 md:h-20 items-center justify-between">
-          <Link to="/" className="flex items-center flex-shrink-0">
-            <img src={mytelpayLogo} alt="MytelPay" className="h-8 md:h-10 w-auto" />
+            <Link to="/" className="flex items-center flex-shrink-0">
+            <img src={mytelpayLogo} alt="MytelPay" width="160" height="40" fetchpriority="high" className="h-8 md:h-10 w-auto" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-0.5 lg:gap-1">
@@ -135,23 +135,23 @@ export function Header() {
                       ? apps.map((app) => (
                           <DropdownMenuItem key={app.appId} asChild className="focus:bg-[var(--primary-soft)]/40 focus:text-[var(--primary)]">
                             <Link to={`/download/${app.appId}`} className="flex items-center gap-3 cursor-pointer font-medium">
-                              {app.appLogo ? (
-                                <img src={app.appLogo} alt="" className="w-6 h-6 rounded object-contain" />
-                              ) : (
-                                <Smartphone className="h-5 w-5 flex-shrink-0" />
-                              )}
-                              <span>{app.appName}</span>
-                            </Link>
-                          </DropdownMenuItem>
-                        ))
-                      : item.children.map((child) => (
-                          <DropdownMenuItem key={child.path} asChild className="focus:bg-[var(--primary-soft)]/40 focus:text-[var(--primary)]">
-                            <Link to={child.path} className={`cursor-pointer font-medium${child.icon ? ' gap-2' : ''}`}>
-                              {child.icon}
-                              <span>{t(child.labelKey)}</span>
-                            </Link>
-                          </DropdownMenuItem>
-                        ))}
+                                  {app.appLogo ? (
+                                  <img src={app.appLogo} alt="" width="24" height="24" loading="lazy" className="w-6 h-6 rounded object-contain" />
+                                ) : (
+                                  <Smartphone className="h-5 w-5 flex-shrink-0" />
+                                )}
+                                <span>{app.appName}</span>
+                              </Link>
+                            </DropdownMenuItem>
+                          ))
+                        : item.children.map((child) => (
+                            <DropdownMenuItem key={child.path} asChild className="focus:bg-[var(--primary-soft)]/40 focus:text-[var(--primary)]">
+                              <Link to={child.path} className={`cursor-pointer font-medium${child.icon ? ' gap-2' : ''}`}>
+                                {child.icon}
+                                <span>{t(child.labelKey)}</span>
+                              </Link>
+                            </DropdownMenuItem>
+                          ))}
                   </DropdownMenuContent>
                 </DropdownMenu>
               )
@@ -215,8 +215,8 @@ export function Header() {
                                 onClick={() => setIsMenuOpen(false)}
                                 className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 hover:text-[var(--primary)] hover:bg-[var(--primary-soft)] rounded-lg transition-all"
                               >
-                                {app.appLogo ? (
-                                  <img src={app.appLogo} alt="" className="w-5 h-5 rounded object-contain" />
+                                  {app.appLogo ? (
+                                  <img src={app.appLogo} alt="" width="20" height="20" loading="lazy" className="w-5 h-5 rounded object-contain" />
                                 ) : (
                                   <Smartphone className="h-5 w-5 flex-shrink-0" />
                                 )}
