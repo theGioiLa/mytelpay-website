@@ -12,10 +12,15 @@ i18n
       en: { translation: en },
       my: { translation: my }
     },
-    fallbackLng: 'en',
+    lng: 'my',
+    fallbackLng: 'my',
     debug: false,
     interpolation: {
       escapeValue: false
+    },
+    detection: {
+      order: ['localStorage', 'cookie'],
+      caches: ['localStorage', 'cookie']
     }
   });
 
