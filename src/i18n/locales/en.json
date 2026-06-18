@@ -695,5 +695,29 @@
   "quickAccess": {
     "menu": "Quick access menu",
     "scrollToTop": "Scroll to top"
+  },
+  "community": {
+    "badge": "Official Channels",
+    "title": "Stay Connected With Us",
+    "subtitle": "Get the latest updates, promotions, service announcements, and exclusive offers directly from our official channels.",
+    "highlights": {
+      "announcements": "Service Announcements",
+      "promotions": "Exclusive Promotions",
+      "support": "Customer Support Tips",
+      "updates": "Community Updates"
+    },
+    "telegram": {
+      "title": "Telegram",
+      "badge": "Official Channel",
+      "description": "Join our Telegram channel for real-time updates, flash promotions, and important service notifications.",
+      "cta": "Join Telegram Channel"
+    },
+    "viber": {
+      "title": "Viber",
+      "badge": "Community",
+      "description": "Join our Viber community to connect with other users, get support tips, and access exclusive member offers.",
+      "cta": "Join Viber Community"
+    },
+    "trust": "These are the only official MytelPay channels. Beware of impersonators."
   }
 }

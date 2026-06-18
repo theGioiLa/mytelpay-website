@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { type LucideIcon, Phone, Mail, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { TelegramLogo, ViberLogo, TELEGRAM_URL, VIBER_URL } from './CommunitySection';
 const mytelpayLogo = '/assets/images/mytelpay-logo.svg';
 
 type LinkItem = {
@@ -76,6 +77,15 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <div className="mt-8 flex justify-center md:justify-start">
+              <div className="bg-black/5 dark:bg-white/5 backdrop-blur-sm rounded-xl p-2.5 inline-flex items-center gap-3 hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
+                <img src="/assets/images/mytelpayv2_qr.jpg" alt="Download MytelPay" width="96" height="96" loading="lazy" decoding="async" className="h-24 w-24 object-contain" />
+                <div>
+                  <p className="text-xs md:text-sm font-medium">Download Now</p>
+                  <p className="text-[10px] md:text-xs text-muted-foreground">Scan QR code</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div>
@@ -87,16 +97,29 @@ export function Footer() {
                   <span className="text-sm text-muted-foreground">{item.text}</span>
                 </li>
               ))}
+              <li className="pt-1">
+                <a
+                  href={TELEGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-[#229ED9] transition-colors"
+                >
+                  <TelegramLogo size={20} />
+                  Telegram Channel
+                </a>
+              </li>
+              <li>
+                <a
+                  href={VIBER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-[#7360F2] transition-colors"
+                >
+                  <ViberLogo size={20}/>
+                  Viber Community
+                </a>
+              </li>
             </ul>
-            <div className="mt-8 flex justify-center md:justify-start">
-              <div className="bg-black/5 dark:bg-white/5 backdrop-blur-sm rounded-xl p-2.5 inline-flex items-center gap-3 hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
-                <img src="/assets/images/mytelpayv2_qr.jpg" alt="Download MytelPay" width="96" height="96" loading="lazy" decoding="async" className="h-24 w-24 object-contain" />
-                <div>
-                  <p className="text-xs md:text-sm font-medium">Download Now</p>
-                  <p className="text-[10px] md:text-xs text-muted-foreground">Scan QR code</p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 

@@ -19,6 +19,7 @@ import { fetchLatestNews, fetchServices } from '../apis/api';
 import { mockServices } from '../data/mockData';
 import type { NewsItem, ServiceItem } from '../apis/api';
 import { SEO } from '../components/SEO';
+import { CommunitySection } from '../components/CommunitySection';
 
 const cfg = () => window.CONFIG || {};
 const SITE_NAME = cfg().siteName || 'MytelPay';
@@ -742,6 +743,8 @@ export function Home() {
           )}
         </div>
       </section>
+
+      <CommunitySection />
 
       {/* ───── FINAL CTA ───── */}
       <section className="relative py-28 overflow-hidden">
