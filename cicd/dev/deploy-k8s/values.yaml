@@ -17,18 +17,6 @@ hostAliases:
     hostnames:
       - apis.mytel.com.mm
 
-# Khai bao su dung configmap
-configMaps:
-  - core-wallet-sdk.properties
-  - application.properties
-  - messages_en.properties
-  - messages_mu.properties
-  - messages_my.properties
-  - messages.properties
-  - redis-single.properties
-  - log4j2.xml
-  - config.js
-
 # Khai bao su dung PVC
 pvc: false
 namePVC: pvc-name
@@ -48,43 +36,6 @@ resources:
   requests:
     cpu: 300m
     memory: 0.5Gi
-
-# Khai bao promethus
-promethus: false
-podAnnotations:
-  prometheus.io/scrape: "true"
-  prometheus.io/path: /actuator/prometheus
-  prometheus.io/port: "8881"
-
-# Khai bao HealthCheck
-healthCheck: false
-startupProbe:
-  failureThreshold: 10
-  httpGet:
-    path: /actuator/health
-    port: 8881
-    scheme: HTTP
-  periodSeconds: 5
-  successThreshold: 1
-  timeoutSeconds: 2
-livenessProbe:
-  failureThreshold: 10
-  httpGet:
-    path: /actuator/health
-    port: 8881
-    scheme: HTTP
-  periodSeconds: 5
-  successThreshold: 1
-  timeoutSeconds: 2
-readinessProbe:
-  failureThreshold: 10
-  httpGet:
-    path: /actuator/health
-    port: 8881
-    scheme: HTTP
-  periodSeconds: 5
-  successThreshold: 1
-  timeoutSeconds: 2
 
 # Khai bao bien moi truong 
 ENV_PROFILE: dev

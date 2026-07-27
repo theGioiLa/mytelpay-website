@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Slider from 'react-slick';
 import { Link } from 'react-router';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -56,7 +56,7 @@ export function PromotionCarousel() {
     });
   }, []);
 
-  const settings = {
+  const settings = useMemo(() => ({
     dots: true,
     infinite: true,
     speed: 700,
@@ -69,7 +69,7 @@ export function PromotionCarousel() {
     adaptiveHeight: false,
     prevArrow: <CustomPrevArrow />,
     nextArrow: <CustomNextArrow />,
-  };
+  }), []);
 
   if (loading) {
     return (
@@ -78,7 +78,15 @@ export function PromotionCarousel() {
   }
 
   if (promotions.length === 0) {
-    return null;
+    return (
+      <div className="w-full h-[300px] md:h-[400px] lg:h-[500px] overflow-hidden rounded-md">
+        <img
+          src="/assets/images/hero.png"
+          alt="Promotion"
+          className="w-full h-full object-cover"
+        />
+      </div>
+    );
   }
 
   return (
@@ -104,7 +112,6 @@ export function PromotionCarousel() {
                       alt={title}
                       width="1920"
                       height="500"
-                      fetchpriority="high"
                       className="w-full h-full object-cover"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;

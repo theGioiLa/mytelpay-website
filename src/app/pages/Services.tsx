@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -9,6 +9,7 @@ import { fadeUp, fadeUpLight, stagger } from '../utils/animation';
 import { SERVICE_CODE_ROUTES, skeletonSx } from '../utils/shared';
 import Skeleton from '@mui/material/Skeleton';
 import { SEO } from '../components/SEO';
+import config from '../../config';
 
 interface ServiceItem extends ServiceItemBase {
   show: boolean;
@@ -24,7 +25,7 @@ export function Services() {
     loadServices();
   }, []);
 
-  const loadServices = async () => {
+  const loadServices = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -42,7 +43,7 @@ export function Services() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [t]);
 
   return (
     <>
@@ -163,7 +164,7 @@ export function Services() {
             {t('services.ctaSubtitle')}
           </p>
           <a
-            href="https://onelink.to/mytelpayeuv2"
+            href={config.appDownloadUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-10 py-5 rounded-xl text-white font-semibold text-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl"

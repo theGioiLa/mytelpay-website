@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { Calendar, TrendingUp, Search, ArrowRight } from 'lucide-react';
@@ -38,7 +38,7 @@ export function News() {
     loadNews();
   }, []);
 
-  const loadNews = async () => {
+  const loadNews = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -49,7 +49,7 @@ export function News() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   return (
     <>
@@ -113,7 +113,7 @@ export function News() {
             ) : news.length === 0 ? (
               <div className="text-center py-12">
                 <Search className="h-16 w-16 mx-auto mb-4 text-muted-foreground" />
-                <p className="text-muted-foreground">No news available at the moment.</p>
+                <p className="text-muted-foreground">{t('news.noNews')}</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

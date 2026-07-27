@@ -10,19 +10,19 @@ interface FaqItem {
   a: string;
 }
 
+const categories = [
+  { id: 'general', labelKey: 'faq.categories.general' },
+  { id: 'cashin', labelKey: 'faq.categories.cashin' },
+  { id: 'topup', labelKey: 'faq.categories.topup' },
+  { id: 'transfer', labelKey: 'faq.categories.transfer' },
+  { id: 'ftth', labelKey: 'faq.categories.ftth' },
+  { id: 'gamecard', labelKey: 'faq.categories.gamecard' }
+] as const;
+
 export function FAQ() {
   const { t } = useTranslation();
   const [activeCategory, setActiveCategory] = useState('general');
   const [openQuestion, setOpenQuestion] = useState<number | null>(null);
-
-  const categories = [
-    { id: 'general', labelKey: 'faq.categories.general' },
-    { id: 'cashin', labelKey: 'faq.categories.cashin' },
-    { id: 'topup', labelKey: 'faq.categories.topup' },
-    { id: 'transfer', labelKey: 'faq.categories.transfer' },
-    { id: 'ftth', labelKey: 'faq.categories.ftth' },
-    { id: 'gamecard', labelKey: 'faq.categories.gamecard' }
-  ];
 
   return (
     <>

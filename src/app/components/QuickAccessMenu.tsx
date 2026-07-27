@@ -3,18 +3,18 @@ import { Link } from 'react-router';
 import { Home, HelpCircle, FileText, Info, Shield, Newspaper, Menu as MenuIcon, X, ArrowUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+const menuItems = [
+  { icon: Home, labelKey: 'nav.home', path: '/' },
+  { icon: Info, labelKey: 'nav.about', path: '/about' },
+  { icon: Newspaper, labelKey: 'nav.news', path: '/news' },
+  { icon: HelpCircle, labelKey: 'nav.faq', path: '/faq' },
+  { icon: FileText, labelKey: 'nav.guidelines', path: '/guideline' },
+  { icon: Shield, labelKey: 'nav.privacy', path: '/privacy' }
+];
+
 export function QuickAccessMenu() {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
-
-  const menuItems = [
-    { icon: Home, labelKey: 'nav.home', path: '/' },
-    { icon: Info, labelKey: 'nav.about', path: '/about' },
-    { icon: Newspaper, labelKey: 'nav.news', path: '/news' },
-    { icon: HelpCircle, labelKey: 'nav.faq', path: '/faq' },
-    { icon: FileText, labelKey: 'nav.guidelines', path: '/guideline' },
-    { icon: Shield, labelKey: 'nav.privacy', path: '/privacy' }
-  ];
 
   return (
     <>
@@ -62,19 +62,6 @@ export function QuickAccessMenu() {
           )}
         </button>
       </div>
-
-      <style>{`
-        @keyframes slideIn {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </>
   );
 }

@@ -7,8 +7,8 @@ import { fadeUp } from '../../utils/animation';
 import { PrimarySliderWrapper, TransferSliderInWhite } from '../../components/EasyToUse';
 import { Slider } from '../../components/Slider';
 import { SEO } from '../../components/SEO';
-import { fetchGuidelines, type GuidelineItem } from '../../apis/api';
-import { mockGuidelines } from '../../data/mockData';
+import { fetchGuidelines } from '../../apis/api';
+import { GuidelineItem } from '../../../types';
 const paymentBillingImg = '/assets/images/payment-billing.jpeg';
 
 function guideIcon(guide: GuidelineItem) {
@@ -66,15 +66,12 @@ export function PaymentBilling() {
     async function load() {
       const data = await fetchGuidelines('BillPayment');
       setGuidelines(data);
-      console.log(data);
       setLoading(false);
     }
     load();
   }, []);
 
   const currentGuideline = guidelines[activeIdx] ?? null;
-
-  console.log(currentGuideline);
 
   const sliderContent = currentGuideline ? (
     <Slider
@@ -84,7 +81,7 @@ export function PaymentBilling() {
         no: s.no,
         text: s.title,
         textMm: s.titleMm,
-        image: s.imageUrl || currentGuideline.image,
+        image: s.imageUrl || currentGuideline.imageUrl,
       }))}
     />
   ) : null;

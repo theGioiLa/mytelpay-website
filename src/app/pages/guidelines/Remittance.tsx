@@ -26,6 +26,7 @@ import {
   Info,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import config from '../../../config';
 
 interface FAQItem {
   question: string;
@@ -121,7 +122,7 @@ export function Remittance() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="http://onelink.to/mytelpayeuv2"
+                href={config.appDownloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-[var(--radius-button)] font-semibold bg-white transition-all hover:scale-105 hover:shadow-[var(--shadow-lg)]"
@@ -581,7 +582,7 @@ export function Remittance() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="http://onelink.to/mytelpayeuv2"
+                href={config.appDownloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-[var(--radius-button)] font-semibold bg-white transition-all hover:scale-105 hover:shadow-[var(--shadow-lg)]"

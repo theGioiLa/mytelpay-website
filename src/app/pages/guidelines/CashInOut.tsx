@@ -17,8 +17,10 @@ import {
   Layers,
   ChevronRight,
 } from 'lucide-react';
-import { fetchGuidelines, type GuidelineItem } from '../../apis/api';
+import { fetchGuidelines } from '../../apis/api';
+import config from '../../../config';
 import { SEO } from '../../components/SEO';
+import { GuidelineItem } from '../../../types';
 
 const cashInOutImg = '/assets/images/guideline.png';
 
@@ -64,8 +66,6 @@ export function CashInOut() {
     if (activeTab === 'all') return guidelines;
     return guidelines.filter((g) => guideType(g) === activeTab);
   }, [guidelines, activeTab]);
-
-  console.log(guidelines)
 
   const tabs: { key: TabType; label: string; icon: typeof Wallet }[] = [
     { key: 'all', label: t('guideline.cashInOut.allMethods'), icon: Layers },
@@ -308,7 +308,7 @@ export function CashInOut() {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-3">
                       <a
-                        href="http://onelink.to/mytelpayeuv2"
+                        href={config.appDownloadUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium text-white transition-all duration-300 hover:scale-105 cursor-pointer"

@@ -29,6 +29,7 @@ export default defineConfig({
   assetsInclude: ['**/*.svg', '**/*.csv'],
 
   build: {
+    target: 'es2020',
     rollupOptions: {
       output: {
         manualChunks(id) {

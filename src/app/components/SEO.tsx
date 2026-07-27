@@ -1,10 +1,10 @@
 import { Helmet } from 'react-helmet-async';
+import config from '../../config';
 
-const cfg = () => window.CONFIG || {};
-const SITE_NAME = cfg().siteName || 'MytelPay';
-const SITE_URL = cfg().siteUrl || 'https://mytelpay.com.mm';
-const DEFAULT_DESCRIPTION = cfg().defaultDescription || "Myanmar's leading mobile payment platform. Send money, pay bills, top-up, and more with MytelPay.";
-const DEFAULT_OG_IMAGE = cfg().defaultOgImage || '/assets/images/mytelpay-logo.svg';
+const SITE_NAME = config.siteName;
+const SITE_URL = config.siteUrl;
+const DEFAULT_DESCRIPTION = config.defaultDescription;
+const DEFAULT_OG_IMAGE = config.defaultOgImage;
 
 interface SEOProps {
   title?: string;

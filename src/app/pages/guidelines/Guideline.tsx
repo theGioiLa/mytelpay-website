@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { fadeUp, stagger, scaleIn, slideLeft } from '../../utils/animation';
 import { FileText, UserPlus, Wallet, CreditCard, Send, ArrowDownToLine, AlertCircle, Globe } from 'lucide-react';
 import { SEO } from '../../components/SEO';
+import config from '../../../config';
 
 export function Guideline() {
   const { t } = useTranslation();
@@ -183,7 +184,7 @@ export function Guideline() {
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <a
-                      href="http://onelink.to/mytelpayeuv2"
+                      href={config.appDownloadUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium text-white transition-all duration-300 hover:scale-105"

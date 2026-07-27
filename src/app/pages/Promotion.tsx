@@ -4,11 +4,11 @@ import { Link } from 'react-router';
 import { Calendar, TrendingUp, Search, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { fetchPromotions } from '../apis/api';
-import type { PromotionItem } from '../apis/api';
 import { fadeUp, fadeUpLight, stagger } from '../utils/animation';
 import { skeletonSx, formatDate, localeContent } from '../utils/shared';
 import Skeleton from '@mui/material/Skeleton';
 import { SEO } from '../components/SEO';
+import { PromotionItem } from '../../types';
 
 export function Promotion() {
   const { t, i18n } = useTranslation();

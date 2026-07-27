@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useCallback, memo } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
@@ -16,25 +16,24 @@ import { fadeUp, stagger } from '../utils/animation';
 import { SERVICE_CODE_ROUTES } from '../utils/shared';
 import { PromotionCarousel } from '../components/PromotionCarousel';
 import { fetchLatestNews, fetchServices } from '../apis/api';
-import { mockServices } from '../data/mockData';
-import type { NewsItem, ServiceItem } from '../apis/api';
 import { SEO } from '../components/SEO';
 import { CommunitySection } from '../components/CommunitySection';
+import config from '../../config';
+import { NewsItem, ServiceItem } from '../../types';
 
-const cfg = () => window.CONFIG || {};
-const SITE_NAME = cfg().siteName || 'MytelPay';
-const SITE_URL = cfg().siteUrl || 'https://mytelpay.mytel.com.mm';
-const DEFAULT_DESCRIPTION = cfg().defaultDescription || "Myanmar's leading mobile payment platform. Send money, pay bills, top-up, and more with MytelPay.";
-const DEFAULT_OG_IMAGE = cfg().defaultOgImage || '/assets/images/mytelpay-logo.svg';
-const ADDRESS = cfg().address || { streetAddress: 'No. 61-63, Zoological Garden Road', addressLocality: 'Dagon Township', addressRegion: 'Yangon', addressCountry: 'MM' };
-const CONTACT_POINT = cfg().contactPoint || { telephone: '+95-9-688-000-999', contactType: 'customer service' };
-const SAME_AS: string[] = cfg().sameAs || ['https://www.facebook.com/mytelpay'];
+const SITE_NAME = config.siteName;
+const SITE_URL = config.siteUrl;
+const DEFAULT_DESCRIPTION = config.defaultDescription;
+const DEFAULT_OG_IMAGE = config.defaultOgImage;
+const ADDRESS = config.address;
+const CONTACT_POINT = config.contactPoint;
+const SAME_AS = config.sameAs;
 
 const stats = [
   { value: '1M+', labelKey: 'home.stats.users', icon: Users },
   { value: '50K+', labelKey: 'home.stats.agents', icon: MapPin },
   { value: '24/7', labelKey: 'home.stats.support', icon: Headphones },
-];
+] as const;
 
 interface Partner {
   name: string;
@@ -76,16 +75,16 @@ const whyChooseUs = [
     color: 'from-amber-500 to-orange-600',
     bgGlow: 'shadow-amber-500/20',
   },
-];
+] as const;
 
 const onboardingSteps = [
   { icon: Download, step: 1, titleKey: 'home.steps.download', descKey: 'home.steps.downloadDesc' },
   { icon: Users, step: 2, titleKey: 'home.steps.register', descKey: 'home.steps.registerDesc' },
   { icon: Wallet, step: 3, titleKey: 'home.steps.cashin', descKey: 'home.steps.cashinDesc' },
   { icon: Sparkles, step: 4, titleKey: 'home.steps.start', descKey: 'home.steps.startDesc' },
-];
+] as const;
 
-function CountUp({ value }: { value: string }) {
+const CountUp = memo(function CountUp({ value }: { value: string }) {
   const num = parseInt(value.replace(/[^0-9]/g, ''));
   const suffix = value.replace(/[0-9]/g, '');
   const [count, setCount] = useState(0);
@@ -109,7 +108,7 @@ function CountUp({ value }: { value: string }) {
   }, [num]);
 
   return <>{count}{suffix}</>;
-}
+});
 
 export function Home() {
   const { t, i18n } = useTranslation();
@@ -137,16 +136,16 @@ export function Home() {
     loadServices();
   }, []);
 
-  const loadLatestNews = async () => {
+  const loadLatestNews = useCallback(async () => {
     try {
       const data = await fetchLatestNews();
       setLatestNews(data);
     } catch {
       setLatestNews([]);
     }
-  };
+  }, []);
 
-  const loadServices = async () => {
+  const loadServices = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -165,7 +164,7 @@ export function Home() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [t]);
 
   const simpleDate = (dateString: string) => {
     try {
@@ -563,7 +562,7 @@ export function Home() {
             className="text-center mt-14"
           >
             <a
-              href="https://onelink.to/mytelpayeuv2"
+              href={config.appDownloadUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 px-9 py-4 rounded-xl bg-gradient-to-r from-[var(--primary)] to-[var(--primary-dark)] text-white font-bold text-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-[var(--primary)]/40 cursor-pointer"
@@ -772,7 +771,7 @@ export function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="https://onelink.to/mytelpayeuv2"
+                href={config.appDownloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center justify-center gap-3 px-9 py-4 rounded-xl bg-white text-[var(--primary)] font-bold text-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-white/25 cursor-pointer"

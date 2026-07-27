@@ -4,39 +4,39 @@ import { motion } from 'motion/react';
 import { fadeUp, stagger, slideLeft, slideRight } from '../utils/animation';
 import { SEO } from '../components/SEO';
 
+const values = [
+  {
+    icon: Shield,
+    titleKey: 'about.values.trustworthy',
+    descKey: 'about.values.trustworthyDesc'
+  },
+  {
+    icon: Users,
+    titleKey: 'about.values.customerFocused',
+    descKey: 'about.values.customerFocusedDesc'
+  },
+  {
+    icon: Rocket,
+    titleKey: 'about.values.innovative',
+    descKey: 'about.values.innovativeDesc'
+  },
+  {
+    icon: Award,
+    titleKey: 'about.values.reliable',
+    descKey: 'about.values.reliableDesc'
+  }
+] as const;
+
+const milestones = [
+  { year: '2019', titleKey: 'about.journey.milestones.2019.title', descKey: 'about.journey.milestones.2019.desc' },
+  { year: '2020', titleKey: 'about.journey.milestones.2020.title', descKey: 'about.journey.milestones.2020.desc' },
+  { year: '2022', titleKey: 'about.journey.milestones.2022.title', descKey: 'about.journey.milestones.2022.desc' },
+  { year: '2024', titleKey: 'about.journey.milestones.2024.title', descKey: 'about.journey.milestones.2024.desc' },
+  { year: '2026', titleKey: 'about.journey.milestones.2026.title', descKey: 'about.journey.milestones.2026.desc' }
+] as const;
+
 export function About() {
   const { t } = useTranslation();
-
-  const values = [
-    {
-      icon: Shield,
-      titleKey: 'about.values.trustworthy',
-      descKey: 'about.values.trustworthyDesc'
-    },
-    {
-      icon: Users,
-      titleKey: 'about.values.customerFocused',
-      descKey: 'about.values.customerFocusedDesc'
-    },
-    {
-      icon: Rocket,
-      titleKey: 'about.values.innovative',
-      descKey: 'about.values.innovativeDesc'
-    },
-    {
-      icon: Award,
-      titleKey: 'about.values.reliable',
-      descKey: 'about.values.reliableDesc'
-    }
-  ];
-
-  const milestones = [
-    { year: '2019', titleKey: 'about.journey.milestones.2019.title', descKey: 'about.journey.milestones.2019.desc' },
-    { year: '2020', titleKey: 'about.journey.milestones.2020.title', descKey: 'about.journey.milestones.2020.desc' },
-    { year: '2022', titleKey: 'about.journey.milestones.2022.title', descKey: 'about.journey.milestones.2022.desc' },
-    { year: '2024', titleKey: 'about.journey.milestones.2024.title', descKey: 'about.journey.milestones.2024.desc' },
-    { year: '2026', titleKey: 'about.journey.milestones.2026.title', descKey: 'about.journey.milestones.2026.desc' }
-  ];
 
   return (
     <>

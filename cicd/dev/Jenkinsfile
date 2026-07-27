@@ -28,7 +28,7 @@ node("CICD-worker-01") {
     }
 
     stage('2.Build image') {
-        sh "yes | cp -rf ./cicd/${environment}/configmap-k8s/config.js ./public"        
+        sh "yes | cp -rf cicd/${environment}/configmap-k8s/.env ./.env"
         sh "docker build -t ${docker_prefix}/${project_name}:${image_version}  -f ./cicd/${environment}/Dockerfile ."
     }
 
@@ -43,15 +43,15 @@ node("CICD-worker-01") {
         sh "tar -xvf ${helm_template_name}-${helm_version}.tgz"
         sh "helm create ${project_name}"
         sh "rm -rf ${project_name}/templates/"
-        sh "yes | cp -rf ${helm_template_name}/templates/ ${project_name}/"
+        sh "yes | cp -rf ${helm_template_name}/templates/ ${project_name}/"        
         sh "yes | cp -rf cicd/${environment}/deploy-k8s/values.yaml ${project_name}/"
         sh "yes | cp cicd/${environment}/configmap-k8s/* ${project_name}/"
         sh "sed -i 's|image_version|$docker_prefix/${project_name}:${image_version}|g' ${project_name}/values.yaml"
         sh "sed -i 's/H1/H1${BUILD_NUMBER}/g' ${project_name}/values.yaml"
-        sh "sed -i 's/0.1.0/${image_version}/g' ${project_name}/Chart.yaml"                 
+        sh "sed -i 's/0.1.0/${image_version}/g' ${project_name}/Chart.yaml"
         sh "helm template ${project_name}/ > ${project_name}/deploy-${project_name}.yaml "
         sh "tar -cvzf ${project_name}-${image_version}.tgz ${project_name}/"
-        sh "helm cm-push ${project_name}-${image_version}.tgz $kubernetes_namespace --insecure --username $username_jenkins --password $pw_jenkins"
+        sh "helm cm-push ${project_name}-${image_version}.tgz $kubernetes_namespace "
         sh "rm -rf ${project_name}-${image_version}.tgz"
         
     }

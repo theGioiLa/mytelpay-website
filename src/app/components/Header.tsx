@@ -1,8 +1,9 @@
-import { useState, useEffect, type ReactNode } from 'react';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Menu, X, ChevronDown, ChevronRight, Newspaper, Megaphone, Smartphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import config from '../../config';
 const mytelpayLogo = '/assets/images/mytelpay-logo.svg';
 import {
   DropdownMenu,
@@ -16,7 +17,7 @@ import {
   CollapsibleContent,
 } from './ui/collapsible';
 import { fetchDigitalApplications } from '../apis/api';
-import type { DigitalAppItem } from '../apis/api';
+import {DigitalAppItem} from '../../types';
 
 interface NavLinkItem {
   type: 'link';
@@ -37,11 +38,39 @@ interface NavDropdownItem {
 
 type NavItem = NavLinkItem | NavDropdownItem;
 
+const navItems: NavItem[] = [
+  { type: 'link', path: '/', labelKey: 'nav.home', show: true },
+  { type: 'link', path: '/services', labelKey: 'nav.services', show: true },
+  {
+    type: 'dropdown',
+    path: '/download',
+    labelKey: 'nav.downloadPage',
+    show: true,
+    menuClassName: 'min-w-[220px]',
+    children: [
+      { type: 'link', path: '/download', labelKey: 'nav.downloadPage', icon: <Smartphone className="h-5 w-5 flex-shrink-0" /> },
+    ],
+  },
+  {
+    type: 'dropdown',
+    path: '/news',
+    labelKey: 'nav.news',
+    show: true,
+    menuClassName: 'min-w-[160px]',
+    children: [
+      { type: 'link', path: '/news', labelKey: 'nav.news', icon: <Newspaper className="h-4 w-4" /> },
+      { type: 'link', path: '/promotion', labelKey: 'nav.promotion', icon: <Megaphone className="h-4 w-4" /> },
+    ],
+  },
+  { type: 'link', path: '/agents', labelKey: 'nav.findAgents', show: false },
+  { type: 'link', path: '/about', labelKey: 'nav.about', show: true },
+];
+
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [apps, setApps] = useState<DigitalAppItem[]>([]);
   const [showHeader, setShowHeader] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollYRef = useRef(0);
   const location = useLocation();
   const { t } = useTranslation();
 
@@ -54,45 +83,17 @@ export function Header() {
       const currentScrollY = window.scrollY;
       if (currentScrollY <= 50) {
         setShowHeader(true);
-      } else if (currentScrollY < lastScrollY) {
+      } else if (currentScrollY < lastScrollYRef.current) {
         setShowHeader(true);
       } else {
         setShowHeader(false);
       }
-      setLastScrollY(currentScrollY);
+      lastScrollYRef.current = currentScrollY;
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
-
-  const navItems: NavItem[] = [
-    { type: 'link', path: '/', labelKey: 'nav.home', show: true },
-    { type: 'link', path: '/services', labelKey: 'nav.services', show: true },
-    {
-      type: 'dropdown',
-      path: '/download',
-      labelKey: 'nav.downloadPage',
-      show: true,
-      menuClassName: 'min-w-[220px]',
-      children: [
-        { type: 'link', path: '/download', labelKey: 'nav.downloadPage', icon: <Smartphone className="h-5 w-5 flex-shrink-0" /> },
-      ],
-    },
-    {
-      type: 'dropdown',
-      path: '/news',
-      labelKey: 'nav.news',
-      show: true,
-      menuClassName: 'min-w-[160px]',
-      children: [
-        { type: 'link', path: '/news', labelKey: 'nav.news', icon: <Newspaper className="h-4 w-4" /> },
-        { type: 'link', path: '/promotion', labelKey: 'nav.promotion', icon: <Megaphone className="h-4 w-4" /> },
-      ],
-    },
-    { type: 'link', path: '/agents', labelKey: 'nav.findAgents', show: false },
-    { type: 'link', path: '/about', labelKey: 'nav.about', show: true },
-  ];
+  }, []);
 
   const linkClass = (path: string) =>
     `relative px-2.5 lg:px-4 py-2 lg:py-2.5 text-xs lg:text-sm font-semibold rounded-lg transition-all whitespace-nowrap ${
@@ -109,7 +110,7 @@ export function Header() {
       <div className="container mx-auto px-4">
         <div className="flex h-16 md:h-20 items-center justify-between">
             <Link to="/" className="flex items-center flex-shrink-0">
-            <img src={mytelpayLogo} alt="MytelPay" width="160" height="40" fetchpriority="high" className="h-8 md:h-10 w-auto" />
+            <img src={mytelpayLogo} alt="MytelPay" width="160" height="40" className="h-8 md:h-10 w-auto" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-0.5 lg:gap-1">
@@ -159,7 +160,7 @@ export function Header() {
             <div className="w-px h-8 bg-border/50 mx-2"></div>
             <LanguageSwitcher />
             <a
-              href="http://onelink.to/mytelpayeuv2"
+              href={config.appDownloadUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="ml-1 lg:ml-2 px-3 lg:px-6 py-2 lg:py-2.5 rounded-lg text-xs lg:text-sm font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg shadow-md whitespace-nowrap"
@@ -248,7 +249,7 @@ export function Header() {
                 <LanguageSwitcher />
               </div>
               <a
-                href="http://onelink.to/mytelpayeuv2"
+                href={config.appDownloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mx-5 px-5 py-3.5 rounded-xl text-base font-semibold text-center transition-all shadow-md"

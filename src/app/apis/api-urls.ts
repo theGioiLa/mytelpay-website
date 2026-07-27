@@ -1,6 +1,8 @@
-const API_BASE = window.CONFIG?.baseUrl || import.meta.env.VITE_API_BASE_URL;
-const V1 = `${API_BASE}/v1`;
-const V2 = `${API_BASE}/v2`;
+import config from '../../config';
+
+const API_BASE = config.baseUrl;
+const V1 = `${API_BASE}/api/v1`;
+const V2 = `${API_BASE}/api/v2`;
 
 export const NEWS_BASE = `${V1}/news`;
 

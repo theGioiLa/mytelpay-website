@@ -32,7 +32,7 @@ export function formatDate(dateString: string): string {
   }
 }
 
-export function localeContent<T extends { titleMm?: string; shortDescriptionMm?: string; contentMm?: string }>(
+export function localeContent<T extends { titleMm?: string | null; shortDescriptionMm?: string | null; contentMm?: string | null }>(
   item: T,
   field: 'title' | 'shortDescription' | 'content',
   lang: string,
