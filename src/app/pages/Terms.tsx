@@ -378,7 +378,7 @@ export function Terms() {
     <SEO title="Terms & Conditions" description="Terms and conditions for using MytelPay..." canonicalPath="/terms" />
     <div className="w-full min-h-0 flex-1 flex flex-col">
       {/* ───── HERO ───── */}
-      <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative overflow-hidden bg-cover bg-center bg-no-repeat flex-shrink-0" style={{ backgroundImage: 'url("/assets/images/toc.png")' }}>
+      <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative overflow-hidden bg-cover bg-center bg-no-repeat flex-shrink-0" style={{ backgroundImage: 'url("https://cdn.mytelpay.com.mm/website/banner/toc.png")' }}>
         <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/50 to-black/40" />
         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23fff\' fill-opacity=\'1\'%3E%3Ccircle cx=\'20\' cy=\'20\' r=\'1\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }} />
         <div className="container mx-auto px-4 py-20 md:py-32 relative z-10">

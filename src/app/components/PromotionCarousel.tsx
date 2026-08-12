@@ -79,12 +79,24 @@ export function PromotionCarousel() {
 
   if (promotions.length === 0) {
     return (
-      <div className="w-full h-[300px] md:h-[400px] lg:h-[500px] overflow-hidden rounded-md">
-        <img
-          src="/assets/images/hero.png"
-          alt="Promotion"
-          className="w-full h-full object-cover"
-        />
+      <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px] overflow-hidden sm:rounded-none md:rounded-md">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url("https://cdn.mytelpay.com.mm/website/banner/hero.webp")' }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20"></div>
+        <div className="relative h-full flex items-center">
+          <div className="container mx-auto px-6 md:px-10">
+            <div className="max-w-3xl space-y-3 sm:space-y-4">
+              <h2 className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-normal">
+                Pay it your way!
+              </h2>
+              <p className="text-gray-200 text-sm sm:text-base md:text-lg leading-relaxed md:leading-loose max-w-xl">
+                {t('home.hero.subtitle')}
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }

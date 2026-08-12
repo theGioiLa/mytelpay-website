@@ -9,7 +9,7 @@ import { Slider } from '../../components/Slider';
 import { SEO } from '../../components/SEO';
 import { fetchGuidelines, type GuidelineItem } from '../../apis/api';
 import { mockGuidelines } from '../../data/mockData';
-const transferHero = '/assets/images/transfer-money.jpeg';
+const transferHero = 'https://cdn.mytelpay.com.mm/website/banner/transfer-money.jpeg';
 const transferFeature = '/assets/images/transfer-money-1.png';
 
 export function TransferMoney() {

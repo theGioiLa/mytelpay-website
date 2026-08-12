@@ -34,7 +34,7 @@ export function Privacy() {
     <>
     <SEO title="Privacy Policy" description="Privacy policy for MytelPay..." canonicalPath="/privacy" />
     <div className="w-full">
-      <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative overflow-hidden bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url("/assets/images/privacy.png")' }}>
+      <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative overflow-hidden bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url("https://cdn.mytelpay.com.mm/website/banner/privacy.png")' }}>
         <div className="absolute inset-0 bg-gradient-to-br from-black/60 to-black/40" />
         <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
           <div className="max-w-3xl mx-auto text-center text-white">

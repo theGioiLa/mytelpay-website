@@ -41,16 +41,16 @@ interface Partner {
 }
 
 const partners: Partner[] = [
-  { name: 'KBZ Bank', icon: '/assets/images/kbz.png' },
-  { name: 'CB Bank ', icon: '/assets/images/cb.png' },
-  { name: 'MTB Bank', icon: '/assets/images/mtb.png' },
-  { name: 'AYA Bank', icon: '/assets/images/aya.png' },
-  { name: 'MOE', icon: '/assets/images/moe-electric.jpg' },
-  { name: 'Mytel', icon: '/assets/images/mytel.png' },
-  { name: 'MPT', icon: '/assets/images/mpt.png' },
-  { name: 'TV360', icon: '/assets/images/tv360.jpg' },
-  { name: 'Sky Net', icon: '/assets/images/sky-net.png' },
-  { name: 'Aung Bar Lay', icon: '/assets/images/aung-bar-lay.jpg' },
+  { name: 'KBZ Bank', icon: 'https://cdn.mytelpay.com.mm/website/partner/kbz.png' },
+  { name: 'CB Bank ', icon: 'https://cdn.mytelpay.com.mm/website/partner/cb.png' },
+  { name: 'MTB Bank', icon: 'https://cdn.mytelpay.com.mm/website/partner/mtb.png' },
+  { name: 'AYA Bank', icon: 'https://cdn.mytelpay.com.mm/website/partner/aya.png' },
+  { name: 'MOE', icon: 'https://cdn.mytelpay.com.mm/website/partner/moe-electric.jpg' },
+  { name: 'Mytel', icon: 'https://cdn.mytelpay.com.mm/website/partner/mytel.png' },
+  { name: 'MPT', icon: 'https://cdn.mytelpay.com.mm/website/partner/mpt.png' },
+  { name: 'TV360', icon: 'https://cdn.mytelpay.com.mm/website/partner/tv360.jpg' },
+  { name: 'Sky Net', icon: 'https://cdn.mytelpay.com.mm/website/partner/sky-net.png' },
+  { name: 'Aung Bar Lay', icon: 'https://cdn.mytelpay.com.mm/website/partner/aung-bar-lay.jpg' },
 ];
 
 const whyChooseUs = [
@@ -624,7 +624,7 @@ export function Home() {
             >
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-teal-600/20 rounded-3xl blur-3xl" />
               <img
-                src="/assets/images/home.png"
+                src="https://cdn.mytelpay.com.mm/website/banner/home.png"
                 alt={t('common.appSecurityFeatures')}
                 width="600"
                 height="500"

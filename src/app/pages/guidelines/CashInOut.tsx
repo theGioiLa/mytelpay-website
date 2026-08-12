@@ -22,7 +22,7 @@ import config from '../../../config';
 import { SEO } from '../../components/SEO';
 import { GuidelineItem } from '../../../types';
 
-const cashInOutImg = '/assets/images/guideline.png';
+const cashInOutImg = 'https://cdn.mytelpay.com.mm/website/banner/guideline.png';
 
 const partnerBanks = [
   { name: 'KBZ Bank', logo: '/assets/images/kbz.png' },

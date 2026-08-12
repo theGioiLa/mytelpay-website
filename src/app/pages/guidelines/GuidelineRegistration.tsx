@@ -10,7 +10,7 @@ import { SEO } from '../../components/SEO';
 import { fetchGuidelines, fetchInstruction, type GuidelineItem } from '../../apis/api';
 import { mockGuidelines } from '../../data/mockData';
 
-const guidelineImg = '/assets/images/guideline.png';
+const guidelineImg = 'https://cdn.mytelpay.com.mm/website/banner/guideline.png';
 
 export function GuidelineRegistration() {
   const { t, i18n } = useTranslation();

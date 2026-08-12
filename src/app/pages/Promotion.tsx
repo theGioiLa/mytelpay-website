@@ -44,7 +44,7 @@ export function Promotion() {
         variants={fadeUp}
         className="relative overflow-hidden bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: 'url("/assets/images/promotion.png")',
+          backgroundImage: 'url("https://cdn.mytelpay.com.mm/website/banner/promotion.png")',
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-br from-black/60 to-black/40" />

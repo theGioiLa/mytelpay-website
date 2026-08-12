@@ -9,10 +9,6 @@ const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })))
 const About = lazy(() => import('./pages/About').then(m => ({ default: m.About })));
 const Services = lazy(() => import('./pages/Services').then(m => ({ default: m.Services })));
 const TransferMoney = lazy(() => import('./pages/guidelines/TransferMoney').then(m => ({ default: m.TransferMoney })));
-const QrPay = lazy(() => import('./pages/services/QrPay').then(m => ({ default: m.QrPay })));
-const TopUp = lazy(() => import('./pages/services/TopUp').then(m => ({ default: m.TopUp })));
-const GameUtility = lazy(() => import('./pages/services/GameUtility').then(m => ({ default: m.GameUtility })));
-const ECommerce = lazy(() => import('./pages/services/ECommerce').then(m => ({ default: m.ECommerce })));
 const PaymentBilling = lazy(() => import('./pages/guidelines/PaymentBilling').then(m => ({ default: m.PaymentBilling })));
 const Download = lazy(() => import('./pages/Download').then(m => ({ default: m.Download })));
 const DownloadDetail = lazy(() => import('./pages/DownloadDetail').then(m => ({ default: m.DownloadDetail })));
@@ -56,11 +52,7 @@ function AnimatedRoutes() {
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/transfer-money" element={<TransferMoney />} />
-            <Route path="/services/qr-pay" element={<QrPay />} />
-            <Route path="/services/top-up" element={<TopUp />} />
             <Route path="/services/topup" element={<Navigate to="/services/top-up" replace />} />
-            <Route path="/services/games-utility" element={<GameUtility />} />
-            <Route path="/services/e-commerce" element={<ECommerce />} />
             <Route path="/services/payment-billing" element={<PaymentBilling />} />
             <Route path="/download" element={<Download />} />
             <Route path="/download/:appId" element={<DownloadDetail />} />

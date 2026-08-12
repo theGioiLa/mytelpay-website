@@ -9,7 +9,7 @@ import { Slider } from '../../components/Slider';
 import { SEO } from '../../components/SEO';
 import { fetchGuidelines } from '../../apis/api';
 import { GuidelineItem } from '../../../types';
-const paymentBillingImg = '/assets/images/payment-billing.jpeg';
+const paymentBillingImg = 'https://cdn.mytelpay.com.mm/website/banner/payment-billing.jpeg';
 
 function guideIcon(guide: GuidelineItem) {
   const title = guide.title.toLowerCase();
