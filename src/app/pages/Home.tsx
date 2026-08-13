@@ -589,11 +589,11 @@ export function Home() {
                 <BadgeCheck className="h-4 w-4" />
                 {t('home.security.badge')}
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900 leading-tight">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900 !leading-relaxed">
                 {t('home.security.title')}<br />
                 <span className="text-[var(--primary)]">{t('home.security.titleHighlight')}</span>
               </h2>
-              <p className="text-gray-500 text-lg mb-8 leading-relaxed">
+              <p className="text-gray-500 text-lg mb-8 !leading-relaxed">
                 {t('home.security.subtitle')}
               </p>
               <div className="space-y-4">
