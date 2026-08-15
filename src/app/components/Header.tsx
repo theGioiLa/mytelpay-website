@@ -63,6 +63,7 @@ const navItems: NavItem[] = [
     ],
   },
   { type: 'link', path: '/agents', labelKey: 'nav.findAgents', show: false },
+  { type: 'link', path: '/careers', labelKey: 'nav.careers', show: true },
   { type: 'link', path: '/about', labelKey: 'nav.about', show: true },
 ];
 

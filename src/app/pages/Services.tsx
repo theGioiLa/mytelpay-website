@@ -2,9 +2,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { ArrowRight, Loader2, LayoutDashboard } from 'lucide-react';
+import { ArrowRight, LayoutGrid, LayoutDashboard } from 'lucide-react';
 import { fetchServices } from '../apis/api';
-import type { ServiceItem as ServiceItemBase } from '../apis/api';
+import type { ServiceItem as ServiceItemBase } from '../../types';
 import { fadeUp, fadeUpLight, stagger } from '../utils/animation';
 import { SERVICE_CODE_ROUTES, skeletonSx } from '../utils/shared';
 import Skeleton from '@mui/material/Skeleton';
@@ -96,15 +96,8 @@ export function Services() {
               </div>
             ) : error ? (
               <div className="text-center py-12">
-                <Loader2 className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
-                <p className="text-muted-foreground mb-4">{error}</p>
-                <button
-                  onClick={loadServices}
-                  className="mt-4 px-6 py-2 rounded-lg text-white font-medium transition-all duration-300 hover:scale-105"
-                  style={{ backgroundColor: 'var(--primary)' }}
-                >
-                  {t('services.tryAgain')}
-                </button>
+                <LayoutGrid className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
+                <p className="text-muted-foreground">{error}</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">

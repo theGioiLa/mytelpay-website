@@ -7,7 +7,7 @@ import {
   ChevronRight, ChevronLeft, Sparkles, Clock,
   ArrowDownToLine, Layers, Phone,
   MapPin, Headphones,
-  Fingerprint, BadgeCheck, RefreshCw
+  Fingerprint, BadgeCheck, RefreshCw, Newspaper, LayoutGrid
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import Slider from 'react-slick';
@@ -113,6 +113,7 @@ const CountUp = memo(function CountUp({ value }: { value: string }) {
 export function Home() {
   const { t, i18n } = useTranslation();
   const [latestNews, setLatestNews] = useState<NewsItem[]>([]);
+  const [newsLoading, setNewsLoading] = useState(true);
   const [services, setServices] = useState<(ServiceItem & { show: boolean })[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -137,11 +138,14 @@ export function Home() {
   }, []);
 
   const loadLatestNews = useCallback(async () => {
+    setNewsLoading(true);
     try {
       const data = await fetchLatestNews();
       setLatestNews(data);
     } catch {
       setLatestNews([]);
+    } finally {
+      setNewsLoading(false);
     }
   }, []);
 
@@ -364,7 +368,7 @@ export function Home() {
                   </div>
                 </div>
               ))
-            ) : (
+            ) : services.filter(s => s.show).length > 0 ? (
               services.filter(s => s.show).map((service, index) => {
                 const route = SERVICE_CODE_ROUTES[service.serviceCode] || service.routePath;
                 const cardInner = (
@@ -409,6 +413,11 @@ export function Home() {
                   </motion.div>
                 );
               })
+            ) : (
+              <div className="col-span-full text-center py-12 flex flex-col items-center gap-3">
+                <LayoutGrid className="h-12 w-12 text-gray-300" />
+                <p className="text-gray-400">{error || t('services.noServices')}</p>
+              </div>
             )}
           </motion.div>
         </div>
@@ -736,8 +745,11 @@ export function Home() {
               </motion.div>
             </>
           ) : (
-            <div className="text-center py-12">
-              <p className="text-gray-400">{t('home.news.loading')}</p>
+            <div className="text-center py-12 flex flex-col items-center gap-3">
+              <Newspaper className="h-12 w-12 text-gray-300" />
+              <p className="text-gray-400">
+                {newsLoading ? t('home.news.loading') : t('news.noNews')}
+              </p>
             </div>
           )}
         </div>

@@ -1,14 +1,13 @@
 import { mockNews, mockPromotions, mockServices } from '../data/mockData';
 import type {
+  ApiResponse,
   NewsItem,
   PromotionItem,
-  NewsResponse,
-  PromotionsResponse,
   ServiceItem,
-  ServicesResponse,
   DigitalAppItem,
   GuidelineItem,
-  GuidelineResponse,
+  CareerItem,
+  CareersResponse,
 } from '../../types';
 import { API_URLS, NEWS_BASE } from './api-urls';
 
@@ -41,7 +40,7 @@ async function apiRequest<T>(url: string): Promise<T | null> {
 }
 
 async function fetchList<T>(url: string): Promise<T[]> {
-  const data = await apiRequest<{ success: boolean; result: T[] | { content: T[] } }>(url);
+  const data = await apiRequest<ApiResponse<T[] | { content: T[] }>>(url);
   if (data?.success) {
     if (Array.isArray(data.result)) return data.result;
     if (data.result && typeof data.result === 'object' && 'content' in data.result && Array.isArray(data.result.content)) {
@@ -62,7 +61,7 @@ export async function fetchNews(): Promise<NewsItem[]> {
 }
 
 export async function fetchNewsDetail(id: string): Promise<NewsItem | null> {
-  const data = await apiRequest<NewsResponse>(`${API_URLS.PROMOTION_DETAIL}?id=${id}`);
+  const data = await apiRequest<ApiResponse<NewsItem[]>>(`${API_URLS.PROMOTION_DETAIL}?id=${id}`);
   if (data?.success && data.result) {
     return Array.isArray(data.result) ? data.result[0] : data.result;
   }
@@ -70,7 +69,7 @@ export async function fetchNewsDetail(id: string): Promise<NewsItem | null> {
 }
 
 export async function fetchNewsByIds(ids: string[]): Promise<NewsItem[]> {
-  const data = await apiRequest<NewsResponse>(`${NEWS_BASE}?ids=${ids.join(',')}`);
+  const data = await apiRequest<ApiResponse<NewsItem[]>>(`${NEWS_BASE}?ids=${ids.join(',')}`);
   if (data?.success && Array.isArray(data.result)) {
     return data.result;
   }
@@ -93,7 +92,7 @@ export async function fetchPromotions(): Promise<PromotionItem[]> {
 }
 
 export async function fetchPromotionDetail(id: string): Promise<PromotionItem | null> {
-  const data = await apiRequest<PromotionsResponse>(`${API_URLS.PROMOTION_DETAIL}?id=${id}`);
+  const data = await apiRequest<ApiResponse<PromotionItem[]>>(`${API_URLS.PROMOTION_DETAIL}?id=${id}`);
   if (data?.success && data.result) {
     return Array.isArray(data.result) ? data.result[0] : data.result;
   }
@@ -101,7 +100,7 @@ export async function fetchPromotionDetail(id: string): Promise<PromotionItem | 
 }
 
 export async function fetchHotPromotions(): Promise<PromotionItem[]> {
-  const data = await apiRequest<PromotionsResponse>(API_URLS.HOT_PROMOTIONS);
+  const data = await apiRequest<ApiResponse<PromotionItem[]>>(API_URLS.HOT_PROMOTIONS);
   if (data?.success && Array.isArray(data.result)) {
     return data.result;
   }
@@ -110,7 +109,7 @@ export async function fetchHotPromotions(): Promise<PromotionItem[]> {
 
 export async function fetchServices(): Promise<ServiceItem[]> {
   return cachedFetch('services', async () => {
-    const data = await apiRequest<ServicesResponse>(API_URLS.SERVICES);
+    const data = await apiRequest<ApiResponse<ServiceItem[]>>(API_URLS.SERVICES);
     if (data?.success && Array.isArray(data.result)) {
       return data.result;
     }
@@ -152,7 +151,7 @@ export async function fetchDigitalApplications(): Promise<DigitalAppItem[]> {
 }
 
 export async function fetchGuidelines(type: string): Promise<GuidelineItem[]> {
-  const data = await apiRequest<GuidelineResponse>(`${API_URLS.GUIDELINE}?guidelineType=${type}`);
+  const data = await apiRequest<ApiResponse<GuidelineItem[]>>(`${API_URLS.GUIDELINE}?guidelineType=${type}`);
   if (data?.success && Array.isArray(data.result) && data.result.length > 0) {
     return data.result;
   }
@@ -160,8 +159,72 @@ export async function fetchGuidelines(type: string): Promise<GuidelineItem[]> {
 }
 
 export async function fetchInstruction(): Promise<GuidelineItem[]> {
-  const data = await apiRequest<GuidelineResponse>(API_URLS.INSTRUCTION);
+  const data = await apiRequest<ApiResponse<GuidelineItem[]>>(API_URLS.INSTRUCTION);
   if (data?.success && Array.isArray(data.result) && data.result.length > 0) {
+    return data.result;
+  }
+  return [];
+}
+
+export interface CareersQuery {
+  search?: string;
+  sector?: string;
+  location?: string;
+  page?: number;
+  size?: number;
+}
+
+export interface CareersPage {
+  content: CareerItem[];
+  totalElements: number;
+  totalPages: number;
+  page: number;
+  size: number;
+}
+
+export async function fetchCareers(query: CareersQuery = {}): Promise<CareersPage> {
+  const page = query.page ?? 0;
+  const size = query.size ?? 20;
+  const params = new URLSearchParams();
+  if (query.search) params.set('search', query.search);
+  if (query.sector) params.set('sector', query.sector);
+  if (query.location) params.set('location', query.location);
+  params.set('page', String(page));
+  params.set('size', String(size));
+  const data = await apiRequest<CareersResponse>(`${API_URLS.CAREERS}?${params.toString()}`);
+  const empty: CareersPage = { content: [], totalElements: 0, totalPages: 0, page: 0, size };
+  if (data?.success && data.result) {
+    if (Array.isArray(data.result)) {
+      return {
+        content: data.result,
+        totalElements: data.result.length,
+        totalPages: 1,
+        page: 0,
+        size: data.result.length,
+      };
+    }
+    return {
+      content: data.result.content ?? [],
+      totalElements: data.result.totalElements ?? 0,
+      totalPages: data.result.totalPages ?? 0,
+      page: data.result.number ?? page,
+      size: data.result.size ?? size,
+    };
+  }
+  return empty;
+}
+
+export async function fetchCareerDetail(id: string): Promise<CareerItem | null> {
+  const data = await apiRequest<ApiResponse<CareerItem>>(`${API_URLS.CAREER_DETAIL}/${id}`);
+  if (data?.success && data.result) {
+    return data.result;
+  }
+  return null;
+}
+
+export async function fetchSectors(): Promise<string[]> {
+  const data = await apiRequest<ApiResponse<string[]>>(API_URLS.SECTORS);
+  if (data?.success && Array.isArray(data.result)) {
     return data.result;
   }
   return [];

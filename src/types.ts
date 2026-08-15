@@ -36,16 +36,9 @@ export interface PromotionItem {
   contentMm: string | null;
 }
 
-export interface NewsResponse {
+export interface ApiResponse<T> {
   success: boolean;
-  result: NewsItem[];
-  code: string;
-  message: string;
-}
-
-export interface PromotionsResponse {
-  success: boolean;
-  result: PromotionItem[];
+  result: T;
   code: string;
   message: string;
 }
@@ -61,13 +54,6 @@ export interface ServiceItem {
   routePath: string;
   createdAt: string;
   lastUpdatedAt: string;
-}
-
-export interface ServicesResponse {
-  success: boolean;
-  result: ServiceItem[];
-  code: string;
-  message: string;
 }
 
 export interface DownloadChannel {
@@ -143,10 +129,29 @@ export interface GuidelineItem {
   updatedAt: string;
 }
 
-export interface GuidelineResponse {
-  success: boolean;
-  result: GuidelineItem[];
-  code: string;
-  message: string;
+export interface CareerItem {
+  id: string;
+  position: string;
+  description: string;
+  requirement: string;
+  experienceLevel: string;
+  numOfPost: number;
+  location: string;
+  status: string;
+  sector: string;
+  industry: string;
+  education: string;
+  jobType: string;
+  createdAt: string;
+  updatedAt: string;
 }
+
+export interface CareersResponse extends ApiResponse<{
+  content: CareerItem[];
+  totalElements: number;
+  totalPages: number;
+  size: number;
+  number: number;
+  empty: boolean;
+}> {}
 

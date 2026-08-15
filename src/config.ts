@@ -24,6 +24,7 @@ const config = {
   sameAs: ((import.meta.env.VITE_SAME_AS as string) || 'https://www.facebook.com/mytelpay').split(','),
   appDownloadUrl:
     (import.meta.env.VITE_APP_DOWNLOAD_URL as string) || 'https://onelink.to/mytelpayeuv2',
+  careersEmail: (import.meta.env.VITE_CAREERS_EMAIL as string) || 'hr@mytel.com.mm',
 };
 
 export default config;

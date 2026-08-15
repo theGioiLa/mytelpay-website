@@ -21,6 +21,7 @@ const quickLinks: (LinkItem & { show: boolean })[] = [
   { to: '/download', labelKey: 'nav.downloadPage', show: true },
   { to: '/agents', labelKey: 'nav.findAgents', show: false },
   { to: '/news', labelKey: 'nav.news', show: true },
+  { to: '/careers', labelKey: 'nav.careers', show: true },
 ];
 
 const legalLinks: LinkItem[] = [

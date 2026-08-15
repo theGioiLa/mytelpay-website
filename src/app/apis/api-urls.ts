@@ -17,4 +17,7 @@ export const API_URLS = {
   DIGITAL_APPLICATION_DETAIL: `${V2}/digital-application`,
   GUIDELINE: `${V1}/usageGuidelineByTypes`,
   INSTRUCTION: `${V1}/Instruction`,
+  CAREERS: `${V2}/careers`,
+  CAREER_DETAIL: `${V2}/career`,
+  SECTORS: `${V2}/sectors`,
 };

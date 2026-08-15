@@ -7,6 +7,7 @@
     "downloadPage": "Download",
     "findAgents": "Find Agents",
     "news": "News",
+    "careers": "Careers",
     "promotion": "Promotions",
     "faq": "FAQ",
     "guidelines": "Guidelines",
@@ -226,9 +227,18 @@
         { "q": "MytelPay e-money can transfer back to banks?", "a": "Yes, you can transfer your MytelPay balance back to supported bank accounts through the cash-out feature." }
       ],
       "topup": [
-        { "q": "Can top up to all operators with MytelPay app?", "a": "Yes, MytelPay supports top-up for all major telecom operators in Myanmar, including Mytel, MPT, Ooredoo, and Telenor." },
-        { "q": "What are the current top-up promotions?", "a": "Top-up promotions change regularly. Check the Promotions section in the app or our website for the latest offers and discounts." },
-        { "q": "Any top-up promotion for other operators?", "a": "Yes, we regularly offer promotions for top-ups to all operators. Follow our app notifications and promotions page to stay updated." }
+        {
+          "q": "Can top up to all operators with MytelPay app?",
+          "a": "Yes, MytelPay supports top-up for all major telecom operators in Myanmar, including Mytel, MPT, Ooredoo, and Telenor."
+        },
+        {
+          "q": "What are the current top-up promotions?",
+          "a": "Top-up promotions change regularly. Check the Promotions section in the app or our website for the latest offers and discounts."
+        },
+        {
+          "q": "Any top-up promotion for other operators?",
+          "a": "Yes, we regularly offer promotions for top-ups to all operators. Follow our app notifications and promotions page to stay updated."
+        }
       ],
       "transfer": [
         { "q": "How to transfer money via MytelPay app?", "a": "Login to MytelPay account, enter \"Transfer money\" feature. Choose between wallet-to-wallet or wallet-to-non-wallet transfer. Fill in receiver details and amount, confirm with PIN, then verify with OTP for successful transfer." },
@@ -237,12 +247,24 @@
         { "q": "Is there any current promotion for transfer money?", "a": "Transfer promotions are updated regularly. Check the Promotions section in the app for current offers." }
       ],
       "ftth": [
-        { "q": "Can we make prepaid service for FTTH bill payment?", "a": "Yes, MytelPay supports both prepaid and postpaid FTTH bill payments for supported service providers." },
-        { "q": "Is there any current promotion for FTTH bill payment?", "a": "Check our Promotions section for current FTTH bill payment offers, including data bonuses and discounts." }
+        {
+          "q": "Can we make prepaid service for FTTH bill payment?",
+          "a": "Yes, MytelPay supports both prepaid and postpaid FTTH bill payments for supported service providers."
+        },
+        {
+          "q": "Is there any current promotion for FTTH bill payment?",
+          "a": "Check our Promotions section for current FTTH bill payment offers, including data bonuses and discounts."
+        }
       ],
       "gamecard": [
-        { "q": "Can we buy game cards via MytelPay?", "a": "Yes! You can purchase various game cards and digital content including Diamonds, UC (PUBG), Steam wallet, iTunes, and more through MytelPay." },
-        { "q": "Is there any current promotion for buying game cards?", "a": "Game card promotions are available regularly. Check the app's Promotions section for current discounts and cashback offers." }
+        {
+          "q": "Can we buy game cards via MytelPay?",
+          "a": "Yes! You can purchase various game cards and digital content including Diamonds, UC (PUBG), Steam wallet, iTunes, and more through MytelPay."
+        },
+        {
+          "q": "Is there any current promotion for buying game cards?",
+          "a": "Game card promotions are available regularly. Check the app's Promotions section for current discounts and cashback offers."
+        }
       ]
     },
     "support": {
@@ -273,23 +295,59 @@
     "registration": {
       "title": "Account Registration Guide",
       "steps": [
-        { "title": "Download the App", "description": "Download MytelPay from App Store or Google Play Store, or visit https://onelink.to/mytelpayeuv2" },
-        { "title": "Create Account", "description": "Tap \"Create Account\" and enter your mobile phone number" },
-        { "title": "Verify Phone", "description": "Enter the OTP code sent to your phone number" },
-        { "title": "Set Up Profile", "description": "Fill in your personal information (name, date of birth)" },
-        { "title": "Create PIN", "description": "Set a 6-digit PIN to secure your account" },
-        { "title": "Complete Setup", "description": "Your account is ready! Start by verifying your KYC to unlock higher limits" }
+        {
+          "title": "Download the App",
+          "description": "Download MytelPay from App Store or Google Play Store, or visit https://onelink.to/mytelpayeuv2"
+        },
+        {
+          "title": "Create Account",
+          "description": "Tap \"Create Account\" and enter your mobile phone number"
+        },
+        {
+          "title": "Verify Phone",
+          "description": "Enter the OTP code sent to your phone number"
+        },
+        {
+          "title": "Set Up Profile",
+          "description": "Fill in your personal information (name, date of birth)"
+        },
+        {
+          "title": "Create PIN",
+          "description": "Set a 6-digit PIN to secure your account"
+        },
+        {
+          "title": "Complete Setup",
+          "description": "Your account is ready! Start by verifying your KYC to unlock higher limits"
+        }
       ]
     },
     "tips": {
       "title": "General Tips & Best Practices",
       "items": [
-        { "title": "Keep Your PIN Secure", "description": "Never share your PIN with anyone. MytelPay staff will never ask for your PIN." },
-        { "title": "Enable Biometric Login", "description": "Use fingerprint or face recognition for faster and more secure login." },
-        { "title": "Verify KYC Early", "description": "Complete KYC verification to enjoy higher transaction limits and all features." },
-        { "title": "Check Transaction Details", "description": "Always verify recipient information and amounts before confirming transactions." },
-        { "title": "Keep App Updated", "description": "Regularly update the MytelPay app to access new features and security improvements." },
-        { "title": "Contact Support if Needed", "description": "If you face any issues, contact our 24/7 support at 999 or 09688000999." }
+        {
+          "title": "Keep Your PIN Secure",
+          "description": "Never share your PIN with anyone. MytelPay staff will never ask for your PIN."
+        },
+        {
+          "title": "Enable Biometric Login",
+          "description": "Use fingerprint or face recognition for faster and more secure login."
+        },
+        {
+          "title": "Verify KYC Early",
+          "description": "Complete KYC verification to enjoy higher transaction limits and all features."
+        },
+        {
+          "title": "Check Transaction Details",
+          "description": "Always verify recipient information and amounts before confirming transactions."
+        },
+        {
+          "title": "Keep App Updated",
+          "description": "Regularly update the MytelPay app to access new features and security improvements."
+        },
+        {
+          "title": "Contact Support if Needed",
+          "description": "If you face any issues, contact our 24/7 support at 999 or 09688000999."
+        }
       ]
     },
     "noData": "No guidelines available at the moment.",
@@ -472,10 +530,22 @@
       "title": "Trusted by Millions",
       "subtitle": "Join over 5 million active users who trust MytelPay for their daily payment needs",
       "stats": {
-        "users": { "value": "5M+", "label": "Active Users" },
-        "agents": { "value": "50K+", "label": "Agents" },
-        "merchants": { "value": "100K+", "label": "Merchants" },
-        "support": { "value": "24/7", "label": "Support" }
+        "users": {
+          "value": "5M+",
+          "label": "Active Users"
+        },
+        "agents": {
+          "value": "50K+",
+          "label": "Agents"
+        },
+        "merchants": {
+          "value": "100K+",
+          "label": "Merchants"
+        },
+        "support": {
+          "value": "24/7",
+          "label": "Support"
+        }
       }
     }
   },
@@ -614,20 +684,44 @@
       "title": "Why Receive with MytelPay?",
       "subtitle": "Enjoy fast, safe, and convenient international money transfers right to your wallet.",
       "items": [
-        { "title": "Fast Transfer", "description": "Receive funds quickly and conveniently from anywhere in the world." },
-        { "title": "Secure Transactions", "description": "Industry-standard encryption and security protection on every transfer." },
-        { "title": "Direct Wallet Credit", "description": "Money arrives directly into your MytelPay wallet — no extra steps." },
-        { "title": "Available Anytime", "description": "Receive funds 24/7 without visiting a branch or agent." }
+        {
+          "title": "Fast Transfer",
+          "description": "Receive funds quickly and conveniently from anywhere in the world."
+        },
+        {
+          "title": "Secure Transactions",
+          "description": "Industry-standard encryption and security protection on every transfer."
+        },
+        {
+          "title": "Direct Wallet Credit",
+          "description": "Money arrives directly into your MytelPay wallet — no extra steps."
+        },
+        {
+          "title": "Available Anytime",
+          "description": "Receive funds 24/7 without visiting a branch or agent."
+        }
       ]
     },
     "howItWorks": {
       "title": "How It Works",
       "subtitle": "Four simple steps from overseas to your wallet.",
       "steps": [
-        { "title": "Sender Initiates Transfer", "description": "Your family or friends initiate an international money transfer from their country." },
-        { "title": "Select MytelPay", "description": "The sender chooses MytelPay as the receiving method and enters your phone number." },
-        { "title": "Secure Processing", "description": "The transfer is processed through our secure, encrypted payment network." },
-        { "title": "Funds Arrive", "description": "Funds are credited directly into your MytelPay wallet. You'll receive a notification instantly." }
+        {
+          "title": "Sender Initiates Transfer",
+          "description": "Your family or friends initiate an international money transfer from their country."
+        },
+        {
+          "title": "Select MytelPay",
+          "description": "The sender chooses MytelPay as the receiving method and enters your phone number."
+        },
+        {
+          "title": "Secure Processing",
+          "description": "The transfer is processed through our secure, encrypted payment network."
+        },
+        {
+          "title": "Funds Arrive",
+          "description": "Funds are credited directly into your MytelPay wallet. You'll receive a notification instantly."
+        }
       ]
     },
     "guidelines": {
@@ -635,17 +729,41 @@
       "subtitle": "Follow these guidelines to ensure smooth and successful international money transfers to your MytelPay wallet.",
       "requirementsTitle": "Requirements Before Receiving",
       "requirements": [
-        { "title": "Active MytelPay Account", "description": "Ensure your MytelPay account is registered and fully verified with your Myanmar phone number." },
-        { "title": "Complete KYC Verification", "description": "Complete your Know Your Customer (KYC) verification to unlock international transfer features." },
-        { "title": "Valid ID Document", "description": "Keep your National Registration Card (NRC) or Passport ready for verification purposes." },
-        { "title": "Correct Phone Number", "description": "Share your registered MytelPay phone number with the sender — this is how they identify your wallet." }
+        {
+          "title": "Active MytelPay Account",
+          "description": "Ensure your MytelPay account is registered and fully verified with your Myanmar phone number."
+        },
+        {
+          "title": "Complete KYC Verification",
+          "description": "Complete your Know Your Customer (KYC) verification to unlock international transfer features."
+        },
+        {
+          "title": "Valid ID Document",
+          "description": "Keep your National Registration Card (NRC) or Passport ready for verification purposes."
+        },
+        {
+          "title": "Correct Phone Number",
+          "description": "Share your registered MytelPay phone number with the sender — this is how they identify your wallet."
+        }
       ],
       "tipsTitle": "Tips & Important Notes",
       "tips": [
-        { "title": "Double-check the phone number", "description": "Always verify that the sender has your correct MytelPay registered phone number to avoid delays." },
-        { "title": "Processing times vary by country", "description": "Transfers from Thailand and Singapore typically arrive within minutes. Other countries may take 1-24 hours." },
-        { "title": "Keep your account active", "description": "Ensure your MytelPay account is not suspended or frozen. Active accounts receive funds automatically." },
-        { "title": "Check transfer limits", "description": "Verify daily and monthly transfer limits with the sending partner. Limits may vary by country and provider." }
+        {
+          "title": "Double-check the phone number",
+          "description": "Always verify that the sender has your correct MytelPay registered phone number to avoid delays."
+        },
+        {
+          "title": "Processing times vary by country",
+          "description": "Transfers from Thailand and Singapore typically arrive within minutes. Other countries may take 1-24 hours."
+        },
+        {
+          "title": "Keep your account active",
+          "description": "Ensure your MytelPay account is not suspended or frozen. Active accounts receive funds automatically."
+        },
+        {
+          "title": "Check transfer limits",
+          "description": "Verify daily and monthly transfer limits with the sending partner. Limits may vary by country and provider."
+        }
       ],
       "checklistTitle": "Quick Checklist Before Receiving Money",
       "checklist": [
@@ -668,21 +786,48 @@
       "title": "Why Choose MytelPay",
       "subtitle": "The trusted choice for international remittance in Myanmar.",
       "items": [
-        { "title": "Trusted Platform", "description": "Operated by Mytel, one of Myanmar's leading telecommunications providers." },
-        { "title": "Secure Transfers", "description": "End-to-end encryption ensures your money and data are always protected." },
-        { "title": "Convenient Access", "description": "Manage everything from the MytelPay app — available on iOS and Android." },
-        { "title": "Growing International Network", "description": "Our partner network continues to expand, bringing more countries online." }
+        {
+          "title": "Trusted Platform",
+          "description": "Operated by Mytel, one of Myanmar's leading telecommunications providers."
+        },
+        {
+          "title": "Secure Transfers",
+          "description": "End-to-end encryption ensures your money and data are always protected."
+        },
+        {
+          "title": "Convenient Access",
+          "description": "Manage everything from the MytelPay app — available on iOS and Android."
+        },
+        {
+          "title": "Growing International Network",
+          "description": "Our partner network continues to expand, bringing more countries online."
+        }
       ]
     },
     "faq": {
       "title": "Frequently Asked Questions",
       "subtitle": "Everything you need to know about receiving international transfers.",
       "items": [
-        { "question": "How can I receive money through MytelPay?", "answer": "You need an active MytelPay account. Share your registered phone number with the sender. Once they initiate a transfer via a supported partner, funds will be credited directly to your MytelPay wallet." },
-        { "question": "How long does the transfer take?", "answer": "Most transfers are processed within minutes. In some cases, depending on the sending country and partner, it may take up to a few hours. You will receive an in-app notification as soon as funds are received." },
-        { "question": "Is there a receiving fee?", "answer": "Receiving fees may vary depending on the sending partner and country. MytelPay does not charge additional receiving fees on most transactions. Please check with the sender's service provider for details." },
-        { "question": "Which countries are supported?", "answer": "We currently support transfers from Thailand, Singapore, Malaysia, South Korea, Japan, China, Australia, and the United Arab Emirates. We are continuously expanding our international network." },
-        { "question": "Is MytelPay secure?", "answer": "Yes. MytelPay uses industry-standard encryption and multi-layer security protocols. All transactions are monitored 24/7 to protect your funds and personal information." }
+        {
+          "question": "How can I receive money through MytelPay?",
+          "answer": "You need an active MytelPay account. Share your registered phone number with the sender. Once they initiate a transfer via a supported partner, funds will be credited directly to your MytelPay wallet."
+        },
+        {
+          "question": "How long does the transfer take?",
+          "answer": "Most transfers are processed within minutes. In some cases, depending on the sending country and partner, it may take up to a few hours. You will receive an in-app notification as soon as funds are received."
+        },
+        {
+          "question": "Is there a receiving fee?",
+          "answer": "Receiving fees may vary depending on the sending partner and country. MytelPay does not charge additional receiving fees on most transactions. Please check with the sender's service provider for details."
+        },
+        {
+          "question": "Which countries are supported?",
+          "answer": "We currently support transfers from Thailand, Singapore, Malaysia, South Korea, Japan, China, Australia, and the United Arab Emirates. We are continuously expanding our international network."
+        },
+        {
+          "question": "Is MytelPay secure?",
+          "answer": "Yes. MytelPay uses industry-standard encryption and multi-layer security protocols. All transactions are monitored 24/7 to protect your funds and personal information."
+        }
       ]
     },
     "cta": {
@@ -719,5 +864,11 @@
       "cta": "Join Viber Community"
     },
     "trust": "These are the only official MytelPay channels. Beware of impersonators."
+  },
+  "careers": {
+    "banner": {
+      "title": "Careers at MytelPay",
+      "subtitle": "Join our mission to make digital payments simple and accessible for everyone in Myanmar."
+    }
   }
 }

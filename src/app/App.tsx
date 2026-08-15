@@ -25,6 +25,8 @@ const CashInOut = lazy(() => import('./pages/guidelines/CashInOut').then(m => ({
 const CashInOutDetail = lazy(() => import('./pages/guidelines/CashInOutDetail').then(m => ({ default: m.CashInOutDetail })));
 const GuidelineRegistration = lazy(() => import('./pages/guidelines/GuidelineRegistration').then(m => ({ default: m.GuidelineRegistration })));
 const Remittance = lazy(() => import('./pages/guidelines/Remittance').then(m => ({ default: m.Remittance })));
+const Careers = lazy(() => import('./pages/Careers').then(m => ({ default: m.Careers })));
+const CareerDetail = lazy(() => import('./pages/CareerDetail').then(m => ({ default: m.CareerDetail })));
 
 function PageLoader() {
   return (
@@ -71,6 +73,8 @@ function AnimatedRoutes() {
             <Route path="/guideline/cash-in-out/:id" element={<CashInOutDetail />} />
             <Route path="/guideline/registration" element={<GuidelineRegistration />} />
             <Route path="/guideline/remittance" element={<Remittance />} />
+            <Route path="/careers" element={<Careers />} />
+            <Route path="/careers/:id" element={<CareerDetail />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
