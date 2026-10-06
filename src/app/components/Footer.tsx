@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { type LucideIcon, Phone, Mail, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { TelegramLogo, ViberLogo, TELEGRAM_URL, VIBER_URL } from './CommunitySection';
+import config from '../../config';
 const mytelpayLogo = '/assets/images/mytelpay-logo.svg';
 
 type LinkItem = {
@@ -30,9 +31,9 @@ const legalLinks: LinkItem[] = [
 ];
 
 const contactItems: ContactItem[] = [
-  { Icon: MapPin, text: 'No. 61-63, Zoological Garden Road, Yangon, Myanmar', isStart: true },
-  { Icon: Phone, text: '999 / 09688000999' },
-  { Icon: Mail, text: 'mytelpay_business@mytel.com.mm' },
+  { Icon: MapPin, text: `${config.address.streetAddress}, ${config.address.addressRegion}, ${config.address.addressCountry}`, isStart: true },
+  { Icon: Phone, text: config.contactPoint.telephone },
+  { Icon: Mail, text: config.contactPoint.mail },
 ];
 
 const linkClass = 'text-sm text-muted-foreground hover:text-[var(--primary)] transition-colors';

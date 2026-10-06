@@ -15,11 +15,13 @@ const config = {
     streetAddress: (import.meta.env.VITE_ADDRESS_STREET as string) || 'No. 61-63, Zoological Garden Road',
     addressLocality: (import.meta.env.VITE_ADDRESS_LOCALITY as string) || 'Dagon Township',
     addressRegion: (import.meta.env.VITE_ADDRESS_REGION as string) || 'Yangon',
-    addressCountry: (import.meta.env.VITE_ADDRESS_COUNTRY as string) || 'MM',
+    addressCountry: (import.meta.env.VITE_ADDRESS_COUNTRY as string) || 'Myanmar',
   },
   contactPoint: {
-    telephone: (import.meta.env.VITE_CONTACT_TELEPHONE as string) || '+95-9-688-000-999',
+    telephone: (import.meta.env.VITE_CONTACT_TELEPHONE as string) || '999 / 09688000999',
     contactType: (import.meta.env.VITE_CONTACT_TYPE as string) || 'customer service',
+    mail: (import.meta.env.VITE_CONTACT_EMAIL as string),
+    complianceMail: (import.meta.env.VITE_CONTACT_COMPLIANCE_EMAIL as string),
   },
   sameAs: ((import.meta.env.VITE_SAME_AS as string) || 'https://www.facebook.com/mytelpay').split(','),
   appDownloadUrl:

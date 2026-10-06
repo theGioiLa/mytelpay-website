@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { fadeUp, stagger, slideLeft, slideRight } from '../utils/animation';
 import { SEO } from '../components/SEO';
+import config from '../../config';
 
 const values = [
   {
@@ -165,23 +166,23 @@ export function About() {
             <div className="space-y-4">
               <div className="flex flex-col md:flex-row md:items-center gap-2">
                 <span className="font-semibold min-w-[180px]">{t('about.company.name')}</span>
-                <span className="text-muted-foreground">{t('about.company.nameValue')}</span>
+                <span className="text-muted-foreground">{config.author}</span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center gap-2">
                 <span className="font-semibold min-w-[180px]">{t('about.company.address')}</span>
-                <span className="text-muted-foreground">{t('about.company.addressValue')}</span>
+                <span className="text-muted-foreground">{config.address.streetAddress}, {config.address.addressLocality}, {config.address.addressRegion}, {config.address.addressCountry}</span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center gap-2">
                 <span className="font-semibold min-w-[180px]">{t('about.company.hotline')}</span>
-                <span className="text-muted-foreground">{t('about.company.hotlineValue')}</span>
+                <span className="text-muted-foreground">{config.contactPoint.telephone}</span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center gap-2">
                 <span className="font-semibold min-w-[180px]">{t('about.company.businessEmail')}</span>
-                <span className="text-muted-foreground">{t('about.company.businessEmailValue')}</span>
+                <span className="text-muted-foreground">{config.contactPoint.mail}</span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center gap-2">
                 <span className="font-semibold min-w-[180px]">{t('about.company.supportEmail')}</span>
-                <span className="text-muted-foreground">{t('about.company.supportEmailValue')}</span>
+                <span className="text-muted-foreground">{config.contactPoint.complianceMail}</span>
               </div>
             </div>
           </div>
