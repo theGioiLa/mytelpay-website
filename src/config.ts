@@ -24,8 +24,8 @@ const config = {
     complianceMail: (import.meta.env.VITE_CONTACT_COMPLIANCE_EMAIL as string),
   },
   sameAs: ((import.meta.env.VITE_SAME_AS as string) || 'https://www.facebook.com/mytelpay').split(','),
-  appDownloadUrl:
-    (import.meta.env.VITE_APP_DOWNLOAD_URL as string) || 'https://onelink.to/mytelpayeuv2',
+  appDownloadUrl: import.meta.env.VITE_APP_DOWNLOAD_URL as string,
+  appDownloadQr: import.meta.env.VITE_APP_DOWNLOAD_QR as string,
   careersEmail: (import.meta.env.VITE_CAREERS_EMAIL as string) || 'hr@mytel.com.mm',
 };
 

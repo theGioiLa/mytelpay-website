@@ -5,9 +5,9 @@ import { motion } from 'motion/react';
 import { fadeUp } from '../utils/animation';
 import { Loader2, ArrowLeft, Smartphone, ChevronRight, Star } from 'lucide-react';
 import { fetchDigitalApplicationDetail } from '../apis/api';
-import type { DigitalAppItem } from '../apis/api';
 import { SEO } from '../components/SEO';
-const qrCodeFallback = '/assets/images/mytelpayv2_qr.jpg';
+import config from '../../config';
+import { DigitalAppItem } from '../../types';
 
 export function DownloadDetail() {
   const { appId } = useParams<{ appId: string }>();
@@ -108,11 +108,11 @@ export function DownloadDetail() {
               )}
             </div>
           </div>
-          {(app.stores[app.stores.length - 1].iconUrl || qrCodeFallback) && (
+          {(app.stores[app.stores.length - 1].iconUrl || config.appDownloadQr) && (
             <div className="mt-4 md:mt-6 self-center md:self-start">
               <div className="bg-black/30 backdrop-blur-md rounded-xl p-2.5 md:p-3 inline-flex items-center gap-3">
                 <img
-                  src={app.stores[app.stores.length - 1].iconUrl || qrCodeFallback}
+                  src={app.stores[app.stores.length - 1].iconUrl || config.appDownloadQr}
                   alt="QR Code"
                   className="w-14 h-14 md:w-20 md:h-20 object-contain"
                 />

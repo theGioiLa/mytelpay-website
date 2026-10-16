@@ -215,7 +215,7 @@
     "items": {
       "general": [
         { "q": "What is MytelPay?", "a": "MytelPay is a super app for daily payment utilities. It offers free cash-in for wallet accounts, account-to-account and account-to-non-account transfers, top-up and discounted pin code purchases, fast utility bill payment, and cash-out via our find-store/agent function." },
-        { "q": "How to join MytelPay?", "a": "Download from App Store or Play Store, or visit https://onelink.to/mytelpayeuv2. Registration steps: 1) Create/Activate new account, 2) Fill phone number, full name, date of birth, 3) Enter verification code, 4) Set and confirm PIN, 5) Registration successful." },
+        { "q": "How to join MytelPay?", "a": "Download from App Store or Play Store, or visit https://onelink.to/mytelpayeu. Registration steps: 1) Create/Activate new account, 2) Fill phone number, full name, date of birth, 3) Enter verification code, 4) Set and confirm PIN, 5) Registration successful." },
         { "q": "Can we register MytelPay account with other operators?", "a": "Yes, account registration is supported with other operators beyond Mytel." },
         { "q": "How to solve your locked account?", "a": "Contact MytelPay Call Center at 999 or 09688000999 and provide correct information. Our support team will help you recover/reset your account quickly." },
         { "q": "How to update KYC?", "a": "Click \"Verify Now\" in the app and fill in the requested information. This helps you increase your transaction limits and unlock more features." }
@@ -297,7 +297,7 @@
       "steps": [
         {
           "title": "Download the App",
-          "description": "Download MytelPay from App Store or Google Play Store, or visit https://onelink.to/mytelpayeuv2"
+          "description": "Download MytelPay from App Store or Google Play Store, or visit https://onelink.to/mytelpayeu"
         },
         {
           "title": "Create Account",
